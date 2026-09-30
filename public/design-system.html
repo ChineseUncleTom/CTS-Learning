@@ -282,8 +282,16 @@ h3{font-size:var(--t-lg)}
 .cat-name{font-family:var(--f-display);font-size:var(--t-xl);color:var(--tone);line-height:1.05}
 .cat-role{font-family:var(--f-mono);font-size:var(--t-xs);font-weight:700;letter-spacing:.08em;color:var(--ink-soft)}
 .cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2);font-size:var(--t-sm)}
-.cat-list li{display:flex;gap:var(--sp-2);align-items:baseline}
-.cat-list li::before{content:"★";color:var(--tone);flex:none;font-size:.85em}
+/* normal text flow, not a flex row — see the .cat-list gotcha under the cat vocabulary */
+.cat-list li{position:relative;padding-left:1.2em}
+.cat-list li::before{content:"★";position:absolute;left:0;top:.05em;color:var(--tone);font-size:.85em}
+/* below 400px an 88px portrait plus one long display-size word is wider than the screen */
+@media (max-width:400px){
+  .cat-card{padding:var(--sp-4)}
+  .cat-top{gap:var(--sp-3);padding:var(--sp-2) var(--sp-3)}
+  .cat-art{width:60px;height:60px}
+  .cat-name{font-size:var(--t-lg)}
+}
 
 .stats{background:var(--night);border:var(--bw) solid var(--line);border-radius:var(--r);
   box-shadow:var(--pop);overflow:hidden;font-family:var(--f-mono);font-size:var(--t-sm)}
@@ -570,6 +578,54 @@ footer{margin-top:var(--sp-16);padding:var(--sp-8) 0 var(--sp-16);border-top:var
 .fp-btns button.right small{color:var(--line)}
 .fp-btns button.wrong{background:var(--berry); color:var(--tag-ink)}
 .fp-btns button.wrong small{color:var(--tag-ink)}
+
+/* ═══ CH9 ADDITIONS — the meters ═══ */
+/* every bar is outlined in --ink and every fill ends in an --ink edge; see the note under the demo */
+select{max-width:100%}
+.legend{display:flex; gap:var(--sp-4); flex-wrap:wrap; font-family:var(--f-mono); font-size:var(--t-xs);
+  font-weight:700; color:var(--ink-soft)}
+.legend span{display:inline-flex; align-items:center; gap:.4rem}
+.legend i{display:inline-block; width:22px; height:6px; border-radius:3px; background:var(--tone);
+  border:1px solid var(--ink)}
+.ohm{display:grid; grid-template-columns:minmax(0,11rem) minmax(0,1fr); gap:var(--sp-4); align-items:center}
+@media (max-width:620px){.ohm{grid-template-columns:1fr}}
+.ohm > svg{width:100%; max-width:11rem; height:auto; justify-self:center; overflow:visible}
+.tri-r path{fill:var(--paper-2); stroke:var(--line); stroke-width:4; stroke-linejoin:round}
+.tri-r.on path{fill:var(--sun)}
+.tri-r text{font-family:var(--f-display); font-size:46px; font-weight:800; fill:var(--ink)}
+.tri-r.on text{fill:var(--tag-ink)}
+.ohm-eq{font-family:var(--f-mono); font-size:var(--t-sm); font-weight:700; background:var(--night);
+  color:#FFE9D6; border:var(--bw) solid var(--line); border-radius:var(--r); padding:var(--sp-3) var(--sp-4);
+  text-align:center; overflow-x:auto}
+.ohm-eq em{color:var(--sun); font-style:normal}
+.ohm-eq small{display:block; font-size:var(--t-xs); color:#C3A4B0; font-weight:400; margin-top:var(--sp-1)}
+.cr{display:grid; grid-template-columns:5.6rem minmax(0,1fr) 4.8rem; gap:var(--sp-2) var(--sp-3);
+  align-items:center; font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700;
+  padding:var(--sp-2) var(--sp-3); border:2px solid var(--line); border-radius:var(--r); background:var(--paper-2)}
+.cr.top{background:var(--sun-soft)}
+.cr.top .cr-k{color:var(--ink)}
+.cr-n{color:var(--ink); white-space:nowrap}
+.cr-k{color:var(--ink-soft); white-space:nowrap}
+.cr-v{text-align:right; color:var(--ink); white-space:nowrap}
+.bar{height:14px; border:2px solid var(--ink); border-radius:var(--r-pill); background:var(--panel); overflow:hidden}
+.bar span{display:block; height:100%; background:var(--tone,var(--lav)); border-right:2px solid var(--ink)}
+.split{display:flex; height:28px; border:2px solid var(--ink); border-radius:var(--r-pill);
+  overflow:hidden; background:var(--panel)}
+.split span{display:grid; place-items:center; font-family:var(--f-mono); font-size:var(--t-xs);
+  font-weight:700; color:var(--tag-ink); white-space:nowrap; overflow:hidden; min-width:0}
+.split .s-g{background:var(--mint)}
+.split .s-p{background:var(--berry)}
+.split .s-g + .s-p{border-left:2px solid var(--ink)}
+.loadbar{position:relative; height:30px; border:2px solid var(--ink); border-radius:var(--r-pill);
+  background:var(--panel); overflow:hidden}
+.loadbar .lb-f{position:absolute; left:0; top:0; bottom:0; background:var(--mint); border-right:2px solid var(--ink)}
+.loadbar.over .lb-f{background:var(--berry)}
+.loadbar .lb-80{position:absolute; top:0; bottom:0; left:80%; border-left:3px dashed var(--ink)}
+.lb-scale{position:relative; height:1.2rem; font-family:var(--f-mono); font-size:var(--t-xs);
+  font-weight:700; color:var(--ink-soft); margin-top:var(--sp-1)}
+.lb-scale span{position:absolute; top:0; white-space:nowrap}
+.lb-scale .s0{left:0} .lb-scale .s100{right:0}
+.lb-scale .s80{left:80%; transform:translateX(-50%); color:var(--ink)}
 </style>
 
 <header class="mast">
@@ -579,7 +635,7 @@ footer{margin-top:var(--sp-16);padding:var(--sp-8) 0 var(--sp-16);border-top:var
       <span class="tab">design system · v2.0</span>
       <h1>Neko Notes<br>Kit</h1>
       <p class="mast-sub">The house style for CTS study notes. Chibi café, sticker outlines, screentone dots,
-        and two cats who <b>disagree about everything</b>. Copy the token block, use the eighteen parts, and every
+        and two cats who <b>disagree about everything</b>. Copy the token block, use the nineteen parts, and every
         chapter will look like it came from the same notebook ✧</p>
     </div>
     <div class="mast-cats" aria-hidden="true">
@@ -731,6 +787,44 @@ footer{margin-top:var(--sp-16);padding:var(--sp-8) 0 var(--sp-16);border-top:var
       <rect x="20" y="76" width="12" height="9" rx="4" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4"/>
       <rect x="98" y="66" width="7" height="4" fill="#12B39A"/>
       <rect x="104" y="58" width="6" height="4" fill="#12B39A"/>
+    </g>
+
+    <!-- ANNA · coffee — eyes closed in bliss, a mug held in front (Ch9) -->
+    <g id="anna-coffee">
+      <path d="M40 66C28 80 28 100 32 108h56c4-8 4-28-8-42z" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M88 102c24-3 24-26 10-33-9-4-16 5-10 12" stroke="#4A2B33" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M19 74c-4-5 4-8 0-14M29 74c-4-5 4-8 0-14" stroke="#B49AA3" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="11" y="78" width="27" height="27" rx="5" fill="#FFFFFF" stroke="#4A2B33" stroke-width="4"/>
+      <path d="M15 85h19" stroke="#8E4632" stroke-width="4"/>
+      <path d="M24 100c-5-3-6-8-2-9 1 0 2 1 2 2 0-1 1-2 2-2 4 1 3 6-2 9z" fill="#FF6F91"/>
+      <path d="M38 85c8 0 8 13 0 13" stroke="#4A2B33" stroke-width="4" fill="none"/>
+      <ellipse cx="43" cy="92" rx="7" ry="6" fill="#E4DCFA" stroke="#4A2B33" stroke-width="3.5"/>
+      <path d="M38 34 34 12l18 11M82 34l4-22-18 11" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M42 24 40 16l7 5M78 24l2-8-7 5" fill="#FF6F91"/>
+      <circle cx="60" cy="48" r="27" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4"/>
+      <path d="M43 49q6-7 12 0M65 49q6-7 12 0" stroke="#4A2B33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="38" cy="57" rx="6" ry="4" fill="#FF6F91" opacity=".8"/>
+      <ellipse cx="82" cy="57" rx="6" ry="4" fill="#FF6F91" opacity=".8"/>
+      <path d="M55 58q5 5 10 0" stroke="#4A2B33" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M96 46h9M96 53h9" stroke="#4A2B33" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- DIGI · zapped — fur on end, wide white eyes, zigzag mouth, sparks (Ch9) -->
+    <g id="digi-zap">
+      <path d="M6 44l12-4-6 12 12-4-16 22 5-14-9 3z" fill="#FFB01F" stroke="#4A2B33" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M102 24l10-3-5 10 10-3-13 18 4-11-8 2z" fill="#FFB01F" stroke="#4A2B33" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M38 66h-6v14h-6v28h60V80h-6V66h-6z" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M92 104h10V92h6V78h6V64h-8v10h-6v12h-6v10h-2" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 28h-6v12h-6v18h6v12h56V58h6V40h-6V28h-6z" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 28V12h8v6h8v10M82 28V12h-8v6h-8v10" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M40 24v-7h6v4M80 24v-7h-6v4" fill="#12B39A"/>
+      <path d="M54 28l2-7 2 7 2-7 2 7 2-7 2 7" fill="none" stroke="#4A2B33" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="41" y="39" width="14" height="14" fill="#FFFFFF" stroke="#4A2B33" stroke-width="3"/>
+      <rect x="65" y="39" width="14" height="14" fill="#FFFFFF" stroke="#4A2B33" stroke-width="3"/>
+      <rect x="46" y="44" width="4" height="4" fill="#4A2B33"/><rect x="70" y="44" width="4" height="4" fill="#4A2B33"/>
+      <rect x="28" y="56" width="9" height="5" fill="#EE3D5C" opacity=".85"/>
+      <rect x="83" y="56" width="9" height="5" fill="#EE3D5C" opacity=".85"/>
+      <path d="M48 64l4-4 4 4 4-4 4 4 4-4 4 4" fill="none" stroke="#4A2B33" stroke-width="3" stroke-linejoin="round"/>
     </g>
   </defs>
 </svg>
@@ -890,7 +984,7 @@ footer{margin-top:var(--sp-16);padding:var(--sp-8) 0 var(--sp-16);border-top:var
 <section>
   <div class="head">
     <span class="lv">components</span>
-    <h2>Eighteen parts, one job each <span class="kao">🧩</span></h2>
+    <h2>Nineteen parts, one job each <span class="kao">🧩</span></h2>
     <p class="lede">When a chapter needs something new, check whether an existing part can stretch before
       adding a tenth.</p>
   </div>
@@ -982,6 +1076,8 @@ footer{margin-top:var(--sp-16);padding:var(--sp-8) 0 var(--sp-16);border-top:var
         <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#digi-alarm"/></svg><figcaption>#digi-alarm</figcaption></figure>
         <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#anna-press"/></svg><figcaption>#anna-press</figcaption></figure>
         <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#digi-work"/></svg><figcaption>#digi-work</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#anna-coffee"/></svg><figcaption>#anna-coffee</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#digi-zap"/></svg><figcaption>#digi-zap</figcaption></figure>
       </div>
       <div class="catline">
         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#digi-alarm"/></svg>
@@ -996,7 +1092,7 @@ footer{margin-top:var(--sp-16);padding:var(--sp-8) 0 var(--sp-16);border-top:var
     </div>
     <div class="demo-note">
       <h4>The cat vocabulary &mdash; .chat / .catline / .ringside</h4>
-      <p>Anna and Digi are the system's most reusable teaching device, so they have <b>eight sprites</b>, not
+      <p>Anna and Digi are the system's most reusable teaching device, so they have <b>ten sprites</b>, not
         two. All live in the shared <code>&lt;defs&gt;</code> and are placed with
         <code>&lt;use href="#anna-oh"&gt;</code>; JavaScript swaps expression by rewriting that one
         attribute.</p>
@@ -1011,7 +1107,8 @@ footer{margin-top:var(--sp-16);padding:var(--sp-8) 0 var(--sp-16);border-top:var
         <code>-smug</code> is Digi being technically correct, <code>-alarm</code> flags a genuine danger
         or exam trap, <code>-zzz</code> closes a chapter. <code>-press</code> is Anna operating something
         without knowing how it works, and <code>-work</code> is Digi with the tablet, being the person
-        who does.</p>
+        who does. <code>-coffee</code> is Anna off duty and wanting a socket; <code>-zap</code> is Digi as
+        the demonstration of what not to do &mdash; use it only where the page then explains the rule.</p>
       <p class="whennot"><b>Still not for facts.</b> A cat may voice the intuition and react to a result,
         but nothing examinable should live only in a bubble.</p>
       <p class="whennot"><b>.cat-list items are normal text flow, not flex rows.</b> They used to be
@@ -1019,6 +1116,11 @@ footer{margin-top:var(--sp-16);padding:var(--sp-8) 0 var(--sp-16);border-top:var
         bullet holding two <code>&lt;b&gt;</code> phrases refused to wrap and shoved the whole card wider
         than a phone screen. The star is an absolutely positioned <code>::before</code> now. Keep it
         that way.</p>
+      <p class="whennot"><b>Below 400px the card tightens.</b> An 88px portrait beside one long display-size
+        word (“Temporary”, “Functions”) is wider than a 360px phone, and a single word cannot wrap. Under
+        400px the portrait drops to 60px, the name to <code>--t-lg</code>, and the padding to
+        <code>--sp-4</code>. Long unbroken strings inside a card &mdash; an IPv6 address, a binary octet run
+        &mdash; need <code>&lt;wbr&gt;</code> at their separators for the same reason.</p>
     </div>
   </div>
 
@@ -1300,6 +1402,47 @@ footer{margin-top:var(--sp-16);padding:var(--sp-8) 0 var(--sp-16);border-top:var
         numbers; only a bar that dies at 12 m makes you feel why nobody controls a campus over infrared.</p>
       <p class="whennot"><b>Do not put the only copy of a fact in a .seq.</b> It is scrollable and it
         animates &mdash; the verbatim list belongs in prose or the cheat sheet as well.</p>
+    </div>
+  </div>
+
+  <!-- the Ch9 meters -->
+  <div class="demo">
+    <div class="stack g-4">
+      <div class="ohm">
+        <svg viewBox="0 0 240 212" role="img" aria-label="Ohm's law triangle with I covered.">
+          <g class="tri-r"><path d="M120 10 L177 108 L63 108 Z"/><text x="120" y="92" text-anchor="middle">V</text></g>
+          <g class="tri-r on"><path d="M63 108 L120 108 L120 202 L8 202 Z"/><text x="80" y="172" text-anchor="middle">I</text></g>
+          <g class="tri-r"><path d="M120 108 L177 108 L232 202 L120 202 Z"/><text x="160" y="172" text-anchor="middle">R</text></g>
+        </svg>
+        <div class="ohm-eq"><em>I</em> = V ÷ R = 12 ÷ 4 = <em>3 A</em><small>cover the letter you want · stacked means divide</small></div>
+      </div>
+      <div class="cr top">
+        <span class="cr-n">💡 L3</span><span class="cr-k">12 Ω</span><span class="cr-v">largest R</span>
+        <span class="cr-k">voltage</span><span class="bar" style="--tone:var(--sky)"><span style="width:50%"></span></span><span class="cr-v">6 V</span>
+        <span class="cr-k">current</span><span class="bar" style="--tone:var(--sakura)"><span style="width:100%"></span></span><span class="cr-v">0.5 A</span>
+      </div>
+      <div class="split"><span class="s-g" style="flex-basis:85%">earth · most of it</span><span class="s-p" style="flex-basis:15%">you</span></div>
+      <div>
+        <div class="loadbar over"><span class="lb-f" style="width:85%"></span><span class="lb-80"></span></div>
+        <div class="lb-scale"><span class="s0">0 A</span><span class="s80">80 % · 12 A</span><span class="s100">15 A</span></div>
+      </div>
+    </div>
+    <div class="demo-note">
+      <h4>The meters &mdash; .ohm / .cr / .split / .loadbar</h4>
+      <p><b>.ohm</b> is the book's cover-it formula triangle made into an instrument: tap the letter you want,
+        type the other two, and <code>.ohm-eq</code> shows the arithmetic, not just the answer. The reading
+        rule is the whole trick &mdash; <b>side by side, multiply; stacked, divide</b>.</p>
+      <p><b>.cr</b> is one row per load, with an outlined voltage bar and current bar. <code>.top</code> marks
+        the load a rule is <em>about</em> (the biggest drop in series, the least current in parallel), so the
+        page points at the answer instead of leaving you to spot it.</p>
+      <p><b>.split</b> shows where a current goes. Its proportions are illustrative; its labels carry the
+        book's words (“the majority”). <b>.loadbar</b> is a load against a circuit, with a dashed line at
+        80 percent; <code>.over</code> turns the fill berry once you cross it.</p>
+      <p class="when"><b>Every bar is outlined in <code>--ink</code>, and every fill ends in an
+        <code>--ink</code> edge.</b> A fill colour alone is not an edge: mint on cream is 2.24:1 and
+        <code>--line</code> on a dark track is 1.5:1.</p>
+      <p class="whennot"><b>Colour is never the only signal.</b> A bar's state also shows in a label, a
+        mark or a verdict badge, so it survives colour-blindness and a bad projector.</p>
     </div>
   </div>
 

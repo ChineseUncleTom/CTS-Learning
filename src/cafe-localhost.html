@@ -238,6 +238,15 @@ h3{font-size:var(--t-lg)}
 .cat-list li::before{content:"★"; position:absolute; left:0; top:.05em;
   color:var(--tone); font-size:.85em}
 .cat-list b{color:var(--ink)}
+/* On narrow phones an 88px portrait beside one long display-size word ("Temporary",
+   "Functions") is wider than the screen, and a single word cannot wrap — Ch4 and Ch9
+   overflowed at 360px, a very common Android width. Tighten the card below 400px. */
+@media (max-width:400px){
+  .cat-card{padding:var(--sp-4)}
+  .cat-top{gap:var(--sp-3); padding:var(--sp-2) var(--sp-3)}
+  .cat-art{width:60px; height:60px}
+  .cat-name{font-size:var(--t-lg)}
+}
 
 /* ═══ STAT BLOCK — the nerd receipt ═══ */
 .stats{background:var(--night); border:var(--bw) solid var(--line); border-radius:var(--r);
@@ -275,6 +284,9 @@ input[type=range]{flex:1 1 11rem; min-width:9rem; accent-color:var(--sakura); he
 select,input[type=number]{font-family:var(--f-mono); font-size:var(--t-sm); font-weight:700;
   padding:.35rem .5rem; background:var(--paper-2); color:var(--ink);
   border:2px solid var(--line); border-radius:10px}
+/* A select sizes itself to its longest option, and nothing else stops it growing past its
+   card: the subnet-mask menu was 53px wider than a 375px phone. */
+select{max-width:100%}
 .ramp{height:58px; border:var(--bw) solid var(--line); border-radius:var(--r)}
 .gsay{font-family:var(--f-hand); font-size:var(--t-sm); color:var(--ink-soft)}
 .gsay b{color:var(--berry)}
@@ -1050,7 +1062,7 @@ footer{margin-top:var(--sp-16); padding:var(--sp-8) 0 var(--sp-16); border-top:v
       <ul class="cat-list">
         <li>Four <b>8-bit chunks called octets</b> — <b>192.168.1.25</b></li>
         <li>Really a 32-digit binary number:<br>
-          <span style="font-family:var(--f-mono);font-size:.8em">11000000.10101000.00000001.00011001</span></li>
+          <span style="font-family:var(--f-mono);font-size:.8em">11000000.<wbr>10101000.<wbr>00000001.<wbr>00011001</span></li>
         <li><b>2³² = 4,294,967,296</b> possible addresses</li>
         <li>Left part = <b>network prefix</b>, right part = <b>network host</b></li>
       </ul>
@@ -1061,7 +1073,7 @@ footer{margin-top:var(--sp-16); padding:var(--sp-8) 0 var(--sp-16); border-top:v
         <div class="cat-role">EIGHT GROUPS OF FOUR HEX</div></div></div>
       <ul class="cat-list">
         <li><b>Eight groups of four hexadecimal digits</b><br>
-          <span style="font-family:var(--f-mono);font-size:.78em">FEDC:BA98:7654:3210:FEDC:BA98:7654:3210</span></li>
+          <span style="font-family:var(--f-mono);font-size:.78em">FEDC:<wbr>BA98:<wbr>7654:<wbr>3210:<wbr>FEDC:<wbr>BA98:<wbr>7654:<wbr>3210</span></li>
         <li><b>2¹²⁸</b> ≈ 340 undecillion addresses</li>
         <li>Letters A–F stand for the digits 10–15</li>
         <li>Can use the <b>MAC address as part of its numbering</b> to guarantee uniqueness — though

@@ -71,7 +71,7 @@ a.cn-card:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--stamp)
 <nav class="topbar" aria-label="Site">
 <a class="tb-home" href="/">☕ <span>CTS Café</span></a>
 <span class="tb-here">Ch.8 · Control systems</span>
-<span class="tb-links"><a class="tb-arrow" href="/cafe-patchbay" title="Chapter 7 · Café Patchbay">◂ Ch.7</a><span class="tb-arrow is-off" aria-hidden="true">next ▸</span></span>
+<span class="tb-links"><a class="tb-arrow" href="/cafe-patchbay" title="Chapter 7 · Café Patchbay">◂ Ch.7</a><a class="tb-arrow" href="/cafe-ohm" title="Chapter 9 · Café Ohm">Ch.9 ▸</a></span>
 </nav>
 <style>
 /* ═══════════════════════════════════════════════════════════
@@ -312,6 +312,15 @@ h3{font-size:var(--t-lg)}
 .cat-list li::before{content:"★"; position:absolute; left:0; top:.05em;
   color:var(--tone); font-size:.85em}
 .cat-list b{color:var(--ink)}
+/* On narrow phones an 88px portrait beside one long display-size word ("Temporary",
+   "Functions") is wider than the screen, and a single word cannot wrap — Ch4 and Ch9
+   overflowed at 360px, a very common Android width. Tighten the card below 400px. */
+@media (max-width:400px){
+  .cat-card{padding:var(--sp-4)}
+  .cat-top{gap:var(--sp-3); padding:var(--sp-2) var(--sp-3)}
+  .cat-art{width:60px; height:60px}
+  .cat-name{font-size:var(--t-lg)}
+}
 
 /* ═══ STAT BLOCK — the nerd receipt ═══ */
 .stats{background:var(--night); border:var(--bw) solid var(--line); border-radius:var(--r);
@@ -2013,8 +2022,8 @@ footer{margin-top:var(--sp-16); padding:var(--sp-8) 0 var(--sp-16); border-top:v
 <a class="cn-card cn-prev" href="/cafe-patchbay" style="--tone:var(--sky)"><span class="cn-dir">◂ Previous</span>
 <span class="cn-name">🔌 Café Patchbay</span><span class="cn-topic">Ch.7 · Signal-management systems</span></a>
 <a class="cn-home" href="/"><i>☕</i>All chapters</a>
-<span class="cn-card cn-next is-off"><span class="cn-dir">Next ▸</span>
-<span class="cn-name">Not written yet</span><span class="cn-topic">More cafés are coming</span></span>
+<a class="cn-card cn-next" href="/cafe-ohm" style="--tone:var(--mint)"><span class="cn-dir">Next ▸</span>
+<span class="cn-name">⚡ Café Ohm</span><span class="cn-topic">Ch.9 · Electrical systems</span></a>
 </nav>
 <footer>
   <span>🎛 Café Preset · CTS Ch.8 · control systems</span>

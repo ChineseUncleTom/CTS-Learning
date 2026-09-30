@@ -87,6 +87,15 @@ const CHAPTERS = [
     icon: "🎛",
     desc: "CTS Chapter 8 — control systems: one button, fourteen things. 11 levels, 6 interactive gadgets and a 9-HP boss.",
   },
+  {
+    src: "cafe-ohm.html",
+    url: "cafe-ohm",
+    n: 9,
+    cafe: "Café Ohm",
+    topic: "Electrical systems",
+    icon: "⚡",
+    desc: "CTS Chapter 9 — electrical systems: volts, amps, ohms and watts, grounding, distribution and safety. 11 levels, 6 interactive gadgets and a 9-HP boss.",
+  },
 ];
 
 /** Pages that are not chapters. `chrome: "plain"` = top bar with the home link only. */

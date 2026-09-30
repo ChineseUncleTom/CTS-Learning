@@ -238,6 +238,15 @@ h3{font-size:var(--t-lg)}
 .cat-list li::before{content:"★"; position:absolute; left:0; top:.05em;
   color:var(--tone); font-size:.85em}
 .cat-list b{color:var(--ink)}
+/* On narrow phones an 88px portrait beside one long display-size word ("Temporary",
+   "Functions") is wider than the screen, and a single word cannot wrap — Ch4 and Ch9
+   overflowed at 360px, a very common Android width. Tighten the card below 400px. */
+@media (max-width:400px){
+  .cat-card{padding:var(--sp-4)}
+  .cat-top{gap:var(--sp-3); padding:var(--sp-2) var(--sp-3)}
+  .cat-art{width:60px; height:60px}
+  .cat-name{font-size:var(--t-lg)}
+}
 
 /* ═══ STAT BLOCK — the nerd receipt ═══ */
 .stats{background:var(--night); border:var(--bw) solid var(--line); border-radius:var(--r);

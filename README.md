@@ -13,6 +13,7 @@ Live: **https://cts-cafe.web.app**
 | Café Localhost | 6 — Networks | `/cafe-localhost` |
 | Café Patchbay | 7 — Signal-management systems | `/cafe-patchbay` |
 | Café Preset | 8 — Control systems | `/cafe-preset` |
+| Café Ohm | 9 — Electrical systems | `/cafe-ohm` |
 | Neko Notes Kit | the design system | `/design-system` |
 
 ## How it's put together

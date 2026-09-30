@@ -1,0 +1,2843 @@
+<title>Café Ohm</title>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   NEKO NOTES v2.0 — chibi café / study-RPG
+   Sticker outlines, screentone, speech bubbles, two cat mascots.
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --line:#4A2B33; --stamp:#4A2B33;
+  --ink:#4A2B33; --ink-soft:#8A6470; --ink-faint:#B49AA3;
+  --ground:#FFF3E4; --paper:#FFFFFF; --paper-2:#FFF0F3; --panel:#FFE9CF;
+  --night:#3B2430;
+  --dot:rgba(74,43,51,.13);
+
+  --sun:#FF9F1A; --sun-soft:#FFE6B8;
+  --sakura:#FF6F91; --sakura-soft:#FFDCE4;
+  --mint:#12B39A;  --mint-soft:#CBF1E7;
+  --lav:#8A6BD9;   --lav-soft:#E4DCFA;
+  --berry:#EE3D5C; --berry-soft:#FFD6DC;
+  --sky:#54B8E8;   --sky-soft:#D5EDFA;
+  --tag-ink:#2A0E14;   /* ink for text on a saturated chip — passes AA on berry in both themes */
+
+  --f-display:"Arial Rounded MT Bold","Segoe UI",system-ui,-apple-system,"Trebuchet MS",sans-serif;
+  --f-body:"Trebuchet MS","Segoe UI",system-ui,-apple-system,Verdana,sans-serif;
+  --f-hand:"Comic Sans MS","Chalkboard SE","Marker Felt","Trebuchet MS",cursive;
+  --f-mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono","Roboto Mono",Menlo,monospace;
+
+  --t-xs:.72rem; --t-sm:.85rem; --t-base:1.0625rem; --t-md:1.18rem;
+  --t-lg:1.45rem; --t-xl:1.95rem; --t-2xl:2.6rem; --t-4xl:4.2rem;
+
+  --sp-1:.25rem; --sp-2:.5rem; --sp-3:.75rem; --sp-4:1rem; --sp-6:1.5rem;
+  --sp-8:2rem; --sp-12:3rem; --sp-16:4rem; --sp-24:6rem;
+  --r:18px; --r-lg:26px; --r-pill:999px;
+  --bw:3px;
+  --pop:4px 4px 0 var(--stamp);
+  --pop-lg:6px 6px 0 var(--stamp);
+  --measure:62ch;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --line:#0F0A12; --stamp:#0F0A12;
+    --ink:#FFEEF3; --ink-soft:#C9A9B6; --ink-faint:#8E7280;
+    --ground:#241823; --paper:#33222F; --paper-2:#3C2634; --panel:#42293A;
+    --night:#150E15;
+    --dot:rgba(255,255,255,.07);
+    --sun:#FFB84D; --sun-soft:#5A3E1C;
+    --sakura:#FF8FAB; --sakura-soft:#54293A;
+    --mint:#3FD8BC; --mint-soft:#17453E;
+    --lav:#B39BF5; --lav-soft:#33265A;
+    --berry:#FF7089; --berry-soft:#54222F;
+    --sky:#7FD0F5; --sky-soft:#1D3D50;
+  }
+}
+:root[data-theme="dark"]{
+  --line:#0F0A12; --stamp:#0F0A12;
+  --ink:#FFEEF3; --ink-soft:#C9A9B6; --ink-faint:#8E7280;
+  --ground:#241823; --paper:#33222F; --paper-2:#3C2634; --panel:#42293A;
+  --night:#150E15;
+  --dot:rgba(255,255,255,.07);
+  --sun:#FFB84D; --sun-soft:#5A3E1C;
+  --sakura:#FF8FAB; --sakura-soft:#54293A;
+  --mint:#3FD8BC; --mint-soft:#17453E;
+  --lav:#B39BF5; --lav-soft:#33265A;
+  --berry:#FF7089; --berry-soft:#54222F;
+  --sky:#7FD0F5; --sky-soft:#1D3D50;
+}
+
+/* ── base ── */
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--ink); font-family:var(--f-body);
+  font-size:var(--t-base); line-height:1.7; -webkit-font-smoothing:antialiased;
+  background:var(--ground);
+  background-image:radial-gradient(var(--dot) 1.4px, transparent 1.5px);
+  background-size:10px 10px;
+}
+p{margin:0}
+h1,h2,h3,h4{margin:0; font-family:var(--f-display); font-weight:800; line-height:1.15; text-wrap:balance}
+a{color:var(--sakura)}
+:focus-visible{outline:3px solid var(--sun); outline-offset:3px; border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important; transition-duration:.001ms !important}}
+.wrap{max-width:72rem; margin:0 auto; padding:0 var(--sp-4)}
+.prose{max-width:var(--measure)}
+.prose > * + *{margin-top:var(--sp-4)}
+.stack{display:flex; flex-direction:column}
+.g-2{gap:var(--sp-2)}.g-3{gap:var(--sp-3)}.g-4{gap:var(--sp-4)}.g-6{gap:var(--sp-6)}.g-8{gap:var(--sp-8)}
+
+/* ═══ HERO — manga title card ═══ */
+.hero{position:relative; overflow:hidden; border-bottom:var(--bw) solid var(--line);
+  background:linear-gradient(170deg,var(--sun-soft),var(--sakura-soft) 55%,var(--lav-soft))}
+.scene{position:absolute; inset:0; z-index:0; width:100%; height:100%; display:block;
+  image-rendering:pixelated; image-rendering:crisp-edges}
+.hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:46px; z-index:1;
+  pointer-events:none; background:linear-gradient(to bottom, transparent, var(--ground))}
+.hero-in{position:relative; z-index:2; padding:var(--sp-16) 0 var(--sp-12);
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--sp-8); align-items:center}
+@media (max-width:880px){.hero-in{grid-template-columns:1fr}}
+
+.tab{display:inline-flex; align-items:center; gap:var(--sp-2); background:var(--paper);
+  border:var(--bw) solid var(--line); border-radius:var(--r-pill); box-shadow:var(--pop);
+  padding:.35rem .9rem; font-family:var(--f-mono); font-size:var(--t-xs);
+  font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink);
+  transform:rotate(-2deg)}
+.tab i{width:9px;height:9px;border-radius:50%;background:var(--mint);
+  border:2px solid var(--line); animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero h1{font-size:clamp(2.9rem,11vw,var(--t-4xl)); letter-spacing:-.02em; line-height:.92;
+  margin:var(--sp-4) 0 0; color:var(--paper);
+  text-shadow:
+    var(--bw) var(--bw) 0 var(--line), calc(var(--bw)*-1) var(--bw) 0 var(--line),
+    var(--bw) calc(var(--bw)*-1) 0 var(--line), calc(var(--bw)*-1) calc(var(--bw)*-1) 0 var(--line),
+    0 var(--bw) 0 var(--line), 0 calc(var(--bw)*-1) 0 var(--line),
+    var(--bw) 0 0 var(--line), calc(var(--bw)*-1) 0 0 var(--line),
+    9px 9px 0 var(--sakura), 10px 10px 0 var(--line)}
+.hero h1 small{display:block; font-size:.3em; letter-spacing:.18em; margin-bottom:.4em;
+  color:var(--paper); text-shadow:2px 2px 0 var(--line),-2px 2px 0 var(--line),2px -2px 0 var(--line),-2px -2px 0 var(--line)}
+.hero-sub{font-family:var(--f-hand); font-size:var(--t-md); max-width:40ch; margin-top:var(--sp-6);
+  color:var(--ink); background:var(--paper); border:var(--bw) solid var(--line);
+  border-radius:var(--r); box-shadow:var(--pop); padding:var(--sp-4) var(--sp-6); transform:rotate(-.6deg)}
+.hero-sub b{color:var(--sakura)}
+
+.chips{display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-6)}
+.chip{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; padding:.3rem .7rem;
+  border-radius:var(--r-pill); background:var(--paper); border:2px solid var(--line);
+  color:var(--ink); text-decoration:none; box-shadow:2px 2px 0 var(--stamp);
+  transition:transform .14s, background .14s}
+.chip:hover{transform:translate(-1px,-2px); background:var(--sun-soft)}
+
+.hero-cats{display:flex; gap:var(--sp-2); align-items:flex-end}
+.hero-cats svg{width:clamp(96px,17vw,150px); height:auto}
+.bob{animation:bob 3.4s ease-in-out infinite}
+.bob2{animation:bob 3.4s ease-in-out .7s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ═══ SECTIONS ═══ */
+main{padding:var(--sp-12) 0 var(--sp-24)}
+section + section{margin-top:var(--sp-16)}
+.head{margin-bottom:var(--sp-6)}
+.lv{display:inline-block; font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--line); background:var(--sun);
+  border:2px solid var(--line); border-radius:var(--r-pill); padding:.25rem .8rem;
+  box-shadow:2px 2px 0 var(--stamp); margin-bottom:var(--sp-3)}
+h2{font-size:clamp(1.7rem,5.5vw,var(--t-2xl)); letter-spacing:-.01em}
+h2 .kao{font-family:var(--f-mono); font-size:.45em; color:var(--sakura); font-weight:400;
+  margin-left:.5em; white-space:nowrap; vertical-align:middle}
+/* kaomoji in running text — must never break across lines mid-face */
+.kmj{white-space:nowrap}
+h3{font-size:var(--t-lg)}
+.lede{font-size:var(--t-md); color:var(--ink-soft); max-width:var(--measure); margin-top:var(--sp-3)}
+
+/* wavy divider */
+.wave{display:block; width:100%; height:20px; color:var(--line); margin:var(--sp-12) 0; opacity:.55}
+.wave svg{width:100%;height:100%}
+
+/* ═══ SPEECH BUBBLE ═══ */
+.say{display:flex; gap:var(--sp-3); align-items:flex-end; margin:var(--sp-4) 0}
+.say.right{flex-direction:row-reverse}
+.say-cat{width:74px; height:74px; flex:none}
+.bubble{position:relative; background:var(--paper); border:var(--bw) solid var(--line);
+  border-radius:var(--r-lg); padding:var(--sp-3) var(--sp-6); box-shadow:var(--pop);
+  font-family:var(--f-hand); font-size:var(--t-base); max-width:48ch}
+.bubble b{color:var(--sakura)}
+.bubble::before,.bubble::after{content:""; position:absolute; bottom:14px; width:0; height:0;
+  border-style:solid}
+.bubble::before{left:calc(var(--bw)*-1 - 15px); border-width:9px 15px 9px 0;
+  border-color:transparent var(--line) transparent transparent}
+.bubble::after{left:-11px; border-width:6px 11px 6px 0;
+  border-color:transparent var(--paper) transparent transparent}
+.say.right .bubble::before{left:auto; right:calc(var(--bw)*-1 - 15px); border-width:9px 0 9px 15px;
+  border-color:transparent transparent transparent var(--line)}
+.say.right .bubble::after{left:auto; right:-11px; border-width:6px 0 6px 11px;
+  border-color:transparent transparent transparent var(--paper)}
+
+/* ═══ SKILL GET — the mnemonic ═══ */
+/* the café menu board: wooden frame + wiped white board + marker tray */
+.skill{position:relative; background:var(--sun-soft); border:var(--bw) solid var(--line);
+  border-radius:var(--r-lg); box-shadow:var(--pop-lg);
+  padding:calc(var(--sp-8) + 6px) var(--sp-8) calc(var(--sp-8) + 10px);
+  margin-top:var(--sp-6); overflow:hidden}
+.skill::before{content:""; position:absolute; z-index:0; pointer-events:none;
+  top:12px; left:12px; right:12px; bottom:26px;
+  background:var(--paper);
+  background-image:repeating-linear-gradient(var(--paper) 0 30px, var(--panel) 30px 31px);
+  border:2px solid var(--line); border-radius:10px;
+  box-shadow:inset 0 3px 10px rgba(74,43,51,.10)}
+/* marker tray along the bottom rail */
+.skill::after{content:""; position:absolute; z-index:2; pointer-events:none;
+  left:12px; right:12px; bottom:8px; height:10px;
+  background-color:var(--sun);
+  background-image:linear-gradient(var(--sakura),var(--sakura)),linear-gradient(var(--mint),var(--mint));
+  background-size:30px 5px, 22px 5px;
+  background-position:right 14px center, right 52px center;
+  background-repeat:no-repeat;
+  border:2px solid var(--line); border-radius:4px}
+.skill > *{position:relative; z-index:1}
+.skill-tag{position:absolute; top:-2px; left:var(--sp-6); z-index:2;
+  background:var(--berry); color:var(--tag-ink); font-family:var(--f-mono); font-size:var(--t-xs);
+  font-weight:700; letter-spacing:.14em; padding:.3rem .8rem;
+  border:var(--bw) solid var(--line); border-top:0; border-radius:0 0 12px 12px}
+.skill q{display:block; font-family:var(--f-display); font-size:clamp(1.3rem,4vw,var(--t-xl));
+  quotes:"「" "」"; color:var(--ink); line-height:1.3; text-align:center; margin:var(--sp-2) 0}
+.skill .why{font-size:var(--t-sm); color:var(--ink-soft); margin-top:var(--sp-4);
+  border-top:2px dashed var(--line); padding-top:var(--sp-3)}
+.skill .why b{color:var(--ink)}
+
+/* ═══ STICKY NOTE — jokes & traps ═══ */
+.note{position:relative; background:var(--paper-2); border:var(--bw) solid var(--line);
+  border-radius:var(--r); box-shadow:var(--pop); padding:var(--sp-6) var(--sp-6) var(--sp-4);
+  font-family:var(--f-hand); font-size:var(--t-sm); margin-top:var(--sp-4);
+  transform:rotate(-.5deg)}
+.note:nth-of-type(even){transform:rotate(.6deg)}
+.note::before{content:""; position:absolute; top:-13px; left:50%; transform:translateX(-50%) rotate(-2deg);
+  width:88px; height:22px; background:var(--mint-soft); border:2px solid var(--line); border-radius:3px; opacity:.95}
+.note b{color:var(--berry)}
+.note-h{display:block; font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--lav); margin-bottom:var(--sp-2)}
+
+/* ═══ CAT CARDS ═══ */
+.duo{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--sp-6)}
+@media (max-width:780px){.duo{grid-template-columns:1fr}}
+.cat-card{background:var(--paper); border:var(--bw) solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--pop-lg); padding:var(--sp-6); display:flex; flex-direction:column; gap:var(--sp-4)}
+.cat-card.analog{--tone:var(--lav); --tone-soft:var(--lav-soft)}
+.cat-card.digital{--tone:var(--mint); --tone-soft:var(--mint-soft)}
+.cat-top{display:flex; align-items:center; gap:var(--sp-4); background:var(--tone-soft);
+  border:2px solid var(--line); border-radius:var(--r); padding:var(--sp-3) var(--sp-4)}
+.cat-art{width:88px; height:88px; flex:none}
+.cat-name{font-family:var(--f-display); font-size:var(--t-xl); color:var(--tone); line-height:1.05}
+.cat-role{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; letter-spacing:.08em;
+  color:var(--ink-soft); margin-top:var(--sp-1)}
+.cat-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--sp-2);
+  font-size:var(--t-sm)}
+/* Not a flex row: every inline child (each <b>) would become its own flex item, and a
+   nowrap flex container's min-content is the SUM of its items. A list item with two bold
+   phrases then refused to wrap and forced the whole card wider than a phone screen.
+   Normal text flow + an out-of-flow bullet lets it wrap word by word instead. */
+.cat-list li{position:relative; padding-left:1.2em}
+.cat-list li::before{content:"★"; position:absolute; left:0; top:.05em;
+  color:var(--tone); font-size:.85em}
+.cat-list b{color:var(--ink)}
+/* On narrow phones an 88px portrait beside one long display-size word ("Temporary",
+   "Functions") is wider than the screen, and a single word cannot wrap — Ch4 and Ch9
+   overflowed at 360px, a very common Android width. Tighten the card below 400px. */
+@media (max-width:400px){
+  .cat-card{padding:var(--sp-4)}
+  .cat-top{gap:var(--sp-3); padding:var(--sp-2) var(--sp-3)}
+  .cat-art{width:60px; height:60px}
+  .cat-name{font-size:var(--t-lg)}
+}
+
+/* ═══ STAT BLOCK — the nerd receipt ═══ */
+.stats{background:var(--night); border:var(--bw) solid var(--line); border-radius:var(--r);
+  box-shadow:var(--pop); overflow:hidden; font-family:var(--f-mono); font-size:var(--t-sm)}
+.stats-h{display:flex; justify-content:space-between; gap:var(--sp-3); padding:.5rem var(--sp-4);
+  background:var(--sun); color:var(--line); font-size:var(--t-xs); font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; border-bottom:var(--bw) solid var(--line)}
+.stats-b{padding:var(--sp-4); display:flex; flex-direction:column; gap:var(--sp-2); color:#FFE9D6}
+.row{display:flex; align-items:baseline; gap:var(--sp-2)}
+.row-k{color:#C3A4B0; min-width:0}
+.row-d{flex:1 1 1rem; border-bottom:2px dotted rgba(255,233,214,.28); transform:translateY(-.3em); min-width:.5rem}
+.row-v{color:#FFE9D6; font-weight:700; text-align:right; font-variant-numeric:tabular-nums; min-width:0}
+.row.tot{border-top:2px solid rgba(255,233,214,.35); padding-top:var(--sp-2); margin-top:var(--sp-1)}
+.row.tot .row-v{color:var(--sun); font-size:var(--t-md)}
+.stats-f{padding:.5rem var(--sp-4); border-top:2px dashed rgba(255,233,214,.28);
+  color:#C3A4B0; font-size:var(--t-xs)}
+
+/* ═══ GADGET — interactive instruments ═══ */
+.gadget{background:var(--paper); border:var(--bw) solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--pop-lg); padding:var(--sp-6); display:flex; flex-direction:column; gap:var(--sp-4)}
+.gadget-h{display:flex; justify-content:space-between; align-items:center; gap:var(--sp-3); flex-wrap:wrap}
+.gadget-t{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-soft)}
+.verdict{font-family:var(--f-display); font-size:var(--t-sm); padding:.25rem .8rem;
+  border-radius:var(--r-pill); border:2px solid var(--line); box-shadow:2px 2px 0 var(--stamp)}
+.verdict.ok{background:var(--mint); color:var(--line)}
+.verdict.bad{background:var(--berry); color:var(--tag-ink)}
+.screen{border:var(--bw) solid var(--line); border-radius:var(--r); background:var(--panel); overflow:hidden}
+.screen canvas{display:block; width:100%; height:auto}
+.ctl{display:flex; align-items:center; gap:var(--sp-3); flex-wrap:wrap}
+.ctl label{font-family:var(--f-mono); font-size:var(--t-sm); font-weight:700; color:var(--ink-soft); white-space:nowrap}
+.ctl output{font-family:var(--f-display); font-size:var(--t-md); color:var(--berry);
+  font-variant-numeric:tabular-nums; white-space:nowrap}
+input[type=range]{flex:1 1 11rem; min-width:9rem; accent-color:var(--sakura); height:1.8rem}
+select,input[type=number]{font-family:var(--f-mono); font-size:var(--t-sm); font-weight:700;
+  padding:.35rem .5rem; background:var(--paper-2); color:var(--ink);
+  border:2px solid var(--line); border-radius:10px}
+/* A select sizes itself to its longest option, and nothing else stops it growing past its
+   card: Ch6's subnet-mask menu was 53px wider than a 375px phone. */
+select{max-width:100%}
+.gsay{font-family:var(--f-hand); font-size:var(--t-sm); color:var(--ink-soft)}
+.gsay b{color:var(--berry)}
+.readout{display:flex; gap:var(--sp-4); flex-wrap:wrap}
+.readout div{background:var(--sun-soft); border:2px solid var(--line); border-radius:var(--r);
+  padding:var(--sp-2) var(--sp-4); display:flex; flex-direction:column; flex:1 1 8rem}
+.readout span{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft)}
+.readout b{font-family:var(--f-display); font-size:var(--t-lg); color:var(--ink); font-variant-numeric:tabular-nums}
+
+/* ═══ MENU CARDS ═══ */
+.menu{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr)); gap:var(--sp-4)}
+.item{background:var(--paper); border:var(--bw) solid var(--line); border-radius:var(--r);
+  box-shadow:var(--pop); padding:var(--sp-4) var(--sp-6) var(--sp-6); display:flex;
+  flex-direction:column; gap:var(--sp-2)}
+.item-tag{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--tone,var(--sakura))}
+.item-name{font-family:var(--f-display); font-size:var(--t-md)}
+.item p{font-size:var(--t-sm); color:var(--ink-soft)}
+
+/* ═══ STORY RAIL — how a long passage gets broken up ═══ */
+.story{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,16rem); gap:var(--sp-6);
+  align-items:start; margin-top:var(--sp-6)}
+@media (max-width:880px){.story{grid-template-columns:1fr}}
+.story-text{display:flex; flex-direction:column; gap:var(--sp-4); max-width:var(--measure)}
+.story-text p{font-size:var(--t-md)}
+.story-lead{font-family:var(--f-display); font-size:var(--t-lg); color:var(--tone,var(--sakura));
+  display:flex; align-items:baseline; gap:var(--sp-3)}
+.story-lead span:first-child{font-size:1.3em; line-height:1}
+.beat{display:flex; gap:var(--sp-3); align-items:flex-start}
+.beat-i{font-size:1.35rem; line-height:1.35; flex:none; width:1.6em; text-align:center}
+
+/* highlighter pen — sits behind the text, never over it */
+.hl,.hl-p,.hl-m{padding:0 .14em; border-radius:3px;
+  background:linear-gradient(transparent 56%, var(--sun-soft) 56% 94%, transparent 94%)}
+.hl-p{background:linear-gradient(transparent 56%, var(--sakura-soft) 56% 94%, transparent 94%)}
+.hl-m{background:linear-gradient(transparent 56%, var(--mint-soft) 56% 94%, transparent 94%)}
+
+/* figure card in the rail */
+.fig{margin:0; background:var(--paper); border:var(--bw) solid var(--line); border-radius:var(--r);
+  box-shadow:var(--pop); padding:var(--sp-4); display:flex; flex-direction:column; gap:var(--sp-3)}
+.fig + .fig{margin-top:var(--sp-4)}
+.fig-t{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--tone,var(--sakura))}
+.fig svg{width:100%; height:auto; display:block}
+.fig figcaption{font-family:var(--f-hand); font-size:var(--t-sm); color:var(--ink-soft);
+  border-top:2px dashed var(--line); padding-top:var(--sp-2)}
+
+.tablewrap{overflow-x:auto; border:var(--bw) solid var(--line); border-radius:var(--r);
+  background:var(--paper); box-shadow:var(--pop)}
+table{border-collapse:collapse; width:100%; font-family:var(--f-mono); font-size:var(--t-sm)}
+th,td{padding:.55rem var(--sp-4); text-align:left; border-bottom:2px solid var(--panel); white-space:nowrap}
+th{background:var(--lav-soft); font-size:var(--t-xs); font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink); border-bottom:var(--bw) solid var(--line)}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--sun-soft)}
+tr.hi td{background:var(--sakura-soft); font-weight:700}
+
+/* ═══ BOSS FIGHT (quiz) ═══ */
+.boss{position:sticky; top:var(--sp-2); z-index:6;
+  background:var(--night); border:var(--bw) solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--pop-lg); padding:var(--sp-6); display:flex; align-items:center;
+  gap:var(--sp-4); flex-wrap:nowrap; color:#FFE9D6; margin-bottom:var(--sp-6);
+  transition:padding .18s ease, border-radius .18s ease, box-shadow .18s ease}
+.boss svg{width:70px;height:70px;flex:none; transition:width .18s ease, height .18s ease}
+/* once it lifts off and floats, it shrinks out of the way */
+.boss.stuck{padding:var(--sp-3) var(--sp-4); border-radius:var(--r-pill); box-shadow:var(--pop)}
+.boss.stuck svg{width:40px;height:40px}
+.boss.stuck .boss-name{font-size:var(--t-sm)}
+.boss.stuck .hpbar{height:14px; margin-top:3px}
+.boss.stuck .hptext{display:none}
+.boss-info{flex:1 1 14rem; min-width:0}
+.boss-name{font-family:var(--f-display); font-size:var(--t-md); color:var(--sun)}
+.hpbar{height:20px; background:rgba(255,233,214,.16); border:2px solid #FFE9D6;
+  border-radius:var(--r-pill); overflow:hidden; margin-top:var(--sp-2)}
+.hpfill{height:100%; width:100%; background:var(--mint); transition:width .45s cubic-bezier(.2,.9,.3,1)}
+.hpfill.hurt{background:var(--sun)} .hpfill.dying{background:var(--berry)}
+.hptext{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; margin-top:var(--sp-1); color:#C3A4B0}
+
+.quiz{display:flex; flex-direction:column; gap:var(--sp-6)}
+.q{background:var(--paper); border:var(--bw) solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--pop); padding:var(--sp-6); display:flex; flex-direction:column; gap:var(--sp-3)}
+.q-num{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; letter-spacing:.12em;
+  color:var(--paper); background:var(--lav); border-radius:var(--r-pill); padding:.2rem .7rem;
+  align-self:flex-start}
+.q-text{font-family:var(--f-display); font-size:var(--t-md); line-height:1.45}
+.opts{display:grid; gap:var(--sp-2)}
+.opt{display:flex; align-items:baseline; gap:var(--sp-3); text-align:left; width:100%;
+  font-family:var(--f-body); font-size:var(--t-base); color:var(--ink); background:var(--paper-2);
+  border:2px solid var(--line); border-radius:var(--r); padding:.55rem var(--sp-4); cursor:pointer;
+  box-shadow:2px 2px 0 var(--stamp); transition:transform .12s, background .16s}
+.opt:hover:not(:disabled){transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--stamp); background:var(--sun-soft)}
+.opt:disabled{cursor:default}
+.opt .key{font-family:var(--f-mono); font-size:var(--t-sm); font-weight:700; color:var(--ink-soft)}
+.opt.right{background:var(--mint); color:var(--line)} .opt.right .key{color:var(--line)}
+.opt.wrong{background:var(--berry); color:var(--tag-ink)} .opt.wrong .key{color:var(--tag-ink)}
+.q-fb{display:none; font-family:var(--f-hand); font-size:var(--t-sm); color:var(--ink-soft);
+  border-top:2px dashed var(--line); padding-top:var(--sp-3)}
+.q-fb.show{display:block}
+.q-fb b{color:var(--berry)}
+.tally{position:sticky; bottom:var(--sp-4); z-index:5; width:fit-content; margin:var(--sp-6) auto 0;
+  display:flex; align-items:center; gap:var(--sp-3); flex-wrap:wrap; justify-content:center;
+  background:var(--paper); border:var(--bw) solid var(--line); border-radius:var(--r-pill);
+  box-shadow:var(--pop); padding:.5rem 1.1rem; font-family:var(--f-mono);
+  font-size:var(--t-sm); font-weight:700}
+.tally b{font-family:var(--f-display); color:var(--berry); font-size:var(--t-md)}
+.tally button{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; background:var(--sakura); color:var(--line); border:2px solid var(--line);
+  border-radius:var(--r-pill); padding:.25rem .8rem; cursor:pointer}
+.tally button:hover{background:var(--sun)}
+
+/* ═══ CHEAT SHEET ═══ */
+.sheet{background:var(--paper); border:var(--bw) solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--pop-lg); padding:var(--sp-8) var(--sp-6)}
+.sheet ol{margin:0; padding-left:1.4rem; display:flex; flex-direction:column; gap:var(--sp-4)}
+.sheet li{font-size:var(--t-base)}
+.sheet li::marker{font-family:var(--f-display); color:var(--sakura); font-weight:800}
+.sheet li b{color:var(--berry)}
+.sheet code{font-family:var(--f-mono); font-size:.9em; background:var(--sun-soft);
+  border:2px solid var(--line); border-radius:8px; padding:.05em .4em; color:var(--ink)}
+.sheet h4{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--paper); background:var(--sakura); border:2px solid var(--line);
+  border-radius:var(--r-pill); padding:.2rem .8rem; display:inline-block; margin:var(--sp-6) 0 var(--sp-3)}
+.sheet h4:first-child{margin-top:0}
+
+footer{margin-top:var(--sp-16); padding:var(--sp-8) 0 var(--sp-16); border-top:var(--bw) dashed var(--line);
+  display:flex; justify-content:space-between; align-items:center; gap:var(--sp-4); flex-wrap:wrap;
+  font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; color:var(--ink-soft)}
+
+/* ═══ SHARED ADDITIONS (Ch4–Ch8) ═══════════════════════════ */
+
+/* a compact spec list */
+.specs{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr)); gap:var(--sp-4)}
+.spec-card{background:var(--paper); border:var(--bw) solid var(--line); border-radius:var(--r);
+  box-shadow:var(--pop); padding:var(--sp-4) var(--sp-5,1.25rem) var(--sp-5,1.25rem);
+  display:flex; flex-direction:column; gap:var(--sp-2); border-top:5px solid var(--tone,var(--sakura))}
+.spec-card h4{font-family:var(--f-display); font-size:var(--t-md)}
+.spec-card .sc-tag{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--tone,var(--sakura))}
+.spec-card p{font-size:var(--t-sm); color:var(--ink-soft)}
+.spec-card ul{margin:0; padding-left:1.1rem; font-size:var(--t-sm); color:var(--ink-soft);
+  display:flex; flex-direction:column; gap:var(--sp-1)}
+.spec-card b{color:var(--ink)}
+
+/* versus block — two poles side by side */
+.vs{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:var(--sp-4);
+  align-items:center; margin-top:var(--sp-4)}
+@media (max-width:760px){.vs{grid-template-columns:1fr} .vs-mid{justify-self:center}}
+.vs-mid{font-family:var(--f-display); font-size:var(--t-lg); color:var(--paper);
+  background:var(--line); border-radius:50%; width:2.6em; height:2.6em;
+  display:grid; place-items:center; flex:none}
+
+/* a picker row of pressable chips */
+.picker{display:flex; flex-wrap:wrap; gap:var(--sp-2)}
+.pick{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; letter-spacing:.04em;
+  padding:.35rem .7rem; border-radius:var(--r-pill); background:var(--paper-2); color:var(--ink);
+  border:2px solid var(--line); box-shadow:2px 2px 0 var(--stamp); cursor:pointer;
+  transition:transform .12s, background .16s}
+.pick:hover{transform:translate(-2px,-2px); background:var(--sun-soft)}
+.pick[aria-pressed="true"]{background:var(--sakura); color:var(--tag-ink); transform:translate(-1px,-1px)}
+.pick:disabled{opacity:.45; cursor:not-allowed; transform:none}
+
+/* a wide callout for the one big formula of a section */
+.formula{background:var(--night); color:#FFE9D6; border:var(--bw) solid var(--line);
+  border-radius:var(--r); box-shadow:var(--pop); padding:var(--sp-4) var(--sp-6);
+  font-family:var(--f-mono); font-size:var(--t-md); font-weight:700; text-align:center;
+  overflow-x:auto; margin-top:var(--sp-4)}
+.formula em{color:var(--sun); font-style:normal}
+.formula small{display:block; font-size:var(--t-xs); color:#C3A4B0; font-weight:400; margin-top:var(--sp-2)}
+
+/* a small inline key/value strip used under figures */
+.kv{display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-2)}
+.kv span{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700;
+  background:var(--paper-2); border:2px solid var(--line); border-radius:var(--r-pill);
+  padding:.2rem .6rem; color:var(--ink)}
+
+/* .chat — a multi-turn exchange, tighter than stacked .say blocks */
+.chat{display:flex; flex-direction:column; gap:var(--sp-2); margin:var(--sp-6) 0}
+.chat .say{margin:0}
+.chat .say + .say{margin-top:calc(var(--sp-2) * -1 + 6px)}
+.chat-who{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-faint); margin-left:calc(74px + var(--sp-3))}
+.chat.right-lead .chat-who{margin-left:0; margin-right:calc(74px + var(--sp-3)); text-align:right}
+
+/* .catline — a live reaction inside a gadget, driven by the gadget's state */
+.catline{display:flex; align-items:center; gap:var(--sp-3);
+  background:var(--paper-2); border:2px dashed var(--line); border-radius:var(--r);
+  padding:var(--sp-2) var(--sp-4); margin-top:var(--sp-2)}
+.catline svg{width:52px; height:52px; flex:none}
+.catline p{font-family:var(--f-hand); font-size:var(--t-sm); color:var(--ink-soft)}
+.catline p b{color:var(--ink)}
+
+/* ringside cats at the boss fight */
+.ringside{display:flex; align-items:flex-end; justify-content:center; gap:var(--sp-4);
+  margin-bottom:var(--sp-4)}
+.ringside figure{margin:0; display:flex; flex-direction:column; align-items:center; gap:var(--sp-2);
+  flex:0 0 auto}
+.ringside svg{width:76px; height:76px}
+.ringside figcaption{font-family:var(--f-hand); font-size:var(--t-sm); color:var(--ink-soft);
+  background:var(--paper); border:2px solid var(--line); border-radius:var(--r-pill);
+  padding:.2rem .7rem; box-shadow:2px 2px 0 var(--stamp); white-space:nowrap;
+  max-width:42vw; overflow:hidden; text-overflow:ellipsis}
+
+/* ═══ CHANT BOARD — the shout-along block at the end of the song ═══ */
+/* Used by every chapter from Ch4 on. The markup is .board > h3 + .lyric > .lyric-line > strong. */
+.board{background:var(--paper); border:var(--bw) solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--pop-lg); padding:var(--sp-6) var(--sp-6) var(--sp-8)}
+.lyric{display:flex; flex-direction:column; gap:var(--sp-3); margin-top:var(--sp-4);
+  counter-reset:chant}
+.lyric-line{position:relative; counter-increment:chant; margin:0;
+  background:var(--paper-2); border:2px solid var(--line); border-left:9px solid var(--tone,var(--sakura));
+  border-radius:var(--r); box-shadow:2px 2px 0 var(--stamp);
+  padding:var(--sp-3) var(--sp-4) var(--sp-3) calc(var(--sp-4) + 1.4rem)}
+.lyric-line::before{content:counter(chant); position:absolute; left:var(--sp-3); top:.55rem;
+  font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; color:var(--ink-faint)}
+.lyric-line strong{font-family:var(--f-display); font-size:var(--t-base); line-height:1.4;
+  font-weight:800}
+.lyric-line:nth-child(6n+1){--tone:var(--sakura)}
+.lyric-line:nth-child(6n+2){--tone:var(--sun)}
+.lyric-line:nth-child(6n+3){--tone:var(--mint)}
+.lyric-line:nth-child(6n+4){--tone:var(--lav)}
+.lyric-line:nth-child(6n+5){--tone:var(--sky)}
+.lyric-line:nth-child(6n+6){--tone:var(--berry)}
+
+/* .brief — the job ticket above a scenario gadget (Ch8) */
+.brief{background:var(--lav-soft); border:2px solid var(--line); border-radius:var(--r);
+  padding:var(--sp-3) var(--sp-4); display:flex; gap:var(--sp-3); align-items:flex-start}
+.brief i{font-style:normal; font-size:1.5rem; line-height:1.2; flex:none}
+.brief b{display:block; font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft)}
+.brief p{font-size:var(--t-base)}
+
+/* .fp — a two-way sorting drill (Ch8) */
+.fp-card{background:var(--paper-2); border:var(--bw) solid var(--line); border-radius:var(--r);
+  box-shadow:var(--pop); padding:var(--sp-4) var(--sp-6); text-align:center;
+  font-family:var(--f-display); font-size:var(--t-md); line-height:1.35}
+.fp-btns{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-3)}
+@media (max-width:520px){.fp-btns{grid-template-columns:1fr}}
+.fp-btns button{cursor:pointer; font-family:var(--f-display); font-size:var(--t-md);
+  color:var(--ink); background:var(--paper); border:var(--bw) solid var(--line);
+  border-radius:var(--r); box-shadow:var(--pop); padding:var(--sp-3) var(--sp-4);
+  transition:transform .12s ease, background .16s ease}
+.fp-btns button:hover:not(:disabled){transform:translate(-2px,-2px); background:var(--sun-soft)}
+.fp-btns button:disabled{cursor:default}
+.fp-btns button small{display:block; font-family:var(--f-mono); font-size:var(--t-xs);
+  font-weight:700; color:var(--ink-soft); letter-spacing:.06em}
+.fp-btns button.right{background:var(--mint); color:var(--line)}
+.fp-btns button.right small{color:var(--line)}
+.fp-btns button.wrong{background:var(--berry); color:var(--tag-ink)}
+.fp-btns button.wrong small{color:var(--tag-ink)}
+
+/* ═══ CH9 ADDITIONS ═══════════════════════════════════════ */
+
+/* A rule for every bar in this chapter, learned the hard way on Ch8's reach chart:
+   a fill colour alone is not a reliable edge. --sun-soft on --panel measured 1.03:1 and
+   mint on cream 2.24:1 in light mode, while --line on the dark --panel track measured
+   1.5:1. So every bar here is outlined in --ink, the one token built to contrast with
+   whatever surface it sits on, and every fill ends in an --ink edge. */
+
+/* .legend — a key under a canvas */
+.legend{display:flex; gap:var(--sp-4); flex-wrap:wrap; font-family:var(--f-mono); font-size:var(--t-xs);
+  font-weight:700; color:var(--ink-soft)}
+.legend span{display:inline-flex; align-items:center; gap:.4rem}
+.legend i{display:inline-block; width:22px; height:6px; border-radius:3px; background:var(--tone);
+  border:1px solid var(--ink)}
+
+/* .ohm — the cover-it triangle */
+.ohm{display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); gap:var(--sp-6); align-items:center}
+@media (max-width:720px){.ohm{grid-template-columns:1fr}}
+.ohm > svg{width:100%; max-width:15rem; height:auto; justify-self:center; overflow:visible}
+.tri-r{cursor:pointer; outline:none}
+.tri-r path{fill:var(--paper-2); stroke:var(--line); stroke-width:4; stroke-linejoin:round;
+  transition:fill .16s ease}
+.tri-r:hover path{fill:var(--sun-soft)}
+.tri-r.on path{fill:var(--sun)}
+.tri-r:focus-visible path{stroke:var(--sakura); stroke-width:7}
+.tri-r text{font-family:var(--f-display); font-size:46px; font-weight:800; fill:var(--ink);
+  pointer-events:none}
+.tri-r.on text{fill:var(--tag-ink)}
+.ohm-io{display:flex; flex-direction:column; gap:var(--sp-3); min-width:0}
+.ohm-in{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:var(--sp-2) var(--sp-3);
+  align-items:center; font-family:var(--f-mono); font-size:var(--t-sm); font-weight:700; color:var(--ink)}
+.ohm-in input{width:100%; min-width:0}
+.ohm-in small{color:var(--ink-soft)}
+.ohm-eq{font-family:var(--f-mono); font-size:var(--t-md); font-weight:700; background:var(--night);
+  color:#FFE9D6; border:var(--bw) solid var(--line); border-radius:var(--r); padding:var(--sp-3) var(--sp-4);
+  text-align:center; overflow-x:auto}
+.ohm-eq em{color:var(--sun); font-style:normal}
+.ohm-eq small{display:block; font-size:var(--t-xs); color:#C3A4B0; font-weight:400; margin-top:var(--sp-1)}
+
+/* .ckt / .cr — series & parallel, one row per load */
+.ckt{display:grid; grid-template-columns:minmax(0,17rem) minmax(0,1fr); gap:var(--sp-6); align-items:start}
+@media (max-width:760px){.ckt{grid-template-columns:1fr}}
+.ckt > svg{width:100%; max-width:17rem; height:auto; justify-self:center}
+.cr{display:grid; grid-template-columns:5.6rem minmax(0,1fr) 4.8rem; gap:var(--sp-2) var(--sp-3);
+  align-items:center; font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700;
+  padding:var(--sp-2) var(--sp-3); border:2px solid var(--line); border-radius:var(--r);
+  background:var(--paper-2)}
+.cr + .cr{margin-top:var(--sp-2)}
+.cr.top{background:var(--sun-soft)}
+/* --ink-soft on --sun-soft is only 4.17:1 in light mode, so a highlighted row's labels go full ink */
+.cr.top .cr-k{color:var(--ink)}
+.cr-n{color:var(--ink); white-space:nowrap}
+.cr-k{color:var(--ink-soft); white-space:nowrap}
+.cr-v{text-align:right; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+.cr input[type=range]{min-width:0; height:1.5rem}
+.bar{height:14px; border:2px solid var(--ink); border-radius:var(--r-pill); background:var(--panel);
+  overflow:hidden}
+.bar span{display:block; height:100%; background:var(--tone,var(--lav)); border-right:2px solid var(--ink);
+  transition:width .2s ease}
+
+/* .fault — the grounding scene */
+.fault{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,17rem); gap:var(--sp-6); align-items:center}
+@media (max-width:780px){.fault{grid-template-columns:1fr}}
+.fault > svg{width:100%; height:auto}
+.fault .stack{min-width:0}
+.split{display:flex; height:28px; border:2px solid var(--ink); border-radius:var(--r-pill);
+  overflow:hidden; background:var(--panel)}
+.split span{display:grid; place-items:center; font-family:var(--f-mono); font-size:var(--t-xs);
+  font-weight:700; color:var(--tag-ink); white-space:nowrap; overflow:hidden; min-width:0;
+  transition:flex-basis .3s ease}
+.split .s-g{background:var(--mint)}
+.split .s-p{background:var(--berry)}
+.split .s-g + .s-p{border-left:2px solid var(--ink)}
+.flow{fill:none; stroke-linecap:round; stroke-dasharray:4 14; animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+
+/* .loadbar — the 80 percent planner */
+.loadbar{position:relative; height:30px; border:2px solid var(--ink); border-radius:var(--r-pill);
+  background:var(--panel); overflow:hidden}
+.loadbar .lb-f{position:absolute; left:0; top:0; bottom:0; background:var(--mint);
+  border-right:2px solid var(--ink); transition:width .25s ease, background .2s ease}
+.loadbar.over .lb-f{background:var(--berry)}
+.loadbar .lb-80{position:absolute; top:0; bottom:0; left:80%; border-left:3px dashed var(--ink)}
+.lb-scale{position:relative; height:1.2rem; font-family:var(--f-mono); font-size:var(--t-xs);
+  font-weight:700; color:var(--ink-soft); margin-top:var(--sp-1)}
+.lb-scale span{position:absolute; top:0; white-space:nowrap}
+.lb-scale .s0{left:0} .lb-scale .s100{right:0}
+.lb-scale .s80{left:80%; transform:translateX(-50%); color:var(--ink)}
+.loaded{display:flex; flex-wrap:wrap; gap:var(--sp-2); min-height:2rem}
+.loaded button{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; cursor:pointer;
+  padding:.25rem .6rem; border-radius:var(--r-pill); background:var(--paper-2); color:var(--ink);
+  border:2px solid var(--line)}
+.loaded button:hover{background:var(--berry-soft)}
+.loaded button.bad{background:var(--berry); color:var(--tag-ink)}
+.loaded em{font-family:var(--f-hand); font-size:var(--t-sm); font-style:normal; color:var(--ink-soft)}
+</style>
+
+<!-- ══════════════ HERO ══════════════ -->
+<header class="hero">
+  <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div>
+      <span class="tab"><i></i>Now open · Chapter 9</span>
+      <h1><small>CTS ☆ CHAPTER 9</small>Café<br>Ohm</h1>
+      <p class="hero-sub">Electrical systems — volts, amps, ohms and watts, and why the espresso machine
+        is banned from the AV circuit. <b>Anna is AC</b>: back and forth, all day. <b>Digi is DC</b>:
+        one direction, no drama. <span class="kmj">(=^･ω･^=)⚡</span></p>
+      <nav class="chips">
+        <a class="chip" href="#charge">🔋 1 · volts &amp; amps</a>
+        <a class="chip" href="#acdc">〰️ 2 · DC &amp; AC</a>
+        <a class="chip" href="#paths">🏠 3 · current paths</a>
+        <a class="chip" href="#resist">🧱 4 · resistance &amp; impedance</a>
+        <a class="chip" href="#power">💡 5 · power</a>
+        <a class="chip" href="#ohm">🔺 6 · Ohm's law</a>
+        <a class="chip" href="#circuits">🔗 7 · series &amp; parallel</a>
+        <a class="chip" href="#earth">🌍 8 · safety grounding</a>
+        <a class="chip" href="#loop">🔇 9 · isolated ground</a>
+        <a class="chip" href="#dist">🏢 10 · power distribution</a>
+        <a class="chip" href="#safety">🦺 11 · electrical safety</a>
+        <a class="chip" href="#song">🎵 the song</a>
+        <a class="chip" href="#quiz">⚔️ boss ×9</a>
+        <a class="chip" href="#sheet">📋 cheat sheet</a>
+      </nav>
+    </div>
+    <div class="hero-cats" aria-hidden="true">
+      <svg class="bob" viewBox="0 0 120 120"><use href="#anna-coffee"/></svg>
+      <svg class="bob2" viewBox="0 0 120 120"><use href="#digi"/></svg>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ══════════════ 1 · VOLTS & AMPS ══════════════ -->
+<section id="charge">
+  <div class="head">
+    <span class="lv">Lv.1 · potential difference &amp; current</span>
+    <h2>Push, then flow <span class="kao">🔋</span></h2>
+    <p class="lede">At some point every AV system needs power, and electrical engineers and electricians
+      plan and install the systems that deliver it. Your job is to speak their language — starting with
+      <b>voltage, current, resistance, impedance, series and parallel circuits, Ohm's law, power, and
+      grounding</b>.</p>
+  </div>
+
+  <div class="chat">
+    <span class="chat-who">Behind the counter · 06:55</span>
+    <div class="say">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#anna-coffee"/></svg>
+      <div class="bubble">I just need to know one thing about electricity: <b>does the espresso machine
+        turn on</b>.</div>
+    </div>
+    <div class="say right">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#digi-smug"/></svg>
+      <div class="bubble">Then you need four words. <b>Volts push. Amps flow.</b> Ohms and watts can
+        wait until after your coffee.</div>
+    </div>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>Volts push. Amps flow.</q>
+    <p class="why"><b>Electrical potential difference, often referred to as voltage, is the force
+      (electrical pressure) that causes electrons to flow through an electrical conductor.</b> Its symbol
+      is <b>E</b> (electromotive force, EMF, is a legacy term) or sometimes <b>V</b>, and it is measured in
+      <b>volts (V)</b>. <b>The flow of electrons through a conductor is called current</b> — symbol
+      <b>I</b>, measured in <b>amperes (A)</b>, often called amps. So when the exam asks what voltage
+      forces through a conductor, the answer is <b>current</b> — not ohms, not watts, and definitely not
+      neutrons.</p>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>More amps means more electrons, not faster ones.</q>
+    <p class="why">The book is precise about this and it is a lovely trap: <b>an increase in current is an
+      increase in the number of electrons flowing in the circuit, not an increase in the speed of flow
+      through the conductor, which is constant for any medium.</b> Devices that need power are said to
+      <b>draw</b> current from a power source — they take more electrons, not quicker ones.</p>
+  </div>
+
+  <h3 style="margin-top:var(--sp-8)">The five quantities, in one table 📋</h3>
+  <p class="lede" style="margin-bottom:var(--sp-4)">This is the book's Table 9-1, and it answers three of
+    the nine review questions on its own.</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>parameter</th><th>symbol</th><th>definition</th><th>unit</th><th>abbr.</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Voltage</b></td><td>V or E</td><td>Potential difference (electrical pressure)</td><td>Volt</td><td>V</td></tr>
+        <tr class="hi"><td><b>Current</b></td><td>I</td><td>Electron flow</td><td>Ampere (Amp)</td><td>A</td></tr>
+        <tr><td><b>Resistance</b></td><td>R</td><td>Opposition to electron flow in a DC circuit</td><td>Ohm</td><td>Ω</td></tr>
+        <tr class="hi"><td><b>Impedance</b></td><td>Z</td><td>Total opposition to electron flow in a circuit</td><td>Ohm</td><td>Ω</td></tr>
+        <tr><td><b>Power</b></td><td>P</td><td>Rate at which work is done</td><td>Watt</td><td>W</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="note-h">⚠ the letter that isn't the thing</span>
+    Current's symbol is <b>I</b>, not C. Voltage's symbol can be <b>E</b> or <b>V</b>. And <b>resistance
+    and impedance share one unit</b> — the ohm — which is exactly why the exam likes to swap them.
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ 2 · DC & AC ══════════════ -->
+<section id="acdc">
+  <div class="head">
+    <span class="lv">Lv.2 · direct &amp; alternating current</span>
+    <h2>One way, or back and forth <span class="kao">〰️</span></h2>
+    <p class="lede">There are two types of electrical current, and this chapter's two cats were drawn
+      for them before either of us knew it.</p>
+  </div>
+
+  <div class="duo">
+    <article class="cat-card digital">
+      <div class="cat-top">
+        <svg class="cat-art" viewBox="0 0 120 120" aria-hidden="true"><use href="#digi"/></svg>
+        <div>
+          <div class="cat-name">DC · Digi</div>
+          <div class="cat-role">direct current · one direction</div>
+        </div>
+      </div>
+      <ul class="cat-list">
+        <li><b>Flows in one direction</b> — <b>negative to positive</b></li>
+        <li><b>Batteries and USB chargers</b> are DC devices, with a positive and a negative electrode</li>
+        <li>The negative electrode <b>releases electrons</b>; the positive electrode <b>attracts</b> them</li>
+        <li>The current <b>may not be continuous and may vary in level</b></li>
+        <li><b>Most electronic equipment runs on DC</b>, from an external supply or a mains-powered DC supply
+          inside the equipment</li>
+        <li><b>Most digital data signaling is DC</b></li>
+      </ul>
+    </article>
+    <article class="cat-card analog">
+      <div class="cat-top">
+        <svg class="cat-art" viewBox="0 0 120 120" aria-hidden="true"><use href="#anna"/></svg>
+        <div>
+          <div class="cat-name">AC · Anna</div>
+          <div class="cat-role">alternating current · reverses</div>
+        </div>
+      </div>
+      <ul class="cat-list">
+        <li><b>Reverses its polarity, and its direction of flow, at regular intervals</b></li>
+        <li>The frequency of the reversals is measured in <b>hertz</b> (cycles per second)</li>
+        <li>Wall-outlet mains: <b>120V at 60Hz</b> in North America, <b>220V at 50Hz</b> in Europe</li>
+        <li>Elsewhere: <b>100V, 120V, 220V or 230V</b>, at <b>50Hz or 60Hz</b></li>
+        <li>Quoted AC values are generally <b>RMS</b></li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="gadget" style="margin-top:var(--sp-6)">
+    <div class="gadget-h">
+      <span class="gadget-t">🎛 gadget 01 · Digi's DC, Anna's AC</span>
+      <span class="verdict ok" id="sc-v">AC · 60 Hz</span>
+    </div>
+    <div class="picker" id="sc-mode">
+      <button class="pick" type="button" data-m="dc" aria-pressed="false">🔋 DC · battery</button>
+      <button class="pick" type="button" data-m="na" aria-pressed="true">🇺🇸 AC · 120 V · 60 Hz</button>
+      <button class="pick" type="button" data-m="eu" aria-pressed="false">🇪🇺 AC · 220 V · 50 Hz</button>
+    </div>
+    <div class="screen"><canvas id="sc" width="1000" height="280" aria-label="Oscilloscope trace of the selected current."></canvas></div>
+    <div class="legend">
+      <span style="--tone:var(--lav)"><i></i>AC trace (Anna)</span>
+      <span style="--tone:var(--mint)"><i></i>DC trace (Digi)</span>
+      <span style="--tone:var(--sun)"><i></i>RMS — the value that gets quoted</span>
+      <span style="--tone:var(--sakura)"><i></i>electrons along the wire</span>
+    </div>
+    <div class="readout">
+      <div><span>voltage</span><b id="sc-r1">120 V</b></div>
+      <div><span>direction</span><b id="sc-r2">reverses</b></div>
+      <div><span>frequency</span><b id="sc-r3">60 Hz</b></div>
+    </div>
+    <div class="catline">
+      <svg viewBox="0 0 120 120" aria-hidden="true" id="sc-cat"><use href="#anna"/></svg>
+      <p id="sc-say">That's me. Back and forth <b>60 times a second</b>, at <b>120 V</b>.</p>
+    </div>
+  </div>
+
+  <div class="story" style="--tone:var(--sun)">
+    <div class="story-text">
+      <p class="story-lead"><span>🔌</span><span>What comes out of the wall</span></p>
+      <div class="beat">
+        <span class="beat-i">🗺</span>
+        <p>Mains power is <span class="hl">typically 120V at a frequency of 60Hz in North America and
+          220V at 50Hz in Europe</span>. In other places it may be <b>100V, 120V, 220V, or 230V</b>, at
+          either <b>50Hz or 60Hz</b>. The Americans get more hertz; the Europeans get more volts.</p>
+      </div>
+      <div class="beat">
+        <span class="beat-i">📏</span>
+        <p>Every one of those numbers is an average. <span class="hl-m">The values quoted for AC currents
+          and voltages are generally root mean square (RMS)</span> — an algorithm that <b>calculates an
+          average effective value, taking into account both positive and negative values</b>. A plain
+          average of a sine wave would be zero, which would be a very unhelpful thing to print on a plug.</p>
+      </div>
+      <div class="beat">
+        <span class="beat-i">⚠️</span>
+        <p><b>“Low voltage” is not low.</b> Definitions vary between jurisdictions, but <span class="hl-p">low
+          voltage (LV) is usually considered as ranging between approximately 50V and 1000V AC</span>, and
+          <b>extra low voltage (ELV) generally includes anything under 50V AC</b>. The wall outlet is LV.</p>
+      </div>
+    </div>
+    <figure class="fig" style="--tone:var(--sun)">
+      <span class="fig-t">the voltage ladder</span>
+      <svg viewBox="0 0 200 190" role="img" aria-label="Extra low voltage below 50 volts AC; low voltage from about 50 to 1000 volts AC, which includes wall outlets.">
+        <rect x="14" y="10" width="172" height="104" rx="10" fill="var(--sun-soft)" stroke="var(--line)" stroke-width="4"/>
+        <text x="26" y="34" font-family="monospace" font-size="15" font-weight="700" fill="var(--ink)">LV · low voltage</text>
+        <text x="26" y="54" font-family="monospace" font-size="13" fill="var(--ink)">≈ 50 V – 1000 V AC</text>
+        <text x="26" y="80" font-family="monospace" font-size="13" font-weight="700" fill="var(--ink)">🔌 120 · 220 · 230 V</text>
+        <text x="26" y="100" font-family="monospace" font-size="12" fill="var(--ink)">the wall outlet lives here</text>
+        <rect x="14" y="124" width="172" height="56" rx="10" fill="var(--mint-soft)" stroke="var(--line)" stroke-width="4"/>
+        <text x="26" y="148" font-family="monospace" font-size="15" font-weight="700" fill="var(--ink)">ELV · extra low</text>
+        <text x="26" y="168" font-family="monospace" font-size="13" fill="var(--ink)">under 50 V AC</text>
+      </svg>
+      <figcaption>If someone calls the wall outlet “only low voltage”, they are technically right and
+        practically about to have a bad day.</figcaption>
+    </figure>
+  </div>
+
+  <div class="note">
+    <span class="note-h">🤓 which way do the arrows point?</span>
+    The book describes <b>electron flow</b>: in DC, <b>negative to positive</b>. Many schematics draw
+    “conventional current” the other way, positive to negative — same circuit, arrows reversed. On the
+    exam, go with the book.
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ 3 · CURRENT PATHS ══════════════ -->
+<section id="paths">
+  <div class="head">
+    <span class="lv">Lv.3 · current paths</span>
+    <h2>Ohm sweet ohm <span class="kao">🏠</span></h2>
+    <p class="lede"><b>Electrical current is the flow of electrons from the power source, through the
+      circuit, and back to the source.</b> It is a round trip, every time.</p>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>Ohm sweet ohm — current always goes home.</q>
+    <p class="why">The review asks what a current is always seeking to return to, and it offers
+      <b>Battery</b>, <b>Load</b>, <b>Ground</b> and <b>Source</b>. Ground is the trap — it sounds so
+      electrical. The book's answer is <b>the source</b>: current flows <b>from the power source, through
+      the circuit, and back to the source</b>. A battery is <em>a</em> source, but not every source is a
+      battery.</p>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>Current takes every road — mostly the easy one.</q>
+    <p class="why"><b>The current will take all available conducting pathways in its return to the
+      source.</b> Because the amount of current depends on the resistance of the path, <b>the majority of
+      the current will take the pathway of lowest resistance, but all available pathways will have current
+      flow that is dependent on their resistance.</b> Remember that “all” — it is the whole reason safety
+      grounding works, three levels from now.</p>
+  </div>
+
+  <div class="chat right-lead">
+    <span class="chat-who">A short, sharp lesson</span>
+    <div class="say right">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#digi-work"/></svg>
+      <div class="bubble">When a conductive path bypasses part of the circuit, that's a <b>short
+        circuit</b>. And if a <b>person</b> offers a conducting pathway…</div>
+    </div>
+    <div class="say">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#anna-oh"/></svg>
+      <div class="bubble">…some of the current goes <b>through them</b>?</div>
+    </div>
+    <div class="say right">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#digi-zap"/></svg>
+      <div class="bubble">An electric shock, <b>from trivial to fatal, depending on the voltage in the
+        circuit and the resistance of the human</b>. Or cat. I was demonstrating.</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-h">⚡ “it's the amps that kill you”</span>
+    Electricians love that line. The book says shock severity depends on <b>the voltage in the circuit and
+    the resistance of the human</b>. They are the same sentence: the current through you is <b>I = V/R</b>,
+    set by exactly those two things. Level 6 will prove it.
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ 4 · RESISTANCE & IMPEDANCE ══════════════ -->
+<section id="resist">
+  <div class="head">
+    <span class="lv">Lv.4 · resistance &amp; impedance</span>
+    <h2>DC resists, AC impedes <span class="kao">🧱</span></h2>
+    <p class="lede"><b>The amount of current that flows in a circuit is dependent on the resistance in the
+      circuit.</b> Two words for “getting in the way”, and the exam cares a lot about which is which.</p>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>DC resists. AC impedes.</q>
+    <p class="why"><b>Resistance is the opposition to current flow in a circuit element</b> — symbol
+      <b>R</b>, measured in <b>ohms (Ω)</b>, and <b>in a DC circuit, resistance is the only form of
+      opposition to current flow</b>. <b>Impedance (Z)</b>, also in ohms, <b>is the total opposition to
+      current flow in a circuit</b>: resistance <b>plus reactance (X)</b>. So when the review asks for
+      “the opposition to the flow of current in an <b>AC</b> circuit”, the answer is <b>impedance</b> —
+      and <em>Resistance</em> is sitting right next to it to catch you.</p>
+  </div>
+
+  <div class="story" style="--tone:var(--lav)">
+    <div class="story-text">
+      <p class="story-lead"><span>🧵</span><span>What makes a wire resist</span></p>
+      <div class="beat">
+        <span class="beat-i">🔬</span>
+        <p><span class="hl">The resistance of a conductor is a property of the material it is made from,
+          its length, and its cross-sectional area.</span> Conductor size is measured in cross-sectional
+          area — or sometimes by <b>wire gauge</b> in the United States.</p>
+      </div>
+      <div class="beat">
+        <span class="beat-i">📏</span>
+        <p><b>Fat and short beats thin and long.</b> <span class="hl-m">For a given material, resistance
+          decreases as conductor size increases</span>, so one way to cut resistance is a larger cable. But
+          <b>resistance increases with cable length</b>, so a longer run gives <b>a lower voltage at the end
+          of the cable — voltage drop</b>.</p>
+      </div>
+      <div class="beat">
+        <span class="beat-i">📉</span>
+        <p>Too much of it and things fail: <span class="hl-p">when resistance is too high, it will degrade
+          the signal or even prevent an effective current from flowing</span>.</p>
+      </div>
+    </div>
+    <figure class="fig" style="--tone:var(--lav)">
+      <span class="fig-t">same material, three wires</span>
+      <svg viewBox="0 0 200 170" role="img" aria-label="A short thick wire has least resistance; a long thin wire has most.">
+        <rect x="12" y="16" width="70" height="26" rx="13" fill="var(--mint-soft)" stroke="var(--line)" stroke-width="4"/>
+        <text x="92" y="35" font-family="monospace" font-size="13" font-weight="700" fill="var(--ink)">fat · short</text>
+        <text x="92" y="52" font-family="monospace" font-size="12" fill="var(--ink)">least R</text>
+        <rect x="12" y="72" width="130" height="14" rx="7" fill="var(--sun-soft)" stroke="var(--line)" stroke-width="4"/>
+        <text x="150" y="84" font-family="monospace" font-size="12" font-weight="700" fill="var(--ink)">more</text>
+        <rect x="12" y="116" width="176" height="7" rx="3.5" fill="var(--berry-soft)" stroke="var(--line)" stroke-width="3"/>
+        <text x="12" y="148" font-family="monospace" font-size="13" font-weight="700" fill="var(--ink)">thin · long → most R</text>
+        <text x="12" y="164" font-family="monospace" font-size="12" fill="var(--ink)">and a voltage drop at the end</text>
+      </svg>
+      <figcaption>Longer adds resistance; bigger takes it away.</figcaption>
+    </figure>
+  </div>
+
+  <div class="formula">
+    Z = <em>R</em> + <em>X</em>  ·  impedance = resistance + reactance
+    <small>X = X<sub>C</sub> (capacitive) and inductive reactance · in DC the frequency is zero, so X = 0 and Z = R</small>
+  </div>
+
+  <div class="chat">
+    <span class="chat-who">The one sentence that makes impedance make sense</span>
+    <div class="say">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#anna"/></svg>
+      <div class="bubble">So <b>reactance</b> only shows up for me? For AC?</div>
+    </div>
+    <div class="say right">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#digi-smug"/></svg>
+      <div class="bubble"><b>Reactance is caused by changes in the voltage and current and is directly
+        related to the frequency.</b> My frequency is zero. So my reactance is zero, and <b>my impedance
+        equals my resistance</b>. Tidy.</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-h">✏️ a typo worth knowing about</span>
+    The book gives reactance's two components as <b>capacitive reactance (X<sub>C</sub>)</b>, due to
+    capacitance, and <b>inductive reactance</b>, due to inductance — but prints the inductive one as
+    <b>X<sub>R</sub></b>. Almost everywhere else you will see <b>X<sub>L</sub></b> (L for inductance). Same
+    thing; don't let the letter throw you.
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ 5 · POWER ══════════════ -->
+<section id="power">
+  <div class="head">
+    <span class="lv">Lv.5 · power</span>
+    <h2>Watts do the work <span class="kao">💡</span></h2>
+    <p class="lede"><b>Power is the rate at which energy in one form is transformed into energy in another
+      form to do work.</b> Symbol <b>P</b>, measured in <b>watts</b>.</p>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>Volts push, amps flow, ohms resist, watts work.</q>
+    <p class="why">The whole of Table 9-1 in one breath, and it answers the review's “power is measured
+      in ___” without a second thought: <b>watts</b> — not voltage, impedance or resistance. And the book's
+      definition of one watt: <b>1 watt of power is expended when 1 ampere of current flows through a
+      resistance of 1 ohm to create heat.</b></p>
+  </div>
+
+  <div class="story" style="--tone:var(--sky)">
+    <div class="story-text">
+      <p class="story-lead"><span>🔁</span><span>Energy, changing clothes</span></p>
+      <div class="beat">
+        <span class="beat-i">💧</span>
+        <p>The book's example: <span class="hl">the kinetic energy of water running downhill into a
+          hydroelectric generator is transformed into rotational energy in the turbine</span>.</p>
+      </div>
+      <div class="beat">
+        <span class="beat-i">⚡</span>
+        <p>That rotation is <b>transformed into electrical energy that can be inserted into the electrical
+          power grid</b>. Power is how <em>fast</em> each of those hand-offs happens.</p>
+      </div>
+      <div class="beat">
+        <span class="beat-i">🔊</span>
+        <p>And in AV: <span class="hl-m">in an audio amplifier, electrical energy is turned into a signal to
+          drive the movement of the elements of a loudspeaker</span>. Chapter 4's loudspeaker was a power
+          conversion all along.</p>
+      </div>
+    </div>
+    <figure class="fig" style="--tone:var(--sky)">
+      <span class="fig-t">one watt, defined</span>
+      <svg viewBox="0 0 200 150" role="img" aria-label="One ampere through one ohm expends one watt as heat.">
+        <path d="M14 70h40" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M54 70l8-14 12 28 12-28 12 28 12-28 12 28 8-14" fill="none" stroke="var(--line)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M130 70h56" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+        <text x="92" y="112" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="var(--ink)">1 Ω</text>
+        <path d="M20 52l18 0M32 46l6 6-6 6" stroke="var(--mint)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="14" y="40" font-family="monospace" font-size="15" font-weight="700" fill="var(--ink)">1 A</text>
+        <path d="M78 40q-6-10 0-18M92 40q-6-10 0-18M106 40q-6-10 0-18" stroke="var(--berry)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="92" y="140" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="var(--berry)">= 1 W of heat</text>
+      </svg>
+      <figcaption>A very small, very warm event.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ 6 · OHM'S LAW ══════════════ -->
+<section id="ohm">
+  <div class="head">
+    <span class="lv">Lv.6 · Ohm's law &amp; the power law</span>
+    <h2>Cover it and read it <span class="kao">🔺</span></h2>
+    <p class="lede">Voltage, current and resistance are all related. <b>The current is proportional to the
+      applied voltage</b> — more voltage, more current, if resistance stays the same. And current and
+      resistance are <b>inversely proportional</b> — more resistance, less current, if voltage stays the
+      same.</p>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>I is V over R.</q>
+    <p class="why"><b>Ohm's law: I = V/R</b> — current equals voltage divided by resistance. So <b>1 amp is
+      the steady current produced by 1 volt applied across a resistance of 1 ohm</b>. The review offers four
+      arrangements of the same three letters: <b>V = I/R</b>, <b>I = R/V</b>, <b>I = V/R</b> and
+      <b>R = V*I</b>. Only one is Ohm's law, and it is the one with V on top.</p>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>Side by side, multiply. Stacked, divide.</q>
+    <p class="why">The book's Figure 9-2 draws both laws as triangles — <b>V over I and R</b> for Ohm's law,
+      <b>P over I and V</b> for the power law — with one instruction: <b>cover the variable you need to
+      know</b>. Whatever is left tells you the sum. Two letters side by side: <b>multiply</b>. One over the
+      other: <b>divide</b>. And the power law itself is <b>P = I × V</b>, so <b>1 watt is the power produced by
+      a current of 1 amp driven by a potential difference of 1 volt</b>.</p>
+  </div>
+
+  <div class="gadget" style="margin-top:var(--sp-6)">
+    <div class="gadget-h">
+      <span class="gadget-t">🎛 gadget 02 · the cover-it triangles</span>
+      <span class="verdict ok" id="oh-v">I = 3 A</span>
+    </div>
+    <div class="picker" id="oh-law">
+      <button class="pick" type="button" data-l="vir" aria-pressed="true">🔺 Ohm's law · V I R</button>
+      <button class="pick" type="button" data-l="piv" aria-pressed="false">🔺 power law · P I V</button>
+    </div>
+    <div class="ohm">
+      <svg id="oh-tri" viewBox="0 0 240 212" role="group" aria-label="Formula triangle. Choose the letter to solve for.">
+        <g class="tri-r" id="oh-top" data-pos="top" role="button" tabindex="0">
+          <path d="M120 10 L177 108 L63 108 Z"/>
+          <text id="oh-top-t" x="120" y="92" text-anchor="middle">V</text>
+        </g>
+        <g class="tri-r" id="oh-bl" data-pos="bl" role="button" tabindex="0">
+          <path d="M63 108 L120 108 L120 202 L8 202 Z"/>
+          <text id="oh-bl-t" x="80" y="172" text-anchor="middle">I</text>
+        </g>
+        <g class="tri-r" id="oh-br" data-pos="br" role="button" tabindex="0">
+          <path d="M120 108 L177 108 L232 202 L120 202 Z"/>
+          <text id="oh-br-t" x="160" y="172" text-anchor="middle">R</text>
+        </g>
+      </svg>
+      <div class="ohm-io">
+        <p class="gsay">Tap the letter you want to <b>cover</b>. Type the other two.</p>
+        <div class="ohm-in" id="oh-in"></div>
+        <div class="ohm-eq" id="oh-eq">I = V ÷ R</div>
+      </div>
+    </div>
+    <div class="catline">
+      <svg viewBox="0 0 120 120" aria-hidden="true" id="oh-cat"><use href="#digi-work"/></svg>
+      <p id="oh-say">Cover <b>I</b>. V sits over R, so it's <b>stacked — divide</b>.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:var(--sp-8)">When you know two, you know everything 🧮</h3>
+  <p class="lede">Combining Ohm's law with the power law gives the book's four extra formulas:</p>
+  <div class="formula">
+    P = <em>I² × R</em>  ·  R = <em>P / I²</em>  ·  P = <em>V² / R</em>  ·  I = <em>√(P / R)</em>
+    <small>substitute V = I × R into P = I × V and these fall out — you don't need to derive them in the exam, just recognise them</small>
+  </div>
+
+  <div class="note">
+    <span class="note-h">🔁 back to Level 3</span>
+    Now the shock line makes sense: the current through a person is <b>I = V / R</b> — the voltage in the
+    circuit over the resistance of the human. Double the voltage, double the current. That is why the book
+    names exactly those two things.
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ 7 · SERIES & PARALLEL ══════════════ -->
+<section id="circuits">
+  <div class="head">
+    <span class="lv">Lv.7 · electrical circuits</span>
+    <h2>Only two shapes <span class="kao">🔗</span></h2>
+    <p class="lede"><b>The flow of current requires a continuous circuit.</b> <b>A circuit always has a
+      source and at least one load</b>: the source supplies the power, information or signal; <b>the load is
+      the receiver (or sink)</b>.</p>
+  </div>
+
+  <div class="chat">
+    <span class="chat-who">The simplest circuit in the book</span>
+    <div class="say">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#anna"/></svg>
+      <div class="bubble">A <b>battery</b> and a <b>lamp</b>. The battery uses a chemical reaction to make a
+        current; the lamp turns it into <b>mostly heat and some light</b>.</div>
+    </div>
+    <div class="say right">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#digi"/></svg>
+      <div class="bubble">Out through a conductor, back to the other terminal. Add a <b>switch</b> to
+        interrupt the current and you control the lamp. Everything in AV is this, only more so.</div>
+    </div>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>Series splits the volts. Parallel splits the amps.</q>
+    <p class="why"><b>There are actually only two fundamental arrangements for device interconnection:
+      series and parallel</b>, and even the most complex network breaks down into those. <b>In series, all of
+      the current supplied by the source will flow through every device</b>, while <b>the voltage divides
+      proportionately across the loads</b> — so <b>the device with the largest resistance has the largest
+      voltage drop</b>. <b>In parallel, the voltage from the source is applied across every pathway</b>, and
+      <b>current through each device is inversely proportional to its resistance</b> — so <b>the device with
+      the largest resistance has the least current</b>.</p>
+  </div>
+
+  <div class="gadget" style="margin-top:var(--sp-6)">
+    <div class="gadget-h">
+      <span class="gadget-t">🎛 gadget 03 · three lamps, two shapes</span>
+      <span class="verdict ok" id="ck-v">series</span>
+    </div>
+    <div class="picker" id="ck-mode">
+      <button class="pick" type="button" data-m="series" aria-pressed="true">🔗 series</button>
+      <button class="pick" type="button" data-m="parallel" aria-pressed="false">🪜 parallel</button>
+    </div>
+    <div class="ckt">
+      <svg viewBox="0 0 220 200" role="img" aria-label="Circuit diagram of a 12 volt source and three loads." id="ck-svg">
+        <!-- the source: a battery sits across the left-hand wire, plates horizontal -->
+        <g stroke="var(--line)" stroke-linecap="round">
+          <path d="M16 92h20" stroke-width="6"/>
+          <path d="M8 108h36" stroke-width="4"/>
+        </g>
+        <text x="34" y="150" font-family="monospace" font-size="13" font-weight="700" fill="var(--ink)">12 V</text>
+        <!-- series wiring -->
+        <g id="ck-ser">
+          <path d="M26 92V22h168v156H26v-70" fill="none" stroke="var(--line)" stroke-width="4" stroke-linejoin="round"/>
+          <rect id="sr-l0" x="64" y="10" width="44" height="24" rx="6" fill="var(--paper-2)" stroke="var(--line)" stroke-width="4"/>
+          <rect id="sr-l1" x="182" y="78" width="24" height="44" rx="6" fill="var(--paper-2)" stroke="var(--line)" stroke-width="4"/>
+          <rect id="sr-l2" x="64" y="166" width="44" height="24" rx="6" fill="var(--paper-2)" stroke="var(--line)" stroke-width="4"/>
+          <g font-family="monospace" font-size="12" font-weight="700" fill="var(--ink)" text-anchor="middle">
+            <text x="86" y="27">L1</text><text x="194" y="104">L2</text><text x="86" y="183">L3</text>
+          </g>
+        </g>
+        <!-- parallel wiring -->
+        <g id="ck-par" style="display:none">
+          <path d="M26 92V22h176M26 108v70h176M84 22v156M143 22v156M202 22v156" fill="none" stroke="var(--line)" stroke-width="4" stroke-linejoin="round"/>
+          <rect id="pr-l0" x="72" y="78" width="24" height="44" rx="6" fill="var(--paper-2)" stroke="var(--line)" stroke-width="4"/>
+          <rect id="pr-l1" x="131" y="78" width="24" height="44" rx="6" fill="var(--paper-2)" stroke="var(--line)" stroke-width="4"/>
+          <rect id="pr-l2" x="190" y="78" width="24" height="44" rx="6" fill="var(--paper-2)" stroke="var(--line)" stroke-width="4"/>
+          <g font-family="monospace" font-size="12" font-weight="700" fill="var(--ink)" text-anchor="middle">
+            <text x="84" y="104">L1</text><text x="143" y="104">L2</text><text x="202" y="104">L3</text>
+          </g>
+        </g>
+      </svg>
+      <div>
+        <div id="ck-rows"></div>
+        <div class="legend" style="margin-top:var(--sp-3)">
+          <span style="--tone:var(--sky)"><i></i>voltage across the load</span>
+          <span style="--tone:var(--sakura)"><i></i>current through the load</span>
+        </div>
+      </div>
+    </div>
+    <div class="readout">
+      <div><span>source</span><b>12 V</b></div>
+      <div><span id="ck-k2">total resistance</span><b id="ck-t2">24 Ω</b></div>
+      <div><span id="ck-k3">current from source</span><b id="ck-t3">0.5 A</b></div>
+    </div>
+    <div class="catline">
+      <svg viewBox="0 0 120 120" aria-hidden="true" id="ck-cat"><use href="#digi"/></svg>
+      <p id="ck-say">One loop, one current.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-h">🧵 the load nobody draws</span>
+    <b>Wire has resistance and must also be considered as a load.</b> In series, the voltage divides across
+    the three loads <em>and</em> the wire that connects them. The gadget leaves the wire out to keep the sums
+    clean; the real world does not.
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ 8 · SAFETY GROUNDING ══════════════ -->
+<section id="earth">
+  <div class="head">
+    <span class="lv">Lv.8 · safety grounding (earthing)</span>
+    <h2>Earth is the easy way out <span class="kao">🌍</span></h2>
+    <p class="lede">Level 3 said current takes <b>every</b> available path, mostly the one with the lowest
+      resistance. Safety grounding is that one fact, turned into a lifesaver.</p>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>Earth is the easy way out.</q>
+    <p class="why"><b>Equipment grounding, or earthing, is the practice of connecting any conducting parts of
+      equipment, which may possibly be contacted by a user, to a low-resistance path to the earth.</b> If a
+      fault makes those parts live, <b>the safety ground path will be in parallel to any user touching the
+      faulty equipment and carry the majority of the fault current</b> — because it is the easy way out, and
+      the user is not.</p>
+  </div>
+
+  <div class="story" style="--tone:var(--mint)">
+    <div class="story-text">
+      <p class="story-lead"><span>🔩</span><span>What gets earthed, and what happens next</span></p>
+      <div class="beat">
+        <span class="beat-i">🎛</span>
+        <p>The conducting parts can be <span class="hl">an equipment enclosure, a user interface fader or
+          knob, an equipment rack, mounting devices, a truss system, an electrical switchboard, or metal
+          electrical conduits</span> — anything a hand might land on.</p>
+      </div>
+      <div class="beat">
+        <span class="beat-i">⚡</span>
+        <p>Under a fault, <b>the ground/earth path provides a direct short circuit to earth for any electrical
+          potential that may appear on the conducting parts</b>. It carries the majority of the fault current
+          and so <span class="hl-m">minimizes shock and electrocution of the user</span>.</p>
+      </div>
+      <div class="beat">
+        <span class="beat-i">🔌</span>
+        <p>And the bonus: <span class="hl-p">the low resistance of the safety ground path will cause a large
+          current to flow and will frequently trip a circuit overload-protection device such as a fuse or a
+          circuit breaker</span>. The fault shuts itself off.</p>
+      </div>
+    </div>
+    <figure class="fig" style="--tone:var(--mint)">
+      <span class="fig-t">two paths, one winner</span>
+      <svg viewBox="0 0 200 170" role="img" aria-label="Fault current splits between a low-resistance earth path, which takes most of it, and a person, who takes little.">
+        <rect x="56" y="10" width="88" height="46" rx="8" fill="var(--paper-2)" stroke="var(--line)" stroke-width="4"/>
+        <text x="100" y="39" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="var(--ink)">faulty case</text>
+        <path d="M78 56v60" stroke="var(--mint)" stroke-width="12" stroke-linecap="round"/>
+        <path d="M130 56l28 60" stroke="var(--berry)" stroke-width="3" stroke-linecap="round"/>
+        <g stroke="var(--line)" stroke-width="4" stroke-linecap="round"><path d="M62 124h32M68 132h20M74 140h8"/></g>
+        <text x="30" y="160" font-family="monospace" font-size="12" font-weight="700" fill="var(--ink)">earth · most</text>
+        <text x="132" y="140" font-family="monospace" font-size="12" font-weight="700" fill="var(--ink)">you ·</text>
+        <text x="132" y="156" font-family="monospace" font-size="12" font-weight="700" fill="var(--ink)">a little</text>
+      </svg>
+      <figcaption>Thick line, low resistance, most of the current. Be the thin line.</figcaption>
+    </figure>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>Four names, one tenth of a second.</q>
+    <p class="why"><b>Ground-fault circuit interrupters (GFCIs), core balance relays (CBRs), earth leakage
+      circuit breakers (ELCBs) and residual current devices (RCDs)</b> are the same idea under four regional
+      names: they <b>detect that mains power is leaking to the ground/earth and immediately shut down the
+      supply</b>. They <b>can detect miniscule fault currents and disconnect the circuit in less than 1/10th of
+      a second</b>, and in some jurisdictions they <b>may be mandated</b>.</p>
+  </div>
+
+  <div class="gadget" style="margin-top:var(--sp-6)">
+    <div class="gadget-h">
+      <span class="gadget-t">🎛 gadget 04 · the faulty amplifier</span>
+      <span class="verdict ok" id="ft-v">earth took it</span>
+    </div>
+    <p class="gsay">Inside this amplifier the live wire has come loose and is touching the metal case. Digi
+      is reaching for the volume knob. <b>Change the setup and watch where the fault current goes.</b></p>
+    <div class="picker" id="ft-cls">
+      <button class="pick" type="button" data-v="I" aria-pressed="true">🔩 metal case</button>
+      <button class="pick" type="button" data-v="II" aria-pressed="false">⧈ double insulated</button>
+    </div>
+    <div class="picker" id="ft-gnd">
+      <button class="pick" type="button" data-v="on" aria-pressed="true">🌍 earth connected</button>
+      <button class="pick" type="button" data-v="off" aria-pressed="false">✂️ ground lifted</button>
+    </div>
+    <div class="picker" id="ft-rcd">
+      <button class="pick" type="button" data-v="off" aria-pressed="true">no safety switch</button>
+      <button class="pick" type="button" data-v="on" aria-pressed="false">🛡 RCD fitted</button>
+    </div>
+    <div class="fault">
+      <svg viewBox="0 0 320 232" role="img" aria-label="A faulty amplifier, its earth wire, and Digi touching the case." id="ft-svg">
+        <!-- the supply, with an optional safety switch on it -->
+        <path d="M0 50H110" stroke="var(--line)" stroke-width="4"/>
+        <g id="ft-rcdbox" style="display:none">
+          <rect x="22" y="34" width="46" height="32" rx="6" fill="var(--sky-soft)" stroke="var(--line)" stroke-width="4"/>
+          <text x="45" y="55" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="var(--ink)">RCD</text>
+        </g>
+        <text x="2" y="30" font-family="monospace" font-size="11" font-weight="700" fill="var(--ink)">mains</text>
+        <!-- the case -->
+        <rect id="ft-case" x="90" y="30" width="120" height="90" rx="8" fill="var(--paper-2)" stroke="var(--line)" stroke-width="5"/>
+        <rect id="ft-case2" x="100" y="40" width="100" height="70" rx="5" fill="none" stroke="var(--line)" stroke-width="3" style="display:none"/>
+        <circle cx="110" cy="50" r="5" fill="var(--sun)" stroke="var(--line)" stroke-width="3"/>
+        <text x="170" y="62" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="var(--ink)">AMP</text>
+        <circle cx="186" cy="94" r="10" fill="var(--paper)" stroke="var(--line)" stroke-width="4"/>
+        <!-- the fault: reaches the case (class I) or stops at the inner insulation (class II) -->
+        <path id="ft-fault" d="M112 56l8 16-10 6 12 16-10 6 10 18" fill="none" stroke="var(--berry)" stroke-width="4" stroke-linejoin="round"/>
+        <g id="ft-fault2" style="display:none">
+          <path d="M112 56l8 14-9 5 11 13" fill="none" stroke="var(--berry)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M116 92l8 8M124 92l-8 8" stroke="var(--berry)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <!-- the protective earth -->
+        <g id="ft-earth">
+          <path id="ft-gwire" d="M104 120V190" stroke="var(--line)" stroke-width="4"/>
+          <g stroke="var(--line)" stroke-width="4" stroke-linecap="round"><path d="M88 192h32M93 200h22M98 208h12"/></g>
+          <text x="60" y="226" font-family="monospace" font-size="11" font-weight="700" fill="var(--ink)">earth</text>
+          <path id="ft-gflow" class="flow" d="M104 122V188" stroke="var(--mint)" stroke-width="8"/>
+          <g id="ft-gcut" style="display:none">
+            <path d="M92 146l24 24M116 146l-24 24" stroke="var(--berry)" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </g>
+        <!-- the floor, and the path through Digi -->
+        <path d="M200 218H318" stroke="var(--line)" stroke-width="4"/>
+        <path id="ft-pflow" class="flow" d="M212 104Q256 150 258 214" stroke="var(--berry)" stroke-width="3"/>
+        <svg id="ft-digi" x="210" y="92" width="100" height="100" viewBox="0 0 120 120"><use href="#digi"/></svg>
+      </svg>
+      <div class="stack g-3">
+        <div class="split" id="ft-split"><span class="s-g" id="ft-sg">earth · most</span><span class="s-p" id="ft-sp">Digi</span></div>
+        <p class="gsay" id="ft-cap">Where the fault current goes. The split is illustrative — the book's words are
+          “the majority”.</p>
+        <div class="readout">
+          <div><span>fault current reaches</span><b id="ft-r1" style="font-size:var(--t-md)">the case</b></div>
+          <div><span>what stops it</span><b id="ft-r2" style="font-size:var(--t-md)">breaker</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="catline">
+      <svg viewBox="0 0 120 120" aria-hidden="true" id="ft-cat"><use href="#digi"/></svg>
+      <p id="ft-say">The earth path carries the majority of the fault current.</p>
+    </div>
+  </div>
+
+  <div class="duo" style="margin-top:var(--sp-6)">
+    <article class="cat-card digital" style="--tone:var(--sky); --tone-soft:var(--sky-soft)">
+      <div class="cat-top">
+        <svg class="cat-art" viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="18" y="18" width="84" height="84" rx="4" fill="none" stroke="var(--line)" stroke-width="7"/>
+          <rect x="38" y="38" width="44" height="44" rx="3" fill="none" stroke="var(--line)" stroke-width="7"/>
+        </svg>
+        <div>
+          <div class="cat-name">Square in a square</div>
+          <div class="cat-role">IEC Class II · double insulated</div>
+        </div>
+      </div>
+      <ul class="cat-list">
+        <li><b>Devices that have no parts that can become live under fault conditions</b> do not need a
+          protective earth/ground connection</li>
+        <li>Built with <b>two layers of insulation between the mains power and the user</b></li>
+        <li>Identified as <b>IEC protection Class II</b> or <b>Double Insulated</b></li>
+        <li>Usually labelled with <b>the graphic symbol of a square within a square</b></li>
+      </ul>
+    </article>
+    <article class="cat-card analog">
+      <div class="cat-top">
+        <svg class="cat-art" viewBox="0 0 120 120" aria-hidden="true"><use href="#anna-oh"/></svg>
+        <div>
+          <div class="cat-name">Anna's rhyme</div>
+          <div class="cat-role">for reading the label</div>
+        </div>
+      </div>
+      <ul class="cat-list">
+        <li>Anna's rhyme for the symbol: <b>square in a square, no earth there</b></li>
+        <li>Everything else with exposed metal: <b>earth it</b></li>
+        <li>And whichever it is — <b>never remove the earth pin</b> to make a buzz go away (Level 9, then
+          Level 11)</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ 9 · ISOLATED GROUND ══════════════ -->
+<section id="loop">
+  <div class="head">
+    <span class="lv">Lv.9 · isolated grounding</span>
+    <h2>Hum you hear, bars you see <span class="kao">🔇</span></h2>
+    <p class="lede">Safety grounding protects people. Isolated grounding protects <b>signals</b> — and it is
+      the fix for the most famous noise in AV.</p>
+  </div>
+
+  <div class="chat">
+    <span class="chat-who">Soundcheck · 17:30</span>
+    <div class="say">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#anna-oh"/></svg>
+      <div class="bubble">There's a <b>buzz</b> in the speakers. Low. Steady. It sounds like the building is
+        humming to itself.</div>
+    </div>
+    <div class="say right">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#digi-alarm"/></svg>
+      <div class="bubble">And there are <b>bars rolling up the projector image</b>. Same cause. Two devices,
+        two different ground references.</div>
+    </div>
+    <div class="say">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#anna"/></svg>
+      <div class="bubble">Can I just snap the earth pin off the amp?</div>
+    </div>
+    <div class="say right">
+      <svg class="say-cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#digi-zap"/></svg>
+      <div class="bubble"><b>No.</b> See Level 8. See Level 11. See me, earlier.</div>
+    </div>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>Hum you hear, bars you see.</q>
+    <p class="why">A <b>ground loop</b> comes from <b>a potential difference between signal grounds</b>, and it
+      shows up in two ways: <b>as moving bars of horizontal shift in video signals</b>, and <b>as a mains
+      frequency (50Hz or 60Hz, plus many harmonics) buzz/hum in audio systems</b>. Anna hears it; Digi sees it.
+      Same fault.</p>
+  </div>
+
+  <div class="story" style="--tone:var(--lav)">
+    <div class="story-text">
+      <p class="story-lead"><span>📍</span><span>One reference point, no loop</span></p>
+      <div class="beat">
+        <span class="beat-i">🎯</span>
+        <p><span class="hl">An isolated ground system refers to the techniques and hardware that connect
+          electronic equipment and wiring to a single reference point</span>, which is then connected to the
+          ground — literally, the earth.</p>
+      </div>
+      <div class="beat">
+        <span class="beat-i">🔌</span>
+        <p>It goes by another name you'll meet in the next level: <b>an isolated equipment grounding system
+          (sometimes called a technical power system)</b>.</p>
+      </div>
+      <div class="beat">
+        <span class="beat-i">✅</span>
+        <p>Its job: <span class="hl-m">it ensures that all equipment in all electric systems use the same
+          reference value for their signals</span>, which <b>reduces the possibility of a ground loop</b>.</p>
+      </div>
+    </div>
+    <figure class="fig" style="--tone:var(--lav)">
+      <span class="fig-t">why a loop hums</span>
+      <svg viewBox="0 0 200 180" role="img" aria-label="Two devices earthed at different points form a loop; earthing both at one reference point removes it.">
+        <rect x="10" y="10" width="60" height="36" rx="6" fill="var(--paper-2)" stroke="var(--line)" stroke-width="4"/>
+        <rect x="130" y="10" width="60" height="36" rx="6" fill="var(--paper-2)" stroke="var(--line)" stroke-width="4"/>
+        <text x="40" y="33" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="var(--ink)">mixer</text>
+        <text x="160" y="33" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="var(--ink)">amp</text>
+        <path d="M70 28h60" stroke="var(--line)" stroke-width="4"/>
+        <path d="M40 46v30M160 46v44" stroke="var(--berry)" stroke-width="4"/>
+        <g stroke="var(--line)" stroke-width="4" stroke-linecap="round"><path d="M26 78h28M31 85h18M36 92h8M146 92h28M151 99h18M156 106h8"/></g>
+        <text x="64" y="72" font-family="monospace" font-size="11" font-weight="700" fill="var(--berry)">~ 50/60 Hz ~</text>
+        <path d="M10 124h180" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>
+        <path d="M40 140v18h120v-18M100 158v8" fill="none" stroke="var(--mint)" stroke-width="4"/>
+        <g stroke="var(--line)" stroke-width="4" stroke-linecap="round"><path d="M86 168h28M91 175h18"/></g>
+        <text x="10" y="138" font-family="monospace" font-size="11" font-weight="700" fill="var(--mint)">one reference point</text>
+      </svg>
+      <figcaption>Two earths at two potentials make a loop. One shared reference point, and there is nothing
+        to hum.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ 10 · POWER DISTRIBUTION ══════════════ -->
+<section id="dist">
+  <div class="head">
+    <span class="lv">Lv.10 · electrical power &amp; distribution</span>
+    <h2>Main feeds, panel branches <span class="kao">🏢</span></h2>
+    <p class="lede"><b>The power utility service brings electrical power to a building.</b> How the utility
+      makes and moves it is not your job — <b>if that information is necessary for a project, consult an
+      electrical engineer</b>. What happens once the power is <em>inside</em> the building very much is.</p>
+  </div>
+
+  <div class="vs">
+    <article class="spec-card" style="--tone:var(--berry)">
+      <span class="sc-tag">the heavy stuff</span>
+      <h4>⚙️ Three-phase</h4>
+      <ul>
+        <li>For devices with <b>high power requirements</b>: <b>winches, pumps, lifts, motors, laser systems,
+          atmospheric effects systems, HVAC, large LED screens, and compressors</b></li>
+        <li>Also <b>delivers single-phase power to large numbers of smaller loads</b> — production lighting
+          systems and large sound systems</li>
+        <li>Can deliver <b>a range of higher voltages</b> not found in general-purpose outlets</li>
+      </ul>
+    </article>
+    <div class="vs-mid">vs</div>
+    <article class="spec-card" style="--tone:var(--mint)">
+      <span class="sc-tag">the everyday</span>
+      <h4>🔌 Single-phase</h4>
+      <ul>
+        <li><b>The standard type of power distribution</b> in most domestic and commercial installations</li>
+        <li>Feeds <b>general-purpose power</b> to most domestic, <b>audio-visual</b>, and <b>IT</b> devices</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>Main feeds the panels. Panels branch to the plugs.</q>
+    <p class="why">Two review questions, one sentence each. <b>The main distribution board distributes the power
+      to all necessary locations within the facility via feeders and a hierarchy of subsidiary distribution
+      boards (panelboards in North America)</b> — so the main panel uses <b>feeders and distribution
+      panels</b>. Then <b>from the distribution boards, branch circuits run to the electronics, racks,
+      communication equipment, and wall outlets</b> — so branch circuits connect at the <b>subsidiary
+      distribution panel (panelboard)</b>. Not the main, not the feeders.</p>
+  </div>
+
+  <div class="story" style="--tone:var(--sun)">
+    <div class="story-text">
+      <p class="story-lead"><span>⚡</span><span>Technical power: the AV-only circuit</span></p>
+      <div class="beat">
+        <span class="beat-i">🏗</span>
+        <p><span class="hl">Many facilities have a dedicated isolated-ground power system for the exclusive use
+          of IT, AV, and other sensitive electronic systems.</span> All the building's power originates from one
+          central location and flows down the tree on the right.</p>
+      </div>
+      <div class="beat">
+        <span class="beat-i">🚪</span>
+        <p>In a presentation theater or training facility, <b>the distribution boards for the AV system are
+          often located in or near a control room, equipment room, or equipment closet</b>. <b>Circuit breakers
+          in these boards limit the amount of current to any one circuit.</b></p>
+      </div>
+      <div class="beat">
+        <span class="beat-i">🏷</span>
+        <p>And the rule: <span class="hl-p">these branch circuits must be used only for the AV system or
+          computers to be used with the AV system</span>. Where nontechnical users can reach them, label them
+          <b>“AV equipment only”</b> — and <b>a different colour or a different style of outlet faceplate</b>
+          helps even more.</p>
+      </div>
+    </div>
+    <figure class="fig" style="--tone:var(--sun)">
+      <span class="fig-t">the power tree</span>
+      <svg viewBox="0 0 200 300" role="img" aria-label="Utility service to the main distribution board, feeders to subsidiary distribution boards, branch circuits to outlets and racks.">
+        <g font-family="monospace" font-weight="700" fill="var(--ink)" text-anchor="middle">
+          <rect x="40" y="6" width="120" height="30" rx="8" fill="var(--paper-2)" stroke="var(--line)" stroke-width="4"/>
+          <text x="100" y="26" font-size="12">utility service</text>
+          <path d="M100 36v18" stroke="var(--line)" stroke-width="4"/>
+          <rect x="24" y="54" width="152" height="36" rx="8" fill="var(--berry-soft)" stroke="var(--line)" stroke-width="4"/>
+          <text x="100" y="77" font-size="12">MAIN distribution board</text>
+          <path d="M60 90v36M140 90v36" stroke="var(--berry)" stroke-width="6"/>
+          <text x="100" y="114" font-size="11" fill="var(--berry)">feeders</text>
+          <rect x="10" y="126" width="100" height="44" rx="8" fill="var(--sun-soft)" stroke="var(--line)" stroke-width="4"/>
+          <text x="60" y="145" font-size="11">subsidiary board</text>
+          <text x="60" y="161" font-size="10">(panelboard)</text>
+          <rect x="118" y="126" width="72" height="44" rx="8" fill="var(--paper-2)" stroke="var(--line)" stroke-width="4"/>
+          <text x="154" y="145" font-size="10">other</text>
+          <text x="154" y="161" font-size="10">boards</text>
+          <path d="M30 170v42M60 170v42M90 170v42" stroke="var(--mint)" stroke-width="4"/>
+          <text x="60" y="198" font-size="10" fill="var(--ink)">branch circuits</text>
+          <rect x="8" y="212" width="44" height="30" rx="6" fill="var(--mint-soft)" stroke="var(--line)" stroke-width="3"/>
+          <text x="30" y="232" font-size="10">rack</text>
+          <rect x="56" y="212" width="54" height="30" rx="6" fill="var(--mint-soft)" stroke="var(--line)" stroke-width="3"/>
+          <text x="83" y="232" font-size="10">outlets</text>
+          <text x="100" y="268" font-size="11">⚡ AV equipment only</text>
+          <text x="100" y="286" font-size="10" fill="var(--ink)">(labelled, own faceplate)</text>
+        </g>
+      </svg>
+      <figcaption>Trunk, boughs, branches. The exam asks about the middle two.</figcaption>
+    </figure>
+  </div>
+
+  <div class="gadget" style="margin-top:var(--sp-6)">
+    <div class="gadget-h">
+      <span class="gadget-t">🎛 gadget 05 · AV equipment only</span>
+      <span class="verdict ok" id="av-v">0 / 0</span>
+    </div>
+    <p class="gsay">Ten things want a socket. The <b>technical power</b> branch circuit is labelled
+      <b>AV equipment only</b>. Sort them.</p>
+    <div class="fp-card" id="av-task">📽 Projector for the presentation room</div>
+    <div class="fp-btns" id="av-btns">
+      <button type="button" data-a="av">⚡ TECHNICAL POWER<small>AV equipment only</small></button>
+      <button type="button" data-a="gen">🔌 GENERAL OUTLET<small>everything else</small></button>
+    </div>
+    <p class="gsay" id="av-fb">&nbsp;</p>
+    <div class="catline">
+      <svg viewBox="0 0 120 120" aria-hidden="true" id="av-cat"><use href="#digi-smug"/></svg>
+      <p id="av-say">I am guarding this circuit. <b>Nobody</b> is plugging a kettle into it.</p>
+    </div>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>No coffee on the AV circuit.</q>
+    <p class="why">The book's own list of offenders: <b>a coffee machine, vacuum cleaner, power tools, or
+      heater</b>. Plug one into a technical power branch circuit and <b>switching noise and electromagnetic
+      interference may be introduced into the system, or the circuit may become overloaded</b>. In a chapter
+      set in a café, the first item on that list was always going to be personal.</p>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ 11 · ELECTRICAL SAFETY ══════════════ -->
+<section id="safety">
+  <div class="head">
+    <span class="lv">Lv.11 · electrical safety</span>
+    <h2>Plan to eighty <span class="kao">🦺</span></h2>
+    <p class="lede"><b>The primary purpose of electrical codes, including safety grounding, is the practical
+      safeguarding of people and property from hazards arising from the use of electricity.</b> The safety
+      issues differ between fixed and temporary installations.</p>
+  </div>
+
+  <div class="note">
+    <span class="note-h">📜 before any of it: the AHJ</span>
+    <b>Different countries have different electrical systems</b>, and in most, wiring is subject to strict
+    government codes. <b>It is imperative to check with the authority having jurisdiction (AHJ)</b> for the
+    requirements that apply to a system's location. The AHJ outranks this page, the book, and Digi.
+  </div>
+
+  <div class="duo" style="margin-top:var(--sp-6)">
+    <article class="cat-card digital">
+      <div class="cat-top">
+        <svg class="cat-art" viewBox="0 0 120 120" aria-hidden="true"><use href="#digi-work"/></svg>
+        <div>
+          <div class="cat-name">Fixed</div>
+          <div class="cat-role">permanent installations · Digi's</div>
+        </div>
+      </div>
+      <ul class="cat-list">
+        <li>Permanent installs can sit in <b>adverse or hazardous environments</b> — you may need
+          <b>specialized hardware</b> for extreme temperatures, hazardous atmosphere, or wet environments</li>
+        <li><b>Do not exceed conduit area fill allowances</b></li>
+        <li><b>Maintain applicable code standards</b> for electrical supply systems</li>
+        <li><b>Follow proper procedures for the grounding of equipment racks</b></li>
+        <li>Employ <b>overload protection</b> in the form of <b>circuit breakers</b></li>
+        <li><b>Safety switches (GFCI, CBR, ELCB, or RCD)</b> provide enhanced user safety</li>
+        <li><b>Know where the supply cutoff is</b> — perhaps a labelled main breaker in a local panel</li>
+        <li><b>Proper lighting and safe access</b> to electrical service rooms</li>
+      </ul>
+    </article>
+    <article class="cat-card analog">
+      <div class="cat-top">
+        <svg class="cat-art" viewBox="0 0 120 120" aria-hidden="true"><use href="#anna-press"/></svg>
+        <div>
+          <div class="cat-name">Temporary</div>
+          <div class="cat-role">events &amp; one-nighters · Anna's</div>
+        </div>
+      </div>
+      <ul class="cat-list">
+        <li><b>Test power from portable distribution systems before connecting equipment</b></li>
+        <li><b>Inspect and test all equipment, including cables, before use</b> — repair or replace if damaged</li>
+        <li><b>Balance the loads</b> when using multiple circuits</li>
+        <li>Use <b>appropriately rated extension cables</b></li>
+        <li>Use <b>the correct cable size and type for the current required</b></li>
+        <li><b>Cable covers and ramps</b>, or tape every cable down, to prevent a <b>tripping hazard</b></li>
+        <li><b>Weather-resistant equipment</b> outdoors if bad weather is possible</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="skill">
+    <span class="skill-tag">★ SKILL GET!</span>
+    <q>Plan to eighty. Never lift the ground.</q>
+    <p class="why">The four general precautions, fixed or temporary. <b>Do not plan to exceed 80 percent of the
+      capacity of any circuit</b> — that is the review's last question, and its decoys are 95, 75 and 65.
+      <b>Specify or select equipment that uses equipment grounding/earthing conductors and earth leakage (GFCI,
+      CBR, ELCB, or RCD) protection.</b> <b>Do not use any cable or equipment where the protective earth
+      conductor or pin has been removed.</b> And <b>do not use ground lift adapters for any reason</b>.</p>
+  </div>
+
+  <div class="gadget" style="margin-top:var(--sp-6)">
+    <div class="gadget-h">
+      <span class="gadget-t">🎛 gadget 06 · the 80 percent rule</span>
+      <span class="verdict ok" id="lp-v">76 % · within plan</span>
+    </div>
+    <p class="gsay">Plan a technical power circuit. Every device's draw is converted with the power law,
+      <b>I = P ÷ V</b>, and checked against <b>80 percent</b> of the circuit. The wattages are examples — real
+      gear lists its own on the nameplate.</p>
+    <div class="ctl"><span class="cr-k">mains</span>
+      <div class="picker" id="lp-volt">
+        <button class="pick" type="button" data-v="120" aria-pressed="true">🇺🇸 120 V</button>
+        <button class="pick" type="button" data-v="220" aria-pressed="false">🇪🇺 220 V</button>
+      </div>
+    </div>
+    <div class="ctl"><span class="cr-k">circuit rating</span>
+      <div class="picker" id="lp-rate">
+        <button class="pick" type="button" data-a="10" aria-pressed="false">10 A</button>
+        <button class="pick" type="button" data-a="15" aria-pressed="true">15 A</button>
+        <button class="pick" type="button" data-a="16" aria-pressed="false">16 A</button>
+        <button class="pick" type="button" data-a="20" aria-pressed="false">20 A</button>
+      </div>
+    </div>
+    <div class="ctl"><span class="cr-k">plug in</span>
+      <div class="picker" id="lp-add"></div>
+    </div>
+    <div class="loaded" id="lp-list"></div>
+    <div>
+      <div class="loadbar" id="lp-bar"><span class="lb-f" id="lp-fill"></span><span class="lb-80"></span></div>
+      <div class="lb-scale"><span class="s0">0 A</span><span class="s80" id="lp-80">80 % · 12 A</span><span class="s100" id="lp-max">15 A</span></div>
+    </div>
+    <div class="readout">
+      <div><span>total load</span><b id="lp-w">1,360 W</b></div>
+      <div><span>current · I = P ÷ V</span><b id="lp-a">11.33 A</b></div>
+      <div><span>of the circuit</span><b id="lp-p">76 %</b></div>
+    </div>
+    <div class="catline">
+      <svg viewBox="0 0 120 120" aria-hidden="true" id="lp-cat"><use href="#digi-work"/></svg>
+      <p id="lp-say">Within plan.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ SONG ══════════════ -->
+<section id="song">
+  <div class="head">
+    <span class="lv">the earworm · with actions</span>
+    <h2>Volts and Amps and Ohms and Watts <span class="kao">🎵 ♪</span></h2>
+    <p class="lede">Touch your <b>head</b> for volts, <b>shoulders</b> for amps, <b>knees</b> for ohms and
+      <b>toes</b> for watts — the four units in the order of the book's table. Anna does the actions. Digi
+      does the maths.</p>
+  </div>
+
+  <div class="skill" style="background:var(--lav-soft)">
+    <span class="skill-tag" style="background:var(--lav)">♪ SONG GET!</span>
+    <p style="font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; letter-spacing:.1em;
+       text-transform:uppercase; color:var(--ink-soft); text-align:center">sing to · Head, Shoulders, Knees and Toes</p>
+    <div class="stack g-3" style="margin-top:var(--sp-4); font-family:var(--f-hand); font-size:var(--t-md)">
+      <p>🐈‍⬛ <b style="color:var(--lav)">ANNA:</b> ♪ <b style="color:var(--berry)">VOLTS</b> and <b style="color:var(--berry)">AMPS</b> and <b style="color:var(--berry)">OHMS</b> and <b style="color:var(--berry)">WATTS</b> — ohms and watts!</p>
+      <p>🐈‍⬛ <b style="color:var(--lav)">ANNA:</b> ♪ <b style="color:var(--berry)">VOLTS</b> and <b style="color:var(--berry)">AMPS</b> and <b style="color:var(--berry)">OHMS</b> and <b style="color:var(--berry)">WATTS</b> — ohms and watts!</p>
+      <p>🐈 <b style="color:var(--mint)">DIGI:</b> ♪ And <b style="color:var(--berry)">I's V on R</b>, and <b style="color:var(--berry)">P's I times V</b> —</p>
+      <p>🐈‍⬛🐈 <b style="color:var(--sun)">BOTH:</b> ♪ <b style="color:var(--berry)">VOLTS</b> and <b style="color:var(--berry)">AMPS</b> and <b style="color:var(--berry)">OHMS</b> and <b style="color:var(--berry)">WATTS</b> — ohms and watts!</p>
+    </div>
+    <p class="why">Four units in table order, plus both laws in the one line with room for them: <b>I = V/R</b>
+      and <b>P = I × V</b>. If you can sing it, you can answer three of the nine review questions without
+      reading past the first word.</p>
+  </div>
+
+  <div class="board" style="margin-top:var(--sp-6)">
+    <h3>Seven chants for the walk in 🥁</h3>
+    <div class="lyric">
+      <p class="lyric-line"><strong>VOLTS push · AMPS flow · OHMS resist · WATTS work</strong></p>
+      <p class="lyric-line"><strong>More AMPS means more ELECTRONS · not FASTER ones</strong></p>
+      <p class="lyric-line"><strong>OHM SWEET OHM · current always goes back to the SOURCE</strong></p>
+      <p class="lyric-line"><strong>DC RESISTS · AC IMPEDES · and I is V over R</strong></p>
+      <p class="lyric-line"><strong>SERIES splits the VOLTS · PARALLEL splits the AMPS</strong></p>
+      <p class="lyric-line"><strong>SQUARE in a SQUARE · no EARTH there · HUM you hear · BARS you see</strong></p>
+      <p class="lyric-line"><strong>MAIN feeds the PANELS · plan to EIGHTY · never LIFT the ground</strong></p>
+    </div>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ JOKES ══════════════ -->
+<section id="jokes">
+  <div class="head">
+    <span class="lv">bonus stage</span>
+    <h2>Notes taped inside the distribution board <span class="kao">(๑&gt;ᴗ&lt;๑)</span></h2>
+  </div>
+  <div class="menu">
+    <article class="item"><span class="item-tag">current</span><p>Why did the electron go back to the battery?<br><b>Ohm sweet ohm.</b></p></article>
+    <article class="item"><span class="item-tag">more amps</span><p>Double the current and the electrons go no faster.<br><b>They just bring friends.</b></p></article>
+    <article class="item"><span class="item-tag">DC &amp; AC</span><p>DC flows one way. AC changes its mind fifty or sixty times a second.<br><b>You have met both cats.</b></p></article>
+    <article class="item"><span class="item-tag">RMS</span><p>RMS is an average that counts the negative bits too.<br><b>Like a café review from someone who hated it but stayed three hours.</b></p></article>
+    <article class="item"><span class="item-tag">low voltage</span><p>In the regulations, “low voltage” runs up to 1,000 V.<br><b>Please do not tell the stagehand it is “only low voltage”.</b></p></article>
+    <article class="item"><span class="item-tag">impedance</span><p>Impedance is resistance plus reactance.<br><b>Resistance is just impedance that has never been to an AC party.</b></p></article>
+    <article class="item"><span class="item-tag">one watt</span><p>One watt is one amp through one ohm.<br><b>A very small, very warm event.</b></p></article>
+    <article class="item"><span class="item-tag">series</span><p>In series, all of the current flows through every device.<br><b>So if one lamp goes out, they all do. That is not a bug. That is the definition.</b></p></article>
+    <article class="item"><span class="item-tag">the wire</span><p>Wire has resistance and counts as a load.<br><b>Even the cable wants a cut.</b></p></article>
+    <article class="item"><span class="item-tag">earthing</span><p>The safety ground is in parallel with you.<br><b>Your only job is to be the higher-resistance option.</b></p></article>
+    <article class="item"><span class="item-tag">RCD</span><p>An RCD trips in under a tenth of a second.<br><b>Faster than you can say “residual current device”.</b></p></article>
+    <article class="item"><span class="item-tag">Class II</span><p>The double-insulation symbol is a square inside a square.<br><b>Somebody's design brief just said “insulated, twice”.</b></p></article>
+    <article class="item"><span class="item-tag">ground loop</span><p>A ground loop hums at 50 or 60 Hz, plus harmonics.<br><b>The only thing in the rack that is always in tune.</b></p></article>
+    <article class="item"><span class="item-tag">technical power</span><p>Label the outlet “AV equipment only”.<br><b>Then use a different coloured faceplate, because someone will still bring a kettle.</b></p></article>
+    <article class="item"><span class="item-tag">80 percent</span><p>Never plan past 80 percent of a circuit.<br><b>The other 20 percent is for whatever gets plugged in at 3 a.m.</b></p></article>
+    <article class="item"><span class="item-tag">ground lift</span><p>Do not use ground lift adapters for any reason.<br><b>The book says “any”. It means your reason too.</b></p></article>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 20" preserveAspectRatio="none" fill="none"><path d="M0 14c50 0 50-10 100-10s50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10 50-10 100-10 50 10 100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+
+<!-- ══════════════ BOSS ══════════════ -->
+<section id="quiz">
+  <div class="head">
+    <span class="lv">final boss · all nine review questions</span>
+    <h2>Settle the tab <span class="kao">⚔️</span></h2>
+    <p class="lede">It lives in the gap between two grounds and it has been humming since soundcheck.
+      <b>9 HP</b>, and the cats are ringside with their fingers in their ears.</p>
+  </div>
+
+  <div class="ringside" aria-hidden="true">
+    <figure>
+      <svg viewBox="0 0 120 120" id="rs-anna"><use href="#anna-coffee"/></svg>
+      <figcaption id="rs-anna-say">Is that buzzing coming from you?</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 120 120" id="rs-digi"><use href="#digi"/></svg>
+      <figcaption id="rs-digi-say">It is coming from the rack.</figcaption>
+    </figure>
+  </div>
+
+  <div id="boss-sentinel" aria-hidden="true"></div>
+  <div class="boss" id="boss">
+    <svg viewBox="0 0 120 100" aria-hidden="true"><use href="#slime"/></svg>
+    <div class="boss-info">
+      <div class="boss-name">👾 THE GROUND-LOOP SLIME</div>
+      <div class="hpbar"><div class="hpfill" id="hp"></div></div>
+      <div class="hptext" id="hptext">HP 9 / 9 — it is humming at 60 Hz and every harmonic it can find.</div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quizlist"></div>
+  <div class="tally"><span>⚔️ hits</span><b id="score">0</b><span>/ 9</span><button id="reset" type="button">restart</button></div>
+</section>
+
+<!-- ══════════════ CHEAT SHEET ══════════════ -->
+<section id="sheet">
+  <div class="head">
+    <span class="lv">read this on the way in</span>
+    <h2>The cheat sheet <span class="kao">📋 ✧</span></h2>
+    <p class="lede">Three blocks, twelve lines.</p>
+  </div>
+  <div class="sheet">
+    <h4>⚡ the five quantities</h4>
+    <ol>
+      <li><b>Volts push, amps flow, ohms resist, watts work.</b> <b>Voltage</b> (V or E, volt, V) = potential
+        difference, the <b>force that causes current to flow</b>. <b>Current</b> (I, <b>ampere</b>, A) = electron
+        flow. <b>Resistance</b> (R, ohm, Ω) = opposition in a <b>DC</b> circuit. <b>Impedance</b> (Z, ohm, Ω) =
+        <b>total</b> opposition. <b>Power</b> (P, <b>watt</b>, W) = rate at which work is done.</li>
+      <li><b>More amps means more electrons, not faster ones.</b> <b>DC</b> flows one way (negative → positive):
+        batteries, USB chargers, most electronics, most digital signaling. <b>AC</b> reverses at regular
+        intervals: <b>120V/60Hz</b> North America, <b>220V/50Hz</b> Europe, elsewhere 100/120/220/230V at 50 or
+        60Hz. Quoted values are <b>RMS</b>. <b>LV ≈ 50–1000V AC</b>; <b>ELV &lt; 50V AC</b>.</li>
+      <li><b>Ohm sweet ohm</b> — current flows <b>from the source, through the circuit, and back to the
+        source</b>. It takes <b>every</b> path, most of it the <b>lowest-resistance</b> one. A path that bypasses
+        part of the circuit is a <b>short circuit</b>; through a person, it is a <b>shock</b> (depends on
+        <b>voltage</b> and <b>the person's resistance</b>).</li>
+      <li><b>DC resists, AC impedes.</b> In DC, resistance is the only opposition. <b>Z = R + X</b>; reactance is
+        related to <b>frequency</b> (capacitive X<sub>C</sub>, inductive — the book prints X<sub>R</sub>); in DC,
+        X = 0 so Z = R. Resistance depends on <b>material, length and cross-sectional area</b>: bigger → less,
+        longer → more → <b>voltage drop</b>.</li>
+    </ol>
+    <h4>🔺 the maths &amp; the circuits</h4>
+    <ol start="5">
+      <li><b>I = V/R</b> (1 A = 1 V across 1 Ω) and <b>P = I × V</b> (1 W = 1 A at 1 V). <b>Cover it and read
+        it: side by side multiply, stacked divide.</b> Combined: <code>P = I² × R</code> · <code>R = P/I²</code>
+        · <code>P = V²/R</code> · <code>I = √(P/R)</code>.</li>
+      <li><b>Power</b> = the rate at which energy is transformed to do work (water → turbine → grid; amplifier
+        → loudspeaker). <b>1 W is expended when 1 A flows through 1 Ω</b> to create heat.</li>
+      <li>A circuit is continuous and has <b>a source and at least one load</b> (the receiver, or sink). There
+        are only <b>two</b> arrangements: <b>series</b> and <b>parallel</b>.</li>
+      <li><b>Series splits the volts</b> — all the current flows through every device; <b>the largest resistance
+        has the largest voltage drop</b>; the wire is a load too. <b>Parallel splits the amps</b> — full voltage
+        across every path; current is inversely proportional to resistance; <b>the largest resistance has the
+        least current</b>.</li>
+    </ol>
+    <h4>🌍 grounding, distribution &amp; safety</h4>
+    <ol start="9">
+      <li><b>Earth is the easy way out.</b> Connect user-touchable conducting parts to a <b>low-resistance path to
+        earth</b>; under a fault it is <b>in parallel with the user</b>, carries <b>the majority</b> of the fault
+        current, and frequently <b>trips a fuse or breaker</b>. <b>GFCI / CBR / ELCB / RCD</b> detect leakage and
+        cut the supply in <b>&lt; 1/10 s</b>. <b>Square in a square = Class II, double insulated, no earth
+        needed.</b></li>
+      <li><b>Hum you hear, bars you see.</b> An <b>isolated ground</b> (a <b>technical power system</b>) ties
+        everything to <b>a single reference point</b>, reducing <b>ground loops</b>: moving horizontal bars in
+        video, 50/60Hz hum plus harmonics in audio.</li>
+      <li><b>Main feeds the panels, panels branch to the plugs.</b> Main distribution board → <b>feeders</b> →
+        <b>subsidiary distribution boards (panelboards)</b> → <b>branch circuits</b> → racks and wall outlets.
+        <b>Three-phase</b> for heavy loads; <b>single-phase</b> for general purpose. Technical power is <b>AV
+        only</b> — label it, use different faceplates; a <b>coffee machine, vacuum, power tools or heater</b>
+        bring noise, EMI or overload.</li>
+      <li><b>Plan to eighty, never lift the ground.</b> <b>Never plan past 80 percent</b> of a circuit; specify
+        earthing and earth-leakage protection; no cable or equipment with the earth removed; <b>no ground-lift
+        adapters, for any reason</b>. Check with the <b>AHJ</b>.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="catline" style="margin-top:var(--sp-8)">
+  <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#anna-zzz"/></svg>
+  <p><b>The café is on technical power at last.</b> The espresso machine has been moved to the general outlet
+    by the door, under protest. Anna has moved her bed next to it. Digi has labelled the bed.
+    <span class="kmj">(っ- ω -)っ ☕</span></p>
+</div>
+
+<footer>
+  <span>⚡ Café Ohm · CTS Ch.9 · electrical systems</span>
+  <span>Ohm sweet ohm <span class="kmj">(=^･ω･^=)⚡</span></span>
+</footer>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- ANNA LOG — all curves -->
+    <g id="anna">
+      <path d="M40 66C28 80 28 100 32 108h56c4-8 4-28-8-42z" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M88 102c24-3 24-26 10-33-9-4-16 5-10 12" stroke="#4A2B33" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M38 34 34 12l18 11M82 34l4-22-18 11" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M42 24 40 16l7 5M78 24l2-8-7 5" fill="#FF6F91"/>
+      <circle cx="60" cy="48" r="27" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4"/>
+      <ellipse cx="49" cy="47" rx="5" ry="7" fill="#4A2B33"/>
+      <ellipse cx="71" cy="47" rx="5" ry="7" fill="#4A2B33"/>
+      <circle cx="50.5" cy="44" r="2.2" fill="#fff"/><circle cx="72.5" cy="44" r="2.2" fill="#fff"/>
+      <ellipse cx="38" cy="57" rx="6" ry="4" fill="#FF6F91" opacity=".75"/>
+      <ellipse cx="82" cy="57" rx="6" ry="4" fill="#FF6F91" opacity=".75"/>
+      <path d="M54 58q3 4 6 0q3 4 6 0" stroke="#4A2B33" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M24 46h-9M24 53h-9M96 46h9M96 53h9" stroke="#4A2B33" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- DIGI TAL — all right angles -->
+    <g id="digi">
+      <path d="M38 66h-6v14h-6v28h60V80h-6V66h-6z" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M92 104h10v-8h6v-8h6V76h-8v8h-6v8h-8" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 28h-6v12h-6v18h6v12h56V58h6V40h-6V28h-6z" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 28V12h8v6h8v10M82 28V12h-8v6h-8v10" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M40 24v-7h6v4M80 24v-7h-6v4" fill="#12B39A"/>
+      <rect x="44" y="42" width="8" height="11" fill="#4A2B33"/>
+      <rect x="68" y="42" width="8" height="11" fill="#4A2B33"/>
+      <rect x="45.5" y="43.5" width="3" height="3" fill="#fff"/><rect x="69.5" y="43.5" width="3" height="3" fill="#fff"/>
+      <rect x="30" y="54" width="9" height="5" fill="#FF6F91" opacity=".75"/>
+      <rect x="81" y="54" width="9" height="5" fill="#FF6F91" opacity=".75"/>
+      <path d="M54 56v4h4v-4h4v4h4v-4" stroke="#4A2B33" stroke-width="3" fill="none"/>
+    </g>
+    <!-- boss slime -->
+    <g id="slime">
+      <path d="M14 82c0-30 16-52 46-52s46 22 46 52z" fill="#8A6BD9" stroke="#0F0A12" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="14" y="78" width="92" height="10" rx="5" fill="#8A6BD9" stroke="#0F0A12" stroke-width="4"/>
+      <ellipse cx="44" cy="56" rx="6" ry="9" fill="#0F0A12"/><ellipse cx="76" cy="56" rx="6" ry="9" fill="#0F0A12"/>
+      <circle cx="46" cy="52" r="2.4" fill="#fff"/><circle cx="78" cy="52" r="2.4" fill="#fff"/>
+      <path d="M50 70q10 9 20 0" stroke="#0F0A12" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M34 34l4-10 4 10 10 4-10 4-4 10-4-10-10-4z" fill="#FFF" opacity=".55"/>
+    </g>
+  </defs>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- ANNA · surprised — round wide eyes, small o mouth -->
+    <g id="anna-oh">
+      <path d="M40 66C28 80 28 100 32 108h56c4-8 4-28-8-42z" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M88 102c24-3 24-26 10-33-9-4-16 5-10 12" stroke="#4A2B33" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M38 34 34 12l18 11M82 34l4-22-18 11" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M42 24 40 16l7 5M78 24l2-8-7 5" fill="#FF6F91"/>
+      <circle cx="60" cy="48" r="27" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4"/>
+      <circle cx="49" cy="46" r="7.5" fill="#4A2B33"/><circle cx="71" cy="46" r="7.5" fill="#4A2B33"/>
+      <circle cx="51.5" cy="43" r="2.8" fill="#fff"/><circle cx="73.5" cy="43" r="2.8" fill="#fff"/>
+      <ellipse cx="37" cy="58" rx="6" ry="4" fill="#FF6F91" opacity=".75"/>
+      <ellipse cx="83" cy="58" rx="6" ry="4" fill="#FF6F91" opacity=".75"/>
+      <ellipse cx="60" cy="60" rx="4.5" ry="5.5" fill="#4A2B33"/>
+      <path d="M24 46h-9M24 53h-9M96 46h9M96 53h9" stroke="#4A2B33" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M96 22l3-8 3 8 8 3-8 3-3 8-3-8-8-3z" fill="#FFB01F"/>
+    </g>
+
+    <!-- ANNA · asleep — a loaf with closed eyes -->
+    <g id="anna-zzz">
+      <path d="M22 92c0-24 16-36 38-36s38 12 38 36z" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M22 92h76" stroke="#4A2B33" stroke-width="4" stroke-linecap="round"/>
+      <path d="M36 60 32 40l17 10M84 60l4-20-17 10" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M44 74c3 4 7 4 10 0M66 74c3 4 7 4 10 0" stroke="#4A2B33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="34" cy="80" rx="6" ry="4" fill="#FF6F91" opacity=".7"/>
+      <ellipse cx="86" cy="80" rx="6" ry="4" fill="#FF6F91" opacity=".7"/>
+      <path d="M56 82q4 4 8 0" stroke="#4A2B33" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g fill="#8A6BD9" font-family="monospace" font-weight="700">
+        <text x="86" y="40" font-size="15">z</text>
+        <text x="97" y="27" font-size="11">z</text>
+        <text x="105" y="17" font-size="8">z</text>
+      </g>
+    </g>
+
+    <!-- DIGI · smug — flat pixel eyes, stepped smirk -->
+    <g id="digi-smug">
+      <path d="M38 66h-6v14h-6v28h60V80h-6V66h-6z" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M92 104h10v-8h6v-8h6V76h-8v8h-6v8h-8" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 28h-6v12h-6v18h6v12h56V58h6V40h-6V28h-6z" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 28V12h8v6h8v10M82 28V12h-8v6h-8v10" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M40 24v-7h6v4M80 24v-7h-6v4" fill="#12B39A"/>
+      <rect x="43" y="45" width="10" height="4" fill="#4A2B33"/>
+      <rect x="67" y="45" width="10" height="4" fill="#4A2B33"/>
+      <rect x="30" y="54" width="9" height="5" fill="#FF6F91" opacity=".75"/>
+      <rect x="81" y="54" width="9" height="5" fill="#FF6F91" opacity=".75"/>
+      <path d="M54 58h4v4h4v-4h4" stroke="#4A2B33" stroke-width="3" fill="none"/>
+    </g>
+
+    <!-- DIGI · alarmed — wide square eyes, flat worried mouth -->
+    <g id="digi-alarm">
+      <path d="M38 66h-6v14h-6v28h60V80h-6V66h-6z" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M92 104h10v-8h6v-8h6V76h-8v8h-6v8h-8" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 28h-6v12h-6v18h6v12h56V58h6V40h-6V28h-6z" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 28V12h8v6h8v10M82 28V12h-8v6h-8v10" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M40 24v-7h6v4M80 24v-7h-6v4" fill="#12B39A"/>
+      <rect x="42" y="40" width="12" height="14" fill="#4A2B33"/>
+      <rect x="66" y="40" width="12" height="14" fill="#4A2B33"/>
+      <rect x="44" y="42" width="4" height="4" fill="#fff"/><rect x="68" y="42" width="4" height="4" fill="#fff"/>
+      <rect x="28" y="56" width="9" height="5" fill="#EE3D5C" opacity=".85"/>
+      <rect x="83" y="56" width="9" height="5" fill="#EE3D5C" opacity=".85"/>
+      <path d="M52 62h16" stroke="#4A2B33" stroke-width="3.5"/>
+      <path d="M96 20h6v4h-6zM96 28h6v10h-6z" fill="#EE3D5C"/>
+    </g>
+  </defs>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- ANNA · pressing the button — one paw out, one very large button (Ch8) -->
+    <g id="anna-press">
+      <circle cx="19" cy="100" r="11" fill="#4A2B33"/>
+      <circle cx="19" cy="98" r="10" fill="#FF9F1A" stroke="#4A2B33" stroke-width="4"/>
+      <circle cx="16" cy="95" r="2.6" fill="#FFE6B8"/>
+      <path d="M4 84l-4-6M34 84l5-6M2 98h-7" stroke="#FF9F1A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 66C28 80 28 100 32 108h56c4-8 4-28-8-42z" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M88 102c24-3 24-26 10-33-9-4-16 5-10 12" stroke="#4A2B33" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M36 78C30 80 24 84 21 89" stroke="#4A2B33" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M36 78C30 80 24 84 21 89" stroke="#E4DCFA" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M38 34 34 12l18 11M82 34l4-22-18 11" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M42 24 40 16l7 5M78 24l2-8-7 5" fill="#FF6F91"/>
+      <circle cx="60" cy="48" r="27" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4"/>
+      <path d="M43 42q6-5 12 0M65 42q6-5 12 0" stroke="#4A2B33" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="49" cy="49" rx="5" ry="6" fill="#4A2B33"/>
+      <ellipse cx="71" cy="49" rx="5" ry="6" fill="#4A2B33"/>
+      <circle cx="50.5" cy="46.5" r="2.2" fill="#fff"/><circle cx="72.5" cy="46.5" r="2.2" fill="#fff"/>
+      <ellipse cx="38" cy="58" rx="6" ry="4" fill="#FF6F91" opacity=".75"/>
+      <ellipse cx="82" cy="58" rx="6" ry="4" fill="#FF6F91" opacity=".75"/>
+      <path d="M53 59q7 6 14 0" stroke="#4A2B33" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M24 46h-9M24 53h-9M96 46h9M96 53h9" stroke="#4A2B33" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- DIGI · working — a tablet, and eyes pointed down at it (Ch8) -->
+    <g id="digi-work">
+      <path d="M38 66h-6v14h-6v28h60V80h-6V66h-6z" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M92 104h10v-8h6v-8h6V76h-8v8h-6v8h-8" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 28h-6v12h-6v18h6v12h56V58h6V40h-6V28h-6z" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 28V12h8v6h8v10M82 28V12h-8v6h-8v10" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M40 24v-7h6v4M80 24v-7h-6v4" fill="#12B39A"/>
+      <rect x="44" y="47" width="8" height="7" fill="#4A2B33"/>
+      <rect x="68" y="47" width="8" height="7" fill="#4A2B33"/>
+      <rect x="45.5" y="48.5" width="3" height="2" fill="#fff"/><rect x="69.5" y="48.5" width="3" height="2" fill="#fff"/>
+      <rect x="30" y="52" width="9" height="5" fill="#FF6F91" opacity=".75"/>
+      <rect x="81" y="52" width="9" height="5" fill="#FF6F91" opacity=".75"/>
+      <path d="M54 61h12" stroke="#4A2B33" stroke-width="3"/>
+      <rect x="28" y="82" width="64" height="26" rx="3" fill="#3B2430" stroke="#4A2B33" stroke-width="4"/>
+      <rect x="33" y="87" width="26" height="4" fill="#3FD8BC"/>
+      <rect x="33" y="94" width="42" height="4" fill="#FFB84D"/>
+      <rect x="33" y="101" width="18" height="4" fill="#3FD8BC"/>
+      <rect x="63" y="87" width="8" height="4" fill="#FF8FAB"/>
+      <rect x="20" y="76" width="12" height="9" rx="4" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4"/>
+      <rect x="98" y="66" width="7" height="4" fill="#12B39A"/>
+      <rect x="104" y="58" width="6" height="4" fill="#12B39A"/>
+    </g>
+
+    <!-- ANNA · coffee — eyes closed in bliss, a mug held in front (Ch9) -->
+    <g id="anna-coffee">
+      <path d="M40 66C28 80 28 100 32 108h56c4-8 4-28-8-42z" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M88 102c24-3 24-26 10-33-9-4-16 5-10 12" stroke="#4A2B33" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M19 74c-4-5 4-8 0-14M29 74c-4-5 4-8 0-14" stroke="#B49AA3" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="11" y="78" width="27" height="27" rx="5" fill="#FFFFFF" stroke="#4A2B33" stroke-width="4"/>
+      <path d="M15 85h19" stroke="#8E4632" stroke-width="4"/>
+      <path d="M24 100c-5-3-6-8-2-9 1 0 2 1 2 2 0-1 1-2 2-2 4 1 3 6-2 9z" fill="#FF6F91"/>
+      <path d="M38 85c8 0 8 13 0 13" stroke="#4A2B33" stroke-width="4" fill="none"/>
+      <ellipse cx="43" cy="92" rx="7" ry="6" fill="#E4DCFA" stroke="#4A2B33" stroke-width="3.5"/>
+      <path d="M38 34 34 12l18 11M82 34l4-22-18 11" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M42 24 40 16l7 5M78 24l2-8-7 5" fill="#FF6F91"/>
+      <circle cx="60" cy="48" r="27" fill="#E4DCFA" stroke="#4A2B33" stroke-width="4"/>
+      <path d="M43 49q6-7 12 0M65 49q6-7 12 0" stroke="#4A2B33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="38" cy="57" rx="6" ry="4" fill="#FF6F91" opacity=".8"/>
+      <ellipse cx="82" cy="57" rx="6" ry="4" fill="#FF6F91" opacity=".8"/>
+      <path d="M55 58q5 5 10 0" stroke="#4A2B33" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M96 46h9M96 53h9" stroke="#4A2B33" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- DIGI · zapped — fur on end, wide white eyes, zigzag mouth, sparks (Ch9) -->
+    <g id="digi-zap">
+      <path d="M6 44l12-4-6 12 12-4-16 22 5-14-9 3z" fill="#FFB01F" stroke="#4A2B33" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M102 24l10-3-5 10 10-3-13 18 4-11-8 2z" fill="#FFB01F" stroke="#4A2B33" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M38 66h-6v14h-6v28h60V80h-6V66h-6z" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M92 104h10V92h6V78h6V64h-8v10h-6v12h-6v10h-2" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 28h-6v12h-6v18h6v12h56V58h6V40h-6V28h-6z" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 28V12h8v6h8v10M82 28V12h-8v6h-8v10" fill="#CBF1E7" stroke="#4A2B33" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M40 24v-7h6v4M80 24v-7h-6v4" fill="#12B39A"/>
+      <path d="M54 28l2-7 2 7 2-7 2 7 2-7 2 7" fill="none" stroke="#4A2B33" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="41" y="39" width="14" height="14" fill="#FFFFFF" stroke="#4A2B33" stroke-width="3"/>
+      <rect x="65" y="39" width="14" height="14" fill="#FFFFFF" stroke="#4A2B33" stroke-width="3"/>
+      <rect x="46" y="44" width="4" height="4" fill="#4A2B33"/><rect x="70" y="44" width="4" height="4" fill="#4A2B33"/>
+      <rect x="28" y="56" width="9" height="5" fill="#EE3D5C" opacity=".85"/>
+      <rect x="83" y="56" width="9" height="5" fill="#EE3D5C" opacity=".85"/>
+      <path d="M48 64l4-4 4 4 4-4 4 4 4-4 4 4" fill="none" stroke="#4A2B33" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+(function(){
+  "use strict";
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const darkMQ = matchMedia("(prefers-color-scheme: dark)");
+  const reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");
+  const isDark = () => {
+    const t = document.documentElement.getAttribute("data-theme");
+    return t ? t === "dark" : darkMQ.matches;
+  };
+const cv = document.getElementById("scene");
+  if (cv){
+    const g = cv.getContext("2d");
+    const H = 124, HORIZON = 90, ROAD = 112;
+    let W = 240;
+
+    const DAY = {sky:["#CFEBDC","#DDF2E4","#EAF7EA"], cloud:"#F5FCF6", star:null, moon:null,
+      far:"#63B79E", mid:"#2F8E79", near:"#1B6A59", trunk:"#8A5A44",
+      ground:"#F0D9AE", grass:"#3FA07F", road:"#CBBBA9", dash:"#F6F0E7", kerb:"#8E4632",
+      wood:"#C46A4A", woodDark:"#8E4632", roof:"#B4553C", sign:"#DE9068", signIn:"#F2C39F",
+      glass:"#2E5C55", glow:"#FFD27A", lamp:"#FFC24D", bird:"#3B4A46", steam:"#FFFFFF",
+      bush:"#2E8F70", neon:"#EE3D5C"};
+    const NIGHT = {sky:["#181233","#20183F","#2A1E4D"], cloud:"#2D2151", star:"#FFF3C4", moon:"#FFE9B0",
+      far:"#2B5B54", mid:"#1D4642", near:"#122F2E", trunk:"#452C27",
+      ground:"#33232E", grass:"#1C3B34", road:"#241B24", dash:"#4B3A46", kerb:"#54291F",
+      wood:"#8A4636", woodDark:"#54291F", roof:"#733729", sign:"#9E5740", signIn:"#C57C58",
+      glass:"#13302D", glow:"#FFCE6E", lamp:"#FFB84D", bird:"#0F0A12", steam:"#9FB6C8",
+      bush:"#1E4838", neon:"#FF7089"};
+
+    const px = (x,y,w,h,c) => { g.fillStyle=c;
+      g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h))); };
+    const rnd = i => { const s=Math.sin(i*127.1+0.7)*43758.5453; return s-Math.floor(s); };
+    const dither = (y,c) => { for(let x=y%2;x<W;x+=2) px(x,y,1,1,c); };
+
+    function pine(cx,baseY,h,halfW,col,trunkCol){
+      for(let i=0;i<h;i+=2){
+        const hw = Math.max(1, Math.round(halfW*(i+2)/h));
+        px(cx-hw, baseY-h+i, hw*2, 2, col);
+      }
+      if(trunkCol) px(cx-1, baseY-2, 2, 3, trunkCol);
+    }
+    function cloud(x,y,c){ px(x,y,18,4,c); px(x+4,y-3,10,3,c); px(x+11,y+2,11,3,c); }
+
+    function render(t){
+      const P = isDark() ? NIGHT : DAY;
+
+      /* sky, in three dithered bands */
+      px(0,0,W,HORIZON,P.sky[0]);
+      px(0,Math.round(HORIZON*0.40),W,HORIZON,P.sky[1]);
+      px(0,Math.round(HORIZON*0.66),W,HORIZON,P.sky[2]);
+      dither(Math.round(HORIZON*0.40),P.sky[0]);
+      dither(Math.round(HORIZON*0.66),P.sky[1]);
+
+      /* stars + moon at night */
+      if(P.star){
+        for(let i=0;i<46;i++){
+          const sx=Math.floor(rnd(i)*W), sy=Math.floor(rnd(i+99)*HORIZON*0.62);
+          if(0.6+0.4*Math.sin(t/700+i) > 0.74) px(sx,sy,1,1,P.star);
+        }
+        px(W-34,12,10,10,P.moon); px(W-31,9,6,3,P.moon); px(W-31,22,6,3,P.moon);
+        px(W-30,11,5,5,P.sky[0]);
+      }
+
+      /* drifting clouds */
+      for(let i=0;i<3;i++){
+        const x = ((t/1000*(4+i*2) + i*97) % (W+72)) - 36;
+        cloud(x, 11+i*12, P.cloud);
+      }
+
+      /* three bands of pine forest */
+      for(let x=-6;x<W+6;x+=9)  pine(x+rnd(x*0.37)*4,  HORIZON-6, 22+Math.floor(rnd(x*0.37+3)*14),  7, P.far);
+      for(let x=-8;x<W+8;x+=13) pine(x+rnd(x*0.71)*5,  HORIZON-2, 30+Math.floor(rnd(x*0.71+7)*18), 10, P.mid);
+      for(let x=-10;x<W+10;x+=21) pine(x+rnd(x*1.13)*7, HORIZON+1, 38+Math.floor(rnd(x*1.13+11)*20), 13, P.near, P.trunk);
+
+      /* ground + grass tufts */
+      px(0,HORIZON,W,ROAD-HORIZON,P.ground);
+      for(let x=0;x<W;x+=3) if(rnd(x*2.1)>0.52) px(x,HORIZON,2,2,P.grass);
+
+      /* ══ the café ══ */
+      const bw=86, cx=Math.round(W*0.63), bx=Math.round(cx-bw/2);
+      const flick = 0.86 + 0.14*Math.sin(t/380);
+
+      px(bx+12,HORIZON-58,bw-24,17,P.woodDark);          /* sign frame  */
+      px(bx+14,HORIZON-56,bw-28,13,P.sign);              /* sign face   */
+      for(let i=0;i<5;i++) px(bx+20+i*11,HORIZON-51,7,3,P.signIn);  /* fake lettering */
+
+      px(bx+6,HORIZON-49,6,9,P.woodDark);                /* coffee-pot chimney */
+      px(bx+5,HORIZON-51,8,2,P.wood);
+
+      px(bx-7,HORIZON-41,bw+14,7,P.roof);                /* roof overhang */
+      for(let x=bx-7;x<bx+bw+7;x+=4) px(x,HORIZON-41,2,7,P.woodDark);  /* shingles */
+      px(bx-7,HORIZON-34,bw+14,2,P.woodDark);            /* roof lip */
+
+      px(bx,HORIZON-32,bw,32,P.wood);                    /* body */
+      px(bx+4,HORIZON-30,bw-8,18,P.glass);               /* dark interior */
+
+      g.globalAlpha=flick;                                /* warm lit windows */
+      px(bx+8,HORIZON-27,20,12,P.glow);
+      px(bx+32,HORIZON-27,20,12,P.glow);
+      g.globalAlpha=1;
+      px(bx+12,HORIZON-21,3,6,P.woodDark);               /* silhouettes on the counter */
+      px(bx+18,HORIZON-19,4,4,P.woodDark);
+      px(bx+24,HORIZON-20,2,5,P.woodDark);
+      px(bx+36,HORIZON-22,5,7,P.woodDark);
+      px(bx+44,HORIZON-18,3,3,P.woodDark);
+
+      px(bx+bw-22,HORIZON-30,16,30,P.woodDark);          /* door */
+      px(bx+bw-19,HORIZON-27,10,9,P.glass);
+      px(bx+bw-12,HORIZON-14,2,2,P.lamp);                /* knob */
+      if(Math.sin(t/600) > -0.4) px(bx+bw-19,HORIZON-15,9,3,P.neon);  /* OPEN sign */
+
+      px(bx+2,HORIZON-13,bw-4,3,P.woodDark);             /* counter edge */
+      for(let x=bx+3;x<bx+bw-24;x+=6) px(x,HORIZON-10,1,10,P.woodDark); /* siding */
+
+      px(bx-5,HORIZON-34,3,4,P.woodDark);                /* hanging lantern */
+      g.globalAlpha=flick; px(bx-5,HORIZON-30,3,3,P.lamp); g.globalAlpha=1;
+
+      px(bx-32,HORIZON-9,15,2,P.wood);                   /* patio table + stools */
+      px(bx-30,HORIZON-7,2,7,P.woodDark); px(bx-20,HORIZON-7,2,7,P.woodDark);
+      px(bx-38,HORIZON-6,5,2,P.wood);  px(bx-36,HORIZON-4,2,4,P.woodDark);
+      px(bx-14,HORIZON-6,5,2,P.wood);  px(bx-12,HORIZON-4,2,4,P.woodDark);
+
+      for(let i=0;i<7;i++){                              /* bushes along the base */
+        const x=bx-12+i*16;
+        px(x,HORIZON-5,11,5,P.bush); px(x+3,HORIZON-7,6,3,P.bush);
+      }
+
+      /* steam curling off the chimney */
+      for(let i=0;i<7;i++){
+        const life=((t/1000*0.5 + i/7) % 1);
+        g.globalAlpha=(1-life)*0.8;
+        px(bx+9+Math.sin(life*7+i)*3, HORIZON-52-life*24, life<0.5?1:2, life<0.5?1:2, P.steam);
+      }
+      g.globalAlpha=1;
+
+      /* road */
+      px(0,ROAD,W,H-ROAD,P.road);
+      px(0,ROAD,W,1,P.kerb);
+      for(let x=4;x<W;x+=16) px(x,ROAD+7,8,1,P.dash);
+
+      /* birds */
+      for(let i=0;i<4;i++){
+        const x=((t/1000*(9+i*3) + i*83) % (W+40)) - 20;
+        const y=13+i*7+Math.sin(t/900+i)*3;
+        const flap=Math.sin(t/160+i*1.7)>0?1:-1;
+        px(x,y,1,1,P.bird); px(x+1,y-flap,1,1,P.bird); px(x+2,y,1,1,P.bird);
+      }
+    }
+
+    let raf=null;
+    const frame = t => { render(t); raf=requestAnimationFrame(frame); };
+    function resize(){
+      const r=cv.getBoundingClientRect();
+      if(!r.height || !r.width) return;
+      W = Math.max(150, Math.round(r.width * (H/r.height)));
+      cv.width=W; cv.height=H; g.imageSmoothingEnabled=false;
+      render(performance.now());
+    }
+    function start(){
+      resize();
+      if(reduceMQ.matches){ if(raf){cancelAnimationFrame(raf); raf=null;} }
+      else if(!raf) raf=requestAnimationFrame(frame);
+    }
+    if(window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+    addEventListener("resize", resize);
+    darkMQ.addEventListener("change", () => render(performance.now()));
+    reduceMQ.addEventListener("change", start);
+    start();
+  }
+
+  /** swap the sprite inside an <svg> that uses <use> */
+  const setCat = (svgEl, id) => { const u=svgEl.querySelector("use");
+    if(u) u.setAttribute("href", "#"+id); };
+  const pressOnly = (box, btn) => Array.from(box.children).forEach(b =>
+    b.setAttribute("aria-pressed", String(b === btn)));
+
+  /* ── gadget 01 · Digi's DC, Anna's AC ── */
+  const sc=document.getElementById("sc");
+  if (sc){
+    const g2=sc.getContext("2d");
+    const modeBox=document.getElementById("sc-mode"), vd=document.getElementById("sc-v"),
+          r1=document.getElementById("sc-r1"), r2=document.getElementById("sc-r2"),
+          r3=document.getElementById("sc-r3"), say=document.getElementById("sc-say"),
+          cat=document.getElementById("sc-cat");
+    /* the book's mains figures; DC never reverses, so its frequency is zero */
+    const MODES={
+      dc:{v:0,   hz:0,  badge:"DC · one way", r1:"battery · USB", r2:"one way",  r3:"0 Hz", cat:"digi",
+          say:"That's me. <b>One direction, negative to positive.</b> Batteries, USB chargers, and <b>most digital data signaling</b>. My level <b>may vary</b>, but I never turn round."},
+      na:{v:120, hz:60, badge:"AC · 60 Hz",   r1:"120 V",         r2:"reverses", r3:"60 Hz", cat:"anna",
+          say:"That's me. Back and forth <b>60 times a second</b>, at <b>120 V</b> &mdash; the North American mains. The dashed line is the <b>RMS</b> value, the one printed on the plug."},
+      eu:{v:220, hz:50, badge:"AC · 50 Hz",   r1:"220 V",         r2:"reverses", r3:"50 Hz", cat:"anna-oh",
+          say:"In Europe I do it at <b>220 V, 50 times a second</b>. Fewer wiggles in the same 50 ms, and each one taller."}
+    };
+    const WINDOW=0.05;          /* 50 ms of time across the screen, whichever frequency */
+    const SLOW=1/60;            /* real mains is a blur; slow it right down so it can be watched */
+    let mode="na", raf2=null, visible=true;
+    const t0=performance.now();
+    function paint(now){
+      const M=MODES[mode], W=sc.width, H=sc.height, mid=112;
+      const ink=css("--ink"), soft=css("--ink-soft"), panel=css("--panel"), lav=css("--lav"),
+            mint=css("--mint"), sun=css("--sun"), sak=css("--sakura"), mono=css("--f-mono");
+      const t=(now-t0)/1000;
+      g2.fillStyle=panel; g2.fillRect(0,0,W,H);
+      g2.strokeStyle=soft; g2.globalAlpha=.3; g2.lineWidth=2;
+      for(let x=0;x<=W;x+=W/10){ g2.beginPath(); g2.moveTo(x,0); g2.lineTo(x,H-60); g2.stroke(); }
+      g2.globalAlpha=1;
+      g2.strokeStyle=ink; g2.lineWidth=2; g2.setLineDash([10,10]);
+      g2.beginPath(); g2.moveTo(0,mid); g2.lineTo(W,mid); g2.stroke(); g2.setLineDash([]);
+      g2.font="700 20px "+mono; g2.fillStyle=ink; g2.fillText("0 V",8,mid-8);
+      if(M.hz===0){
+        const y=mid-72;
+        g2.strokeStyle=mint; g2.lineWidth=8; g2.beginPath(); g2.moveTo(0,y); g2.lineTo(W,y); g2.stroke();
+        g2.fillStyle=ink; g2.fillText("DC · one polarity, one direction",14,y-16);
+      } else {
+        const A=(M.v/220)*96;                    /* the higher mains voltage draws the taller trace */
+        const phase=2*Math.PI*M.hz*t*SLOW;
+        g2.strokeStyle=lav; g2.lineWidth=8; g2.beginPath();
+        for(let x=0;x<=W;x+=4){
+          const y=mid - A*Math.sin(2*Math.PI*M.hz*(x/W)*WINDOW - phase);
+          if(x===0) g2.moveTo(x,y); else g2.lineTo(x,y);
+        }
+        g2.stroke();
+        const rms=A/Math.SQRT2;
+        g2.strokeStyle=sun; g2.lineWidth=4; g2.setLineDash([16,10]);
+        [mid-rms, mid+rms].forEach(y=>{ g2.beginPath(); g2.moveTo(0,y); g2.lineTo(W,y); g2.stroke(); });
+        g2.setLineDash([]);
+        g2.fillStyle=ink; g2.fillText("RMS · "+M.v+" V", W-180, mid-rms-10);
+      }
+      g2.fillStyle=ink;
+      g2.fillText(M.hz ? (M.hz*WINDOW).toFixed(1)+" cycles in 50 ms" : "no cycles · it never reverses", 14, H-40);
+      /* the wire, and its electrons: drifting one way for DC, shuffling back and forth for AC */
+      const wy=H-16;
+      g2.strokeStyle=ink; g2.lineWidth=3; g2.beginPath(); g2.moveTo(0,wy); g2.lineTo(W,wy); g2.stroke();
+      g2.fillStyle=sak;
+      for(let i=0;i<16;i++){
+        const base=(i+0.5)*(W/16);
+        const x = M.hz===0 ? (base + t*50) % W : base + 16*Math.sin(2*Math.PI*M.hz*t*SLOW);
+        g2.beginPath(); g2.arc(x,wy,7,0,Math.PI*2); g2.fill();
+      }
+    }
+    function loop(now){ paint(now); raf2=requestAnimationFrame(loop); }
+    function stop(){ if(raf2){ cancelAnimationFrame(raf2); raf2=null; } }
+    function run(){
+      if(raf2) return;
+      if(reduceMQ.matches || !visible){ paint(performance.now()); return; }
+      raf2=requestAnimationFrame(loop);
+    }
+    if(window.IntersectionObserver){
+      new IntersectionObserver(es=>{ visible=es[0].isIntersecting; if(visible) run(); else stop(); }).observe(sc);
+    }
+    reduceMQ.addEventListener("change",()=>{ stop(); run(); });
+    darkMQ.addEventListener("change",()=>paint(performance.now()));
+    function set(m){
+      mode=m;
+      Array.from(modeBox.children).forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.m===m)));
+      const M=MODES[m];
+      vd.textContent=M.badge; r1.textContent=M.r1; r2.textContent=M.r2; r3.textContent=M.r3;
+      setCat(cat,M.cat); say.innerHTML=M.say;
+      paint(performance.now());
+    }
+    modeBox.addEventListener("click",e=>{ const b=e.target.closest(".pick"); if(b) set(b.dataset.m); });
+    set("na"); run();
+  }
+
+  /* ── gadget 02 · the cover-it triangles (Figure 9-2) ── */
+  const ohTri=document.getElementById("oh-tri");
+  if (ohTri){
+    const LAWS={
+      vir:{pos:{top:"V", bl:"I", br:"R"},
+           unit:{V:["volts","V"], I:["amps","A"], R:["ohms","Ω"]},
+           solve:{V:v=>v.I*v.R, I:v=>v.V/v.R, R:v=>v.V/v.I},
+           form:{V:["I","×","R"], I:["V","÷","R"], R:["V","÷","I"]}},
+      piv:{pos:{top:"P", bl:"I", br:"V"},
+           unit:{P:["watts","W"], I:["amps","A"], V:["volts","V"]},
+           solve:{P:v=>v.I*v.V, I:v=>v.P/v.V, V:v=>v.P/v.I},
+           form:{P:["I","×","V"], I:["P","÷","V"], V:["P","÷","I"]}}
+    };
+    /* one shared set of values, so your volts and amps carry across when you switch laws */
+    const vals={V:12, I:3, R:4, P:36};
+    let law="vir", cover="I";
+    const pos={top:document.getElementById("oh-top"), bl:document.getElementById("oh-bl"), br:document.getElementById("oh-br")};
+    const txt={top:document.getElementById("oh-top-t"), bl:document.getElementById("oh-bl-t"), br:document.getElementById("oh-br-t")};
+    const inBox=document.getElementById("oh-in"), eq=document.getElementById("oh-eq"),
+          vd=document.getElementById("oh-v"), say=document.getElementById("oh-say"),
+          cat=document.getElementById("oh-cat"), lawBox=document.getElementById("oh-law");
+    const fmt=n=>isFinite(n) ? Number(n.toPrecision(4)).toLocaleString("en-US",{maximumFractionDigits:3}) : "—";
+    const knowns=()=>Object.values(LAWS[law].pos).filter(k=>k!==cover);
+    function compute(){
+      const L=LAWS[law], f=L.form[cover], r=L.solve[cover](vals), u=L.unit[cover][1];
+      if(isFinite(r) && r>0) vals[cover]=r;
+      const extra = law==="vir"
+        ? "and the power law comes free: P = I × V = "+fmt(vals.I)+" × "+fmt(vals.V)+" = "+fmt(vals.I*vals.V)+" W"
+        : "and Ohm&rsquo;s law gives the load: R = V ÷ I = "+fmt(vals.V)+" ÷ "+fmt(vals.I)+" = "+fmt(vals.V/vals.I)+" Ω";
+      eq.innerHTML="<em>"+cover+"</em> = "+f[0]+" "+f[1]+" "+f[2]+" = "+fmt(vals[f[0]])+" "+f[1]+" "+fmt(vals[f[2]])+
+        " = <em>"+fmt(r)+" "+u+"</em><small>"+extra+"</small>";
+      vd.textContent=cover+" = "+fmt(r)+" "+u;
+    }
+    function inputs(){
+      const L=LAWS[law]; inBox.innerHTML="";
+      knowns().forEach(k=>{
+        const lab=document.createElement("label"); lab.htmlFor="oh-in-"+k;
+        lab.innerHTML=k+" <small>· "+L.unit[k][0]+"</small>";
+        const inp=document.createElement("input"); inp.type="number"; inp.id="oh-in-"+k;
+        inp.min="0"; inp.step="any"; inp.value=fmt(vals[k]).replace(/,/g,"");
+        inp.addEventListener("input",()=>{ const n=parseFloat(inp.value); if(n>0){ vals[k]=n; compute(); } });
+        const u=document.createElement("span"); u.textContent=L.unit[k][1];
+        inBox.append(lab,inp,u);
+      });
+    }
+    function render(){
+      const L=LAWS[law];
+      Object.keys(pos).forEach(p=>{
+        const k=L.pos[p];
+        txt[p].textContent=k;
+        pos[p].classList.toggle("on", k===cover);
+        pos[p].setAttribute("aria-pressed", String(k===cover));
+        pos[p].setAttribute("aria-label", "solve for "+k+", "+L.unit[k][0]);
+      });
+      Array.from(lawBox.children).forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.l===law)));
+      inputs(); compute();
+      const others=knowns();
+      if(L.pos.top===cover){
+        setCat(cat,"digi-smug");
+        say.innerHTML="Cover <b>"+cover+"</b>. "+others[0]+" and "+others[1]+" sit <b>side by side &mdash; multiply</b>.";
+      } else {
+        setCat(cat,"digi-work");
+        const other=others.find(k=>k!==L.pos.top);
+        say.innerHTML="Cover <b>"+cover+"</b>. "+L.pos.top+" sits over "+other+", so it is <b>stacked &mdash; divide</b>.";
+      }
+    }
+    Object.keys(pos).forEach(p=>{
+      const go=()=>{ cover=LAWS[law].pos[p]; render(); };
+      pos[p].addEventListener("click",go);
+      pos[p].addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+    });
+    lawBox.addEventListener("click",e=>{
+      const b=e.target.closest(".pick"); if(!b) return;
+      law=b.dataset.l; cover = law==="vir" ? "I" : "P"; render();
+    });
+    render();
+  }
+
+  /* ── gadget 03 · three lamps, two shapes ── */
+  const ckRows=document.getElementById("ck-rows");
+  if (ckRows){
+    const V=12, R=[4,8,12];
+    let mode="series";
+    const $=id=>document.getElementById(id);
+    const modeBox=$("ck-mode"), say=$("ck-say"), cat=$("ck-cat");
+    const f2=n=>String(Number(n.toFixed(2)));
+    R.forEach((r,i)=>{
+      const d=document.createElement("div"); d.className="cr"; d.id="cr"+i;
+      d.innerHTML='<span class="cr-n">💡 L'+(i+1)+'</span>'+
+        '<input type="range" min="1" max="24" step="1" value="'+r+'" aria-label="resistance of lamp '+(i+1)+'">'+
+        '<span class="cr-v" id="cr'+i+'-r"></span>'+
+        '<span class="cr-k">voltage</span><span class="bar" style="--tone:var(--sky)"><span id="cr'+i+'-vb"></span></span>'+
+        '<span class="cr-v" id="cr'+i+'-v"></span>'+
+        '<span class="cr-k">current</span><span class="bar" style="--tone:var(--sakura)"><span id="cr'+i+'-ib"></span></span>'+
+        '<span class="cr-v" id="cr'+i+'-i"></span>';
+      d.querySelector("input").addEventListener("input",e=>{ R[i]=+e.target.value; draw(); });
+      ckRows.appendChild(d);
+    });
+    function draw(){
+      const series = mode==="series";
+      let volts, amps;
+      if(series){
+        const Rt=R[0]+R[1]+R[2], I=V/Rt;
+        volts=R.map(r=>I*r); amps=R.map(()=>I);
+        $("ck-k2").textContent="total resistance"; $("ck-t2").textContent=Rt+" Ω";
+        $("ck-k3").textContent="same current in all"; $("ck-t3").textContent=f2(I)+" A";
+      } else {
+        volts=R.map(()=>V); amps=R.map(r=>V/r);
+        $("ck-k2").textContent="voltage on every path"; $("ck-t2").textContent=V+" V";
+        $("ck-k3").textContent="total from source"; $("ck-t3").textContent=f2(amps.reduce((a,b)=>a+b,0))+" A";
+      }
+      const maxI=Math.max(...amps);
+      /* the book's two statements: series -> largest R has the largest drop; parallel -> the least current */
+      const target = series ? Math.max(...volts) : Math.min(...amps);
+      const hit = (series ? volts : amps).map(x=>Math.abs(x-target)<1e-9);
+      R.forEach((r,i)=>{
+        $("cr"+i+"-r").textContent=r+" Ω";
+        $("cr"+i+"-v").textContent=f2(volts[i])+" V";
+        $("cr"+i+"-i").textContent=f2(amps[i])+" A";
+        $("cr"+i+"-vb").style.width=(volts[i]/V*100).toFixed(1)+"%";
+        $("cr"+i+"-ib").style.width=(amps[i]/maxI*100).toFixed(1)+"%";
+        $("cr"+i).classList.toggle("top", hit[i]);
+        ["sr-l","pr-l"].forEach(p=>$(p+i).setAttribute("fill", hit[i] ? "var(--sun)" : "var(--paper-2)"));
+      });
+      $("ck-ser").style.display = series ? "" : "none";
+      $("ck-par").style.display = series ? "none" : "";
+      $("ck-v").textContent = series ? "series" : "parallel";
+      const names=hit.map((h,i)=>h?"L"+(i+1):null).filter(Boolean).join(" and ");
+      if(series){
+        setCat(cat,"digi");
+        say.innerHTML="One loop, <b>one current</b> &mdash; "+f2(amps[0])+" A through every lamp. The voltage splits by resistance, so <b>the biggest resistance takes the biggest drop</b>: "+names+".";
+      } else {
+        setCat(cat,"anna");
+        say.innerHTML="Every lamp gets <b>the full 12 V</b>. The current splits instead, <b>inversely to resistance</b> &mdash; so <b>the biggest resistance gets the least current</b>: "+names+".";
+      }
+    }
+    modeBox.addEventListener("click",e=>{
+      const b=e.target.closest(".pick"); if(!b) return;
+      mode=b.dataset.m; pressOnly(modeBox,b); draw();
+    });
+    draw();
+  }
+
+  /* ── gadget 04 · the faulty amplifier ── */
+  const ftSvg=document.getElementById("ft-svg");
+  if (ftSvg){
+    const $=id=>document.getElementById(id);
+    const show=(el,on)=>{ el.style.display = on ? "" : "none"; };
+    let cls="I", gnd=true, rcd=false, tripT=null;
+    const gndBtns=Array.from($("ft-gnd").children);
+    const setPressed=(id,val)=>Array.from($(id).children).forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.v===val)));
+    function render(){
+      clearTimeout(tripT);
+      const c2 = cls==="II", earthed = !c2 && gnd;
+      show($("ft-case2"),c2); show($("ft-fault"),!c2); show($("ft-fault2"),c2);
+      show($("ft-earth"),!c2);
+      show($("ft-gcut"), !c2 && !gnd);
+      $("ft-gwire").setAttribute("stroke-dasharray", !c2 && !gnd ? "6 8" : "none");
+      show($("ft-rcdbox"), rcd);
+      gndBtns.forEach(b=>b.disabled=c2);
+      setPressed("ft-cls",cls); setPressed("ft-gnd",gnd?"on":"off"); setPressed("ft-rcd",rcd?"on":"off");
+
+      const flowG=$("ft-gflow"), flowP=$("ft-pflow"), sg=$("ft-sg"), sp=$("ft-sp");
+      show(flowG, earthed); show(flowP, !c2);
+      flowP.setAttribute("stroke-width", earthed ? "3" : "9");
+      show($("ft-split"), !c2);
+      if(earthed){
+        sg.style.flexBasis="85%"; sp.style.flexBasis="15%"; sp.style.borderLeftWidth="";
+        sg.textContent="earth · most of it"; sp.textContent="Digi";
+      } else if(!c2){
+        sg.style.flexBasis="0%"; sp.style.flexBasis="100%"; sp.style.borderLeftWidth="0";
+        sg.textContent=""; sp.textContent="all of it · through Digi";
+      }
+
+      let verdict, ok, face, msg, reach, stopper;
+      if(c2){
+        verdict="safe · Class II"; ok=true; face="digi-smug"; reach="nothing touchable"; stopper="2 × insulation";
+        msg="Two layers of insulation between the mains and me. <b>No part can become live under a fault</b>, so it needs <b>no protective earth</b>. Look for the <b>square in a square</b>.";
+        $("ft-cap").textContent="No fault current reaches the case, so there is nothing to split.";
+      } else {
+        $("ft-cap").textContent="Where the fault current goes. Proportions are illustrative — the book's words are “the majority”.";
+        if(gnd && !rcd){
+          verdict="earth took it"; ok=true; face="digi"; reach="the case → earth"; stopper="fuse / breaker";
+          msg="The earth path is <b>in parallel with me</b> and carries <b>the majority of the fault current</b>. Its low resistance lets a large current flow, which <b>will frequently trip a fuse or circuit breaker</b>.";
+        } else if(gnd && rcd){
+          verdict="RCD trips · < 0.1 s"; ok=true; face="digi-smug"; reach="the case → earth"; stopper="the RCD, fast";
+          msg="The earth carried most of it &mdash; and the RCD saw mains <b>leaking to earth</b> and <b>shut down the supply in less than 1/10th of a second</b>.";
+        } else if(!rcd){
+          verdict="⚠ shock"; ok=false; face="digi-zap"; reach="Digi"; stopper="nothing";
+          msg="No earth, so <b>I am the path</b>. All of it &mdash; from trivial to fatal, <b>depending on the voltage and my resistance</b>. <b>This is why you never use a ground-lift adapter, for any reason.</b>";
+        } else {
+          verdict="jolt · RCD trips"; ok=false; face="digi-alarm"; reach="Digi"; stopper="the RCD, fast";
+          msg="The RCD caught the leak <b>through me</b> and cut it in <b>under a tenth of a second</b>. I still felt it. An RCD is the backup, <b>not permission to lift the ground</b>.";
+        }
+      }
+      $("ft-v").className="verdict "+(ok?"ok":"bad"); $("ft-v").textContent=verdict;
+      $("ft-r1").textContent=reach; $("ft-r2").textContent=stopper;
+      setCat($("ft-cat"),face); $("ft-say").innerHTML=msg;
+      setCat($("ft-digi"), face==="digi-zap" ? "digi-zap" : face==="digi-alarm" ? "digi-alarm" : "digi");
+      /* anything that trips (a breaker via the earth, or an RCD) stops the flow a moment later */
+      if(!c2 && (gnd || rcd)){
+        tripT=setTimeout(()=>{ show(flowG,false); show(flowP,false); }, rcd ? 700 : 1400);
+      }
+    }
+    $("ft-cls").addEventListener("click",e=>{ const b=e.target.closest(".pick"); if(b){ cls=b.dataset.v; render(); } });
+    $("ft-gnd").addEventListener("click",e=>{ const b=e.target.closest(".pick"); if(b && !b.disabled){ gnd=b.dataset.v==="on"; render(); } });
+    $("ft-rcd").addEventListener("click",e=>{ const b=e.target.closest(".pick"); if(b){ rcd=b.dataset.v==="on"; render(); } });
+    render();
+  }
+
+  /* ── gadget 05 · AV equipment only ── */
+  const avTask=document.getElementById("av-task");
+  if (avTask){
+    const ITEMS=[
+      ["📽","Projector for the presentation room","av","Part of the AV system &mdash; exactly what the technical power branch circuits are for."],
+      ["☕","The café's espresso machine","gen","A <b>coffee machine</b> is the book's first example. On the AV circuit it brings <b>switching noise and electromagnetic interference</b>, or <b>overloads the circuit</b>."],
+      ["🎚","DSP and mixer in the equipment rack","av","AV gear in the rack &mdash; technical power."],
+      ["🧹","Vacuum cleaner for the carpet","gen","The book names the <b>vacuum cleaner</b> outright. General outlet."],
+      ["💻","The computer that runs the AV system","av","Allowed: the branch circuits are for <b>the AV system or computers to be used with the AV system</b>."],
+      ["🔨","Power tools for tonight's install","gen","<b>Power tools</b> are on the book's list &mdash; general outlet, even when the job is AV."],
+      ["🔊","Power amplifier","av","AV equipment &mdash; technical power."],
+      ["🔥","A space heater under the desk","gen","The <b>heater</b> is the fourth item on the book's list. A big load with no AV purpose."],
+      ["🖥","The display on the wall","av","AV equipment &mdash; technical power."],
+      ["🎛","Control system processor","av","Chapter 8's CPU is part of the AV system, so it belongs on technical power."]
+    ];
+    const vd=document.getElementById("av-v"), fb=document.getElementById("av-fb"),
+          say=document.getElementById("av-say"), cat=document.getElementById("av-cat"),
+          btns=Array.from(document.querySelectorAll("#av-btns button"));
+    let i=0, right=0, asked=0, locked=false;
+    function show(){
+      locked=false;
+      avTask.textContent=ITEMS[i][0]+" "+ITEMS[i][1];
+      btns.forEach(b=>{ b.disabled=false; b.className=""; });
+      fb.innerHTML="&nbsp;";
+      vd.className="verdict ok"; vd.textContent=right+" / "+asked;
+      if(ITEMS[i][1].indexOf("espresso")>-1){
+        setCat(cat,"anna-coffee");
+        say.innerHTML="Just for a minute? It is <b>very</b> small. <span class=\"kmj\">(｡•́︿•̀｡)</span>";
+      } else {
+        setCat(cat,"digi-smug");
+        say.innerHTML="Technical power, or the general outlet? <b>AV equipment only</b> on mine.";
+      }
+    }
+    btns.forEach(b=>b.addEventListener("click",()=>{
+      if(locked) return;
+      locked=true; asked++;
+      const it=ITEMS[i], ok=b.dataset.a===it[2], coffee=it[1].indexOf("espresso")>-1;
+      if(ok) right++;
+      btns.forEach(x=>{ x.disabled=true;
+        if(x.dataset.a===it[2]) x.className="right"; else if(x===b) x.className="wrong"; });
+      vd.className="verdict "+(ok?"ok":"bad"); vd.textContent=right+" / "+asked;
+      fb.innerHTML=(ok?"✧ ":"✗ ")+it[3];
+      if(coffee && ok){ setCat(cat,"anna-coffee"); say.innerHTML="Fine. <b>The outlet by the door.</b> I will be sitting next to it."; }
+      else if(!ok && it[2]==="gen"){ setCat(cat,"digi-alarm"); say.innerHTML="<b>Not on my circuit.</b> Noise, EMI, or an overload &mdash; pick one, then unplug it."; }
+      else if(ok){ setCat(cat,"digi-smug"); say.innerHTML="Correct. The label on the faceplate says why."; }
+      else { setCat(cat,"digi"); say.innerHTML="That one <b>is</b> AV &mdash; it belongs on technical power."; }
+      i=(i+1)%ITEMS.length;
+      setTimeout(show,2400);
+    }));
+    show();
+  }
+
+  /* ── gadget 06 · the 80 percent rule ── */
+  const lpAdd=document.getElementById("lp-add");
+  if (lpAdd){
+    /* example nameplate draws in watts -- illustrative, not from the book */
+    const GEAR={
+      proj:{i:"📽",n:"projector",w:450},   amp:{i:"🔊",n:"amplifier",w:600},
+      disp:{i:"🖥",n:"display",w:250},     dsp:{i:"🎚",n:"DSP",w:60},
+      sw:{i:"🔀",n:"switcher",w:45},       pc:{i:"💻",n:"AV computer",w:120},
+      cof:{i:"☕",n:"espresso machine",w:1400,bad:true}
+    };
+    let volts=120, rating=15, load=["proj","amp","disp","dsp"];
+    const $=id=>document.getElementById(id);
+    Object.keys(GEAR).forEach(k=>{
+      const b=document.createElement("button"); b.type="button"; b.className="pick"; b.dataset.k=k;
+      b.textContent=GEAR[k].i+" "+GEAR[k].n+" · "+GEAR[k].w+" W";
+      lpAdd.appendChild(b);
+    });
+    const clr=document.createElement("button"); clr.type="button"; clr.className="pick";
+    clr.dataset.k="clear"; clr.textContent="clear all"; lpAdd.appendChild(clr);
+    const fa=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+    function draw(){
+      const W=load.reduce((s,k)=>s+GEAR[k].w,0), I=W/volts, pct=I/rating*100, line=0.8*rating;
+      const list=$("lp-list"); list.innerHTML="";
+      if(!load.length) list.innerHTML="<em>Nothing plugged in yet.</em>";
+      load.forEach((k,idx)=>{
+        const b=document.createElement("button"); b.type="button";
+        b.className=GEAR[k].bad ? "bad" : ""; b.title="unplug";
+        b.textContent=GEAR[k].i+" "+GEAR[k].n+" ✕";
+        b.addEventListener("click",()=>{ load.splice(idx,1); draw(); });
+        list.appendChild(b);
+      });
+      $("lp-fill").style.width=Math.min(100,pct).toFixed(1)+"%";
+      $("lp-bar").classList.toggle("over", pct>80);
+      $("lp-80").textContent="80 % · "+fa(line)+" A";
+      $("lp-max").textContent=rating+" A";
+      $("lp-w").textContent=W.toLocaleString("en-US")+" W";
+      $("lp-a").textContent=fa(I)+" A";
+      $("lp-p").textContent=Math.round(pct)+" %";
+      const coffee=load.includes("cof");
+      $("lp-v").className="verdict "+(pct<=80 && !coffee ? "ok" : "bad");
+      $("lp-v").textContent = pct>100 ? Math.round(pct)+" % · over capacity"
+                            : pct>80  ? Math.round(pct)+" % · over the 80 % line"
+                            : Math.round(pct)+" % · within plan";
+      const sum=W.toLocaleString("en-US")+" W ÷ "+volts+" V = "+fa(I)+" A";
+      const say=$("lp-say"), cat=$("lp-cat");
+      if(coffee){
+        setCat(cat,"digi-alarm");
+        say.innerHTML="<b>The espresso machine is not AV equipment.</b> It does not belong on this circuit at any percentage. ("+sum+")";
+      } else if(!load.length){
+        setCat(cat,"digi");
+        say.innerHTML="Plug something in. I will do the arithmetic.";
+      } else if(pct>100){
+        setCat(cat,"digi-alarm");
+        say.innerHTML="<b>I = P ÷ V</b>: "+sum+" on a "+rating+" A circuit. That is <b>over capacity</b> &mdash; it will trip.";
+      } else if(pct>80){
+        setCat(cat,"digi-alarm");
+        say.innerHTML="<b>I = P ÷ V</b>: "+sum+". The 80 % line on a "+rating+" A circuit is <b>"+fa(line)+" A</b>. <b>Do not plan to exceed it</b> &mdash; move something to another circuit.";
+      } else {
+        setCat(cat,"digi-work");
+        say.innerHTML="<b>I = P ÷ V</b>: "+sum+". Under the <b>"+fa(line)+" A</b> line on a "+rating+" A circuit &mdash; <b>within plan</b>."+
+          (volts===220 ? " Same watts at a higher voltage means <b>fewer amps</b>." : "");
+      }
+    }
+    lpAdd.addEventListener("click",e=>{
+      const b=e.target.closest(".pick"); if(!b) return;
+      if(b.dataset.k==="clear") load=[]; else load.push(b.dataset.k);
+      draw();
+    });
+    $("lp-volt").addEventListener("click",e=>{ const b=e.target.closest(".pick"); if(!b) return;
+      volts=+b.dataset.v; pressOnly($("lp-volt"),b); draw(); });
+    $("lp-rate").addEventListener("click",e=>{ const b=e.target.closest(".pick"); if(!b) return;
+      rating=+b.dataset.a; pressOnly($("lp-rate"),b); draw(); });
+    draw();
+  }
+
+  /* ── boss fight · 9 questions, with ringside cats ── */
+  const QS=[
+    {q:"Voltage is the force that causes ____ to flow through a conductor.",
+     o:["Ohms","Neutrons","Watts","Current"],a:3,
+     fb:"<b>Current.</b> Voltage is <b>the force (electrical pressure) that causes electrons to flow</b> &mdash; and that flow is current. Ohms and watts are units; neutrons are not involved in any of this. <b>Volts push, amps flow.</b>"},
+    {q:"Current is measured in ____.",
+     o:["Amperes","Volts","Ohms","Watts"],a:0,
+     fb:"<b>Amperes</b> &mdash; amps, symbol A. Volts measure potential difference, ohms measure opposition, watts measure power."},
+    {q:"The opposition to the flow of current in an AC circuit is called _____.",
+     o:["Ohms","Resistance","Impedance","Dissipation"],a:2,
+     fb:"<b>Impedance.</b> The question says <b>AC</b>. Resistance is the only opposition in a <b>DC</b> circuit; AC adds <b>reactance</b>, and the total is <b>impedance (Z)</b>. <em>Ohms</em> is the unit, not the thing. <b>DC resists, AC impedes.</b>"},
+    {q:"Power is measured in _____.",
+     o:["Voltage","Impedance","Resistance","Watts"],a:3,
+     fb:"<b>Watts.</b> The other three are quantities, not the unit of power. <b>Watts work.</b>"},
+    {q:"The relationship between voltage, current, and resistance is defined by the formula _____.",
+     o:["V = I/R","I = R/V","I = V/R","R = V*I"],a:2,
+     fb:"<b>I = V/R</b> &mdash; Ohm's law. Cover I on the triangle and V sits over R. Option D is wrong twice: rearranged, it is <b>R = V ÷ I</b>, not V × I."},
+    {q:"A current is always seeking to return to the _____.",
+     o:["Battery","Load","Ground","Source"],a:3,
+     fb:"<b>The source.</b> Current flows <b>from the power source, through the circuit, and back to the source</b>. Ground is the tempting wrong answer. <b>Ohm sweet ohm.</b>"},
+    {q:"The main panel distributes power using _____.",
+     o:["Distribution panels and service entrances","Feeders and distribution panels","Branch circuits and feeders","Service entrances and distribution panels"],a:1,
+     fb:"<b>Feeders and distribution panels.</b> The main distribution board sends power <b>via feeders and a hierarchy of subsidiary distribution boards</b>. Branch circuits come later, from those boards. <b>Main feeds the panels.</b>"},
+    {q:"At what point in the AC power system are the branch circuits that power wall outlets and AV equipment connected?",
+     o:["Lateral feed","Feeders","Main distribution","Subsidiary distribution panel (panelboard)"],a:3,
+     fb:"<b>The subsidiary distribution panel (panelboard).</b> <b>From the distribution boards, branch circuits run</b> to racks and wall outlets. <b>Panels branch to the plugs.</b>"},
+    {q:"When planning an electrical system, do not plan to exceed ____ of the current capacity of any circuit.",
+     o:["95 percent","80 percent","65 percent","75 percent"],a:1,
+     fb:"<b>80 percent.</b> <b>Do not plan to exceed 80 percent of the capacity of any circuit.</b> The decoys are 95, 75 and 65. <b>Plan to eighty.</b>"}
+  ];
+  const box=document.getElementById("quizlist");
+  if (box){
+    const scoreEl=document.getElementById("score"), hp=document.getElementById("hp"), hpt=document.getElementById("hptext");
+    const rsA=document.getElementById("rs-anna"), rsD=document.getElementById("rs-digi"),
+          rsAS=document.getElementById("rs-anna-say"), rsDS=document.getElementById("rs-digi-say");
+    const TAUNT=["it is humming at 60 Hz and every harmonic it can find.","a breaker somewhere just clicked.",
+      "horizontal bars are rolling up its face.","someone plugged a kettle into technical power.",
+      "its earth pin has been snapped off…","the RCD is watching it.","it is at 80 percent and climbing.",
+      "the loads are unbalanced.","one amp left…","DEFEATED! ✧ 9 / 9 ✧ — and silence at last"];
+    const CHEER=[
+      ["anna-coffee","Is that buzzing coming from you?","digi","It is coming from the rack."],
+      ["anna","That is one.","digi","Logged."],
+      ["anna-oh","Ooh, less hum.","digi","Marginally."],
+      ["anna-coffee","I will make coffee to celebrate.","digi-alarm","NOT on that circuit."],
+      ["anna","Halfway!","digi-smug","Its reference point is drifting."],
+      ["anna","Keep going!","digi","The hum is down six dB."],
+      ["anna-oh","It is flickering!","digi-alarm","It is tripping breakers!"],
+      ["anna-oh","Nearly!","digi-zap","It bit me."],
+      ["anna-press","ONE MORE!","digi-alarm","Under a tenth of a second!"],
+      ["anna","Listen… silence ✧","digi-smug","That is what one reference point sounds like."]
+    ];
+    let score=0; const done=new Set();
+    function updateHP(){
+      const leftHP=QS.length-score;
+      hp.style.width=(leftHP/QS.length*100)+"%";
+      hp.className="hpfill"+(leftHP<=2?" dying":leftHP<=5?" hurt":"");
+      hpt.textContent="HP "+leftHP+" / "+QS.length+" — "+TAUNT[score];
+      const [ca,ta,cd,td]=CHEER[score];
+      setCat(rsA,ca); rsAS.textContent=ta;
+      setCat(rsD,cd); rsDS.textContent=td;
+    }
+    function build(){
+      score=0; done.clear(); scoreEl.textContent="0"; updateHP(); box.innerHTML="";
+      QS.forEach((item,qi)=>{
+        const el=document.createElement("article"); el.className="q";
+        el.innerHTML='<span class="q-num">Q'+(qi+1)+' / '+QS.length+'</span>'+
+          '<p class="q-text">'+item.q+'</p><div class="opts"></div><div class="q-fb"></div>';
+        const opts=el.querySelector(".opts"), fb=el.querySelector(".q-fb");
+        item.o.forEach((text,oi)=>{
+          const b=document.createElement("button");
+          b.type="button"; b.className="opt";
+          b.innerHTML='<span class="key">'+"ABCD"[oi]+'</span><span>'+text+'</span>';
+          b.addEventListener("click",()=>{
+            if(done.has(qi)) return;
+            done.add(qi);
+            const right = oi===item.a;
+            if(right){ scoreEl.textContent=++score; updateHP(); }
+            b.classList.add(right?"right":"wrong");
+            if(!right) opts.children[item.a].classList.add("right");
+            Array.from(opts.children).forEach(c=>c.disabled=true);
+            fb.innerHTML=(right?"✧ ":"")+item.fb;
+            fb.classList.add("show");
+          });
+          opts.appendChild(b);
+        });
+        box.appendChild(el);
+      });
+    }
+    document.getElementById("reset").addEventListener("click",build);
+    build();
+
+    const bossEl=document.getElementById("boss"), sentinel=document.getElementById("boss-sentinel");
+    if(bossEl && sentinel){
+      const stickTop = parseFloat(getComputedStyle(bossEl).top) || 0;
+      let ticking=false;
+      const update=()=>{ ticking=false;
+        bossEl.classList.toggle("stuck", sentinel.getBoundingClientRect().top < stickTop-1); };
+      const onScroll=()=>{ if(!ticking){ ticking=true; requestAnimationFrame(update); } };
+      addEventListener("scroll", onScroll, {passive:true});
+      addEventListener("resize", onScroll);
+      update();
+    }
+  }
+
+})();
+</script>
+
