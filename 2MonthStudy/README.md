@@ -19,22 +19,22 @@ Restarted from Day 1 on December 1, 2026. Tick a box when the day is done.
 - **Short on time?** Do the 5-minute warm-up and the 15-minute quiz, and skip the reading. A 20-minute day still counts.
 - **Review days are not optional.** They are where the material sticks.
 
-Chapter numbers follow the *CTS Exam Guide*, 3rd edition. Chapters 3–9 have café pages; chapters 10–23 are book-only for now.
+Chapter numbers follow the *CTS Exam Guide*, 3rd edition. Chapters 1–2 (exam logistics) are skipped. Chapters 3–9 have café pages; chapters 10–23 are book-only for now.
 
 
-## Week 1 — Orientation, signals, audio
+## Week 1 — Signals, audio
 
 *Dec 1 – Dec 7*
 
 | Done | Day | Date | Focus |
 | :---: | :---: | --- | --- |
-| ☐ | 1 | Tue Dec 1 | Ch 1–2: what the CTS is and how the exam works. Skim the whole table of contents. Write down 3 topics you already know and 3 you dread. |
-| ☐ | 2 | Wed Dec 2 | Ch 3 Analog & digital signals, first half — [Café Nyquist](https://cts-cafe.web.app/cafe-nyquist) |
-| ☐ | 3 | Thu Dec 3 | Ch 3, second half (sampling, bit depth, bandwidth) + the Café Nyquist quiz |
-| ☐ | 4 | Fri Dec 4 | Ch 4 Audio: sound waves, frequency, wavelength — [Café Decibel](https://cts-cafe.web.app/cafe-decibel) |
-| ☐ | 5 | Sat Dec 5 | Ch 4 Audio: decibels and the 10-log / 20-log formulas. Work 5 problems by hand. |
-| ☐ | 6 | Sun Dec 6 | Ch 4 Audio: microphones (types, polar patterns, phantom power) |
-| ☐ | 7 | Mon Dec 7 | **Review day.** Redo the Nyquist quiz, re-work yesterday's missed dB problems, start your formula sheet. |
+| ☐ | 1 | Tue Dec 1 | Ch 3 Analog & digital signals, first half — [Café Nyquist](https://cts-cafe.web.app/cafe-nyquist) |
+| ☐ | 2 | Wed Dec 2 | Ch 3, second half (sampling, bit depth, bandwidth) + the Café Nyquist quiz |
+| ☐ | 3 | Thu Dec 3 | Ch 4 Audio: sound waves, frequency, wavelength — [Café Decibel](https://cts-cafe.web.app/cafe-decibel) |
+| ☐ | 4 | Fri Dec 4 | Ch 4 Audio: decibels and the 10-log / 20-log formulas. Work 5 problems by hand. |
+| ☐ | 5 | Sat Dec 5 | Ch 4 Audio: microphones (types, polar patterns, phantom power) |
+| ☐ | 6 | Sun Dec 6 | Ch 4 Audio: loudspeakers, amplifiers, impedance, signal levels (mic / line / speaker) |
+| ☐ | 7 | Mon Dec 7 | **Review day.** Redo the Nyquist quiz, re-work any missed dB problems, start your formula sheet. |
 
 ## Week 2 — Audio (finish), video
 
@@ -42,40 +42,40 @@ Chapter numbers follow the *CTS Exam Guide*, 3rd edition. Chapters 3–9 have ca
 
 | Done | Day | Date | Focus |
 | :---: | :---: | --- | --- |
-| ☐ | 8 | Tue Dec 8 | Ch 4 Audio: loudspeakers, amplifiers, impedance, signal levels (mic / line / speaker) |
-| ☐ | 9 | Wed Dec 9 | Ch 4 Audio: the signal chain, feedback, EQ + the Café Decibel quiz |
-| ☐ | 10 | Thu Dec 10 | Ch 5 Video: light, colour, the eye — [Café Lumen](https://cts-cafe.web.app/cafe-lumen) |
-| ☐ | 11 | Fri Dec 11 | Ch 5 Video: resolution, aspect ratio, frame rate, scanning |
-| ☐ | 12 | Sat Dec 12 | Ch 5 Video: displays and projectors (brightness, contrast, throw distance) |
-| ☐ | 13 | Sun Dec 13 | Ch 5 Video: screen sizing, viewing distance and sight-line maths. Work 5 problems. |
-| ☐ | 14 | Mon Dec 14 | **Review day.** Decibel + Lumen quizzes again. Add video formulas to the sheet. |
+| ☐ | 8 | Tue Dec 8 | Ch 4 Audio: the signal chain, feedback, EQ + the Café Decibel quiz |
+| ☐ | 9 | Wed Dec 9 | Ch 5 Video: light, colour, the eye — [Café Lumen](https://cts-cafe.web.app/cafe-lumen) |
+| ☐ | 10 | Thu Dec 10 | Ch 5 Video: resolution, aspect ratio, frame rate, scanning |
+| ☐ | 11 | Fri Dec 11 | Ch 5 Video: displays and projectors (brightness, contrast, throw distance) |
+| ☐ | 12 | Sat Dec 12 | Ch 5 Video: screen sizing, viewing distance and sight-line maths. Work 5 problems. |
+| ☐ | 13 | Sun Dec 13 | Ch 5 Video: cameras, lenses, HDMI / HDCP / EDID + the Café Lumen quiz |
+| ☐ | 14 | Mon Dec 14 | **Review day.** Decibel + Lumen quizzes again. Add audio and video formulas to the sheet. |
 
-## Week 3 — Video (finish), networks, signal management
+## Week 3 — Networks, signal management
 
 *Dec 15 – Dec 21*
 
 | Done | Day | Date | Focus |
 | :---: | :---: | --- | --- |
-| ☐ | 15 | Tue Dec 15 | Ch 5 Video: cameras, lenses, HDMI / HDCP / EDID + finish the Café Lumen quiz |
-| ☐ | 16 | Wed Dec 16 | Ch 6 Networks: OSI model, layers 1–2, Ethernet, cabling — [Café Localhost](https://cts-cafe.web.app/cafe-localhost) |
-| ☐ | 17 | Thu Dec 17 | Ch 6 Networks: IP addressing and subnet masks. Work 5 subnet problems. |
-| ☐ | 18 | Fri Dec 18 | Ch 6 Networks: DHCP, DNS, switches vs routers, VLANs |
-| ☐ | 19 | Sat Dec 19 | Ch 6 Networks: AV over IP, bandwidth, QoS, security + the Café Localhost quiz |
-| ☐ | 20 | Sun Dec 20 | Ch 7 Signal management: switchers, matrix, DAs, scalers — [Café Patchbay](https://cts-cafe.web.app/cafe-patchbay) |
-| ☐ | 21 | Mon Dec 21 | **Review day.** Localhost quiz again; redraw the OSI model from memory. |
+| ☐ | 15 | Tue Dec 15 | Ch 6 Networks: OSI model, layers 1–2, Ethernet, cabling — [Café Localhost](https://cts-cafe.web.app/cafe-localhost) |
+| ☐ | 16 | Wed Dec 16 | Ch 6 Networks: IP addressing and subnet masks. Work 5 subnet problems. |
+| ☐ | 17 | Thu Dec 17 | Ch 6 Networks: DHCP, DNS, switches vs routers, VLANs |
+| ☐ | 18 | Fri Dec 18 | Ch 6 Networks: AV over IP, bandwidth, QoS, security + the Café Localhost quiz |
+| ☐ | 19 | Sat Dec 19 | Ch 7 Signal management: switchers, matrix, DAs, scalers — [Café Patchbay](https://cts-cafe.web.app/cafe-patchbay) |
+| ☐ | 20 | Sun Dec 20 | Ch 7 Signal management: signal flow, extenders, fibre + the Café Patchbay quiz |
+| ☐ | 21 | Mon Dec 21 | **Review day.** Localhost + Patchbay quizzes again; redraw the OSI model from memory. |
 
-## Week 4 — Signal management (finish), control, electrical, radio
+## Week 4 — Control, electrical, radio
 
 *Dec 22 – Dec 28*
 
 | Done | Day | Date | Focus |
 | :---: | :---: | --- | --- |
-| ☐ | 22 | Tue Dec 22 | Ch 7 Signal management: signal flow, extenders, fibre + the Café Patchbay quiz |
-| ☐ | 23 | Wed Dec 23 | Ch 8 Control: control signal types (RS-232, IR, relay, IP) — [Café Preset](https://cts-cafe.web.app/cafe-preset) |
-| ☐ | 24 | Thu Dec 24 | Ch 8 Control: control system design, user interfaces + the Café Preset quiz |
-| ☐ | 25 | Fri Dec 25 | Ch 9 Electrical: Ohm's law, power formulas, AC vs DC — [Café Ohm](https://cts-cafe.web.app/cafe-ohm). *Holiday — a light 30 minutes is fine.* |
-| ☐ | 26 | Sat Dec 26 | Ch 9 Electrical: grounding, circuits, loads, safety. Work 5 Ohm's-law problems + the Café Ohm quiz |
-| ☐ | 27 | Sun Dec 27 | Ch 10 Radio waves: RF spectrum, wireless mics, antennas, interference (no café page yet — book only) |
+| ☐ | 22 | Tue Dec 22 | Ch 8 Control: control signal types (RS-232, IR, relay, IP) — [Café Preset](https://cts-cafe.web.app/cafe-preset) |
+| ☐ | 23 | Wed Dec 23 | Ch 8 Control: control system design, user interfaces + the Café Preset quiz |
+| ☐ | 24 | Thu Dec 24 | Ch 9 Electrical: Ohm's law, power formulas, AC vs DC — [Café Ohm](https://cts-cafe.web.app/cafe-ohm). Work 5 Ohm's-law problems. |
+| ☐ | 25 | Fri Dec 25 | Ch 9 Electrical: grounding, circuits, loads, safety + the Café Ohm quiz. *Holiday — a light 30 minutes is fine.* |
+| ☐ | 26 | Sat Dec 26 | Ch 10 Radio waves: RF spectrum, wavelength, antennas (no café page yet — book only) |
+| ☐ | 27 | Sun Dec 27 | Ch 10 Radio waves: wireless mics, frequency coordination, interference. Add RF formulas to the sheet. |
 | ☐ | 28 | Mon Dec 28 | **Checkpoint.** All seven café quizzes back to back. List every miss; those are next week's warm-ups. |
 
 ## Week 5 — Creating AV solutions: needs and site
