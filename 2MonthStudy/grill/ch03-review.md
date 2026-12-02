@@ -1,0 +1,28 @@
+# Chapter 3 grill: review (Dec 2026)
+
+**Score: 12 ✅ · 7 🟡 · 3 ❌ (out of 22)**
+
+| Q | Mark | Fix |
+| :-: | :-: | --- |
+| 1 | 🟡 | Analog = continuous ✅. Digital = **discrete**: a *small, fixed* number of states (binary: just two), not "a lot of states". "Many varying states" describes **analog**. |
+| 2 | ✅ | 1 = on (high), 0 = off (low). |
+| 3 | ❌ | The waveform is **analogous to the physical phenomenon** it represents: the mic's voltage rises and falls exactly like the sound pressure (or the light brightness). |
+| 4 | 🟡 | Container = structure ✅. Codec = the encode/decode **method** ✅. But metadata lives in the **container**, not the codec. |
+| 5 | ❌ | Swapped. **Sampling rate → accuracy** (how *often*; gets the frequency right). **Bit depth → precision** (how *finely* each level is measured). Neither is about playback speed. |
+| 6 | ✅ | Note it applies to *any* signal, not just audio. |
+| 7 | ✅ | Strictly *more than* 40 kHz; CD = 44.1 kHz. |
+| 8 | ✅ | 8 · 256 · 65,536; CD = 16-bit. |
+| 9 | ❌ | **Sample rate × bit depth × channels** = 44,100 × 16 × 2 = **1,411,200 bps ≈ 1.411 Mbps**. 44.1 is k**Hz**, not kbps. |
+| 10 | ✅ | 800 Mbps; b = bit, B = byte = 8 bits. |
+| 11 | ✅ | 4 kHz max; voices lose their upper harmonics, so they sound thin. |
+| 12 | ✅ | 48,000 × 24 × 6 = 6,912,000 bps = 6.912 Mbps. |
+| 13 | 🟡 | 256 more ✅. Rule: each extra bit **doubles** the number of states. |
+| 14 | ✅ | ≈ 300:1; you lose fine detail (and encoding adds latency). |
+| 15 | ✅ | Excellent reasoning on all three. |
+| 16 | 🟡 | Missed **PNG**, which is lossless. Everything else is right. |
+| 17 | 🟡 | Most likely the **codec** inside isn't installed. The AVI cup is fine, the recipe is missing. Fix: install the codec or use a player with many codecs (e.g. VLC). Checking the metadata to see which codec it needs is a good first step. |
+| 18 | ✅ | The amplifier can't tell noise from signal, so it boosts both. |
+| 19 | ✅ | Regenerated at each repeater. Bit flips from extreme noise, or physical damage, can still ruin it. |
+| 20 | 🟡 | MP3 ✅. Analog: each copy **adds noise** on top of the previous copy's noise, not only physical damage. The effect is **generation loss**. |
+| 21 | ✅ | All four right; (b) was explained especially well. |
+| 22 | 🟡 | Wagon wheel ✅. The effect is **aliasing**: the samples rebuild a *false, lower* frequency that wasn't there. |
