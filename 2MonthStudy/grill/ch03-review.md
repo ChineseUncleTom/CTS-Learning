@@ -26,3 +26,21 @@
 | 20 | 🟡 | MP3 ✅. Analog: each copy **adds noise** on top of the previous copy's noise, not only physical damage. The effect is **generation loss**. |
 | 21 | ✅ | All four right; (b) was explained especially well. |
 | 22 | 🟡 | Wagon wheel ✅. The effect is **aliasing**: the samples rebuild a *false, lower* frequency that wasn't there. |
+
+## Round 2 follow-up
+
+**Score: 6 ✅ · 2 🟡 · 1 ❌ (out of 9)**
+
+| # | Mark | Fix |
+| :-: | :-: | --- |
+| 1 | ✅ | Two states; "many varying states" = analog. |
+| 2 | 🟡 | Point the arrow the other way: the voltage is analogous to the **sound pressure** (the air-pressure wave of the voice). |
+| 3 | ❌ | Swapped. **MP4 = container** (the cup), **H.264 = codec** (the recipe). Metadata in the container ✅. |
+| 4 | 🟡 | Bit depth ✅, but the reason was wrong: bit depth is **how many levels each sample can have**, not how many samples you take (that's sample rate). |
+| 5 | ✅ | 44,100 × 16 × 1 = 705,600 bps ≈ 0.7056 Mbps. |
+| 6 | ✅ | 16 → 32; each bit doubles the states. |
+| 7 | ✅ | PNG lossless; JPEG2000 and MPEG-2 are the numbered names (check the book for MPEG-2). |
+| 8 | ✅ | Missing video codec → install it or use VLC. |
+| 9 | ✅ | Generation loss; aliasing. |
+
+**Still shaky:** container vs codec, and what sample rate vs bit depth each measure.
