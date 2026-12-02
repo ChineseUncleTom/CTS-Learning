@@ -56,3 +56,13 @@
 | 3 | ❌ | **Raise the sampling rate.** 8 kHz can only capture up to 4 kHz (Nyquist), so high notes are lost. High notes = high frequency = a sampling-rate problem. |
 
 **Rule to remember:** pitch / high notes / frequency → **sampling rate**. Loudness / quiet detail / grainy steps → **bit depth**.
+
+## Round 4
+
+**Score: 5 ✅ (out of 5)** — rate vs depth: **fixed.**
+
+1. Dull cymbal at 22 kHz → rate · 2. Stair-step fade → depth · 3. 4-bit hiss → depth · 4. Whistling tones at 16 kHz → rate (aliasing) · 5. Rate = how often, depth = how finely.
+
+## ✅ Chapter 3 complete
+
+Revisit on the Day 7 review day: Q3 (analog is analogous to the physical phenomenon), Q9 (CD bit rate, 1.411 Mbps), and the rate-vs-depth rule.
