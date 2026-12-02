@@ -28,8 +28,8 @@ Chapter numbers follow the *CTS Exam Guide*, 3rd edition. Chapters 1–2 (exam l
 
 | Done | Day | Date | Focus |
 | :---: | :---: | --- | --- |
-| ☐ | 1 | Tue Dec 1 | Ch 3 Analog & digital signals, first half — [Café Nyquist](https://cts-cafe.web.app/cafe-nyquist) |
-| ☐ | 2 | Wed Dec 2 | Ch 3, second half (sampling, bit depth, bandwidth) + the Café Nyquist quiz |
+| ✅ | 1 | Tue Dec 1 | Ch 3 Analog & digital signals, first half — [Café Nyquist](https://cts-cafe.web.app/cafe-nyquist) |
+| ☐ | 2 | Wed Dec 2 | Ch 3, second half (sampling, bit depth, bandwidth) + the Café Nyquist quiz + [grill me](grill/ch03-analog-digital.md) |
 | ☐ | 3 | Thu Dec 3 | Ch 4 Audio: sound waves, frequency, wavelength — [Café Decibel](https://cts-cafe.web.app/cafe-decibel) |
 | ☐ | 4 | Fri Dec 4 | Ch 4 Audio: decibels and the 10-log / 20-log formulas. Work 5 problems by hand. |
 | ☐ | 5 | Sat Dec 5 | Ch 4 Audio: microphones (types, polar patterns, phantom power) |

@@ -1,0 +1,267 @@
+<title>Knowledge Points · CTS Café</title>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   NEKO NOTES v2.0 — chibi café / study-RPG
+   Sticker outlines, screentone, speech bubbles, two cat mascots.
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --line:#4A2B33; --stamp:#4A2B33;
+  --ink:#4A2B33; --ink-soft:#8A6470; --ink-faint:#B49AA3;
+  --ground:#FFF3E4; --paper:#FFFFFF; --paper-2:#FFF0F3; --panel:#FFE9CF;
+  --night:#3B2430;
+  --dot:rgba(74,43,51,.13);
+
+  --sun:#FF9F1A; --sun-soft:#FFE6B8;
+  --sakura:#FF6F91; --sakura-soft:#FFDCE4;
+  --mint:#12B39A;  --mint-soft:#CBF1E7;
+  --lav:#8A6BD9;   --lav-soft:#E4DCFA;
+  --berry:#EE3D5C; --berry-soft:#FFD6DC;
+  --sky:#54B8E8;   --sky-soft:#D5EDFA;
+  --tag-ink:#2A0E14;   /* ink for text on a saturated chip — passes AA on berry in both themes */
+
+  --f-display:"Arial Rounded MT Bold","Segoe UI",system-ui,-apple-system,"Trebuchet MS",sans-serif;
+  --f-body:"Trebuchet MS","Segoe UI",system-ui,-apple-system,Verdana,sans-serif;
+  --f-hand:"Comic Sans MS","Chalkboard SE","Marker Felt","Trebuchet MS",cursive;
+  --f-mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono","Roboto Mono",Menlo,monospace;
+
+  --t-xs:.72rem; --t-sm:.85rem; --t-base:1.0625rem; --t-md:1.18rem;
+  --t-lg:1.45rem; --t-xl:1.95rem; --t-2xl:2.6rem; --t-4xl:4.2rem;
+
+  --sp-1:.25rem; --sp-2:.5rem; --sp-3:.75rem; --sp-4:1rem; --sp-6:1.5rem;
+  --sp-8:2rem; --sp-12:3rem; --sp-16:4rem; --sp-24:6rem;
+  --r:18px; --r-lg:26px; --r-pill:999px;
+  --bw:3px;
+  --pop:4px 4px 0 var(--stamp);
+  --pop-lg:6px 6px 0 var(--stamp);
+  --measure:62ch;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --line:#0F0A12; --stamp:#0F0A12;
+    --ink:#FFEEF3; --ink-soft:#C9A9B6; --ink-faint:#8E7280;
+    --ground:#241823; --paper:#33222F; --paper-2:#3C2634; --panel:#42293A;
+    --night:#150E15;
+    --dot:rgba(255,255,255,.07);
+    --sun:#FFB84D; --sun-soft:#5A3E1C;
+    --sakura:#FF8FAB; --sakura-soft:#54293A;
+    --mint:#3FD8BC; --mint-soft:#17453E;
+    --lav:#B39BF5; --lav-soft:#33265A;
+    --berry:#FF7089; --berry-soft:#54222F;
+    --sky:#7FD0F5; --sky-soft:#1D3D50;
+  }
+}
+:root[data-theme="dark"]{
+  --line:#0F0A12; --stamp:#0F0A12;
+  --ink:#FFEEF3; --ink-soft:#C9A9B6; --ink-faint:#8E7280;
+  --ground:#241823; --paper:#33222F; --paper-2:#3C2634; --panel:#42293A;
+  --night:#150E15;
+  --dot:rgba(255,255,255,.07);
+  --sun:#FFB84D; --sun-soft:#5A3E1C;
+  --sakura:#FF8FAB; --sakura-soft:#54293A;
+  --mint:#3FD8BC; --mint-soft:#17453E;
+  --lav:#B39BF5; --lav-soft:#33265A;
+  --berry:#FF7089; --berry-soft:#54222F;
+  --sky:#7FD0F5; --sky-soft:#1D3D50;
+}
+
+/* ── base ── */
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--ink); font-family:var(--f-body);
+  font-size:var(--t-base); line-height:1.7; -webkit-font-smoothing:antialiased;
+  background:var(--ground);
+  background-image:radial-gradient(var(--dot) 1.4px, transparent 1.5px);
+  background-size:10px 10px;
+}
+p{margin:0}
+h1,h2,h3,h4{margin:0; font-family:var(--f-display); font-weight:800; line-height:1.15; text-wrap:balance}
+a{color:var(--sakura)}
+:focus-visible{outline:3px solid var(--sun); outline-offset:3px; border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important; transition-duration:.001ms !important}}
+.wrap{max-width:72rem; margin:0 auto; padding:0 var(--sp-4)}
+.prose{max-width:var(--measure)}
+.prose > * + *{margin-top:var(--sp-4)}
+.stack{display:flex; flex-direction:column}
+.g-2{gap:var(--sp-2)}.g-3{gap:var(--sp-3)}.g-4{gap:var(--sp-4)}.g-6{gap:var(--sp-6)}.g-8{gap:var(--sp-8)}
+
+
+.head{margin-bottom:var(--sp-6)}
+.lv{display:inline-block; font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--line); background:var(--sun);
+  border:2px solid var(--line); border-radius:var(--r-pill); padding:.25rem .8rem;
+  box-shadow:2px 2px 0 var(--stamp); margin-bottom:var(--sp-3)}
+.lede{font-size:var(--t-md); color:var(--ink-soft); max-width:var(--measure); margin-top:var(--sp-3)}
+.note{position:relative; background:var(--paper-2); border:var(--bw) solid var(--line);
+  border-radius:var(--r); box-shadow:var(--pop); padding:var(--sp-6) var(--sp-6) var(--sp-4);
+  font-family:var(--f-hand); font-size:var(--t-sm); margin-top:var(--sp-4);
+  transform:rotate(-.5deg)}
+.note-h{display:block; font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--lav); margin-bottom:var(--sp-2)}
+.note b{color:var(--berry)}
+.chip{font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; padding:.3rem .7rem;
+  border-radius:var(--r-pill); background:var(--paper); border:2px solid var(--line);
+  color:var(--ink); text-decoration:none; box-shadow:2px 2px 0 var(--stamp);
+  transition:transform .14s, background .14s}
+.chip:hover{transform:translate(-1px,-2px); background:var(--sun-soft)}
+.chips{display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-6)}
+.kao{font-family:var(--f-mono); font-size:.45em; color:var(--sakura); font-weight:400;
+  margin-left:.5em; white-space:nowrap; vertical-align:middle}
+main{padding:var(--sp-12) 0 var(--sp-24)}
+footer{margin-top:var(--sp-16); padding:var(--sp-8) 0 var(--sp-16); border-top:var(--bw) dashed var(--line);
+  display:flex; justify-content:space-between; align-items:center; gap:var(--sp-4); flex-wrap:wrap;
+  font-family:var(--f-mono); font-size:var(--t-xs); font-weight:700; color:var(--ink-soft)}
+.kmj{white-space:nowrap}
+
+.kp-hero{padding:var(--sp-12) 0 var(--sp-6)}
+.kp-hero h1{font-size:clamp(2rem,7vw,var(--t-2xl))}
+.kp-tools{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-6);align-items:center}
+.kp-tools button{font:inherit;font-family:var(--f-mono);font-size:var(--t-xs);font-weight:700;cursor:pointer;
+  padding:.35rem .8rem;border-radius:var(--r-pill);background:var(--paper);color:var(--ink);
+  border:2px solid var(--line);box-shadow:2px 2px 0 var(--stamp)}
+.kp-tools button[aria-pressed="true"]{background:var(--sun)}
+.kp-tools button:hover{background:var(--sun-soft)}
+.kp-ch{background:var(--paper);border:var(--bw) solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--pop-lg);border-top:10px solid var(--tone);padding:var(--sp-6);margin-top:var(--sp-8)}
+.kp-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-4);align-items:flex-end;
+  border-bottom:var(--bw) dashed var(--line);padding-bottom:var(--sp-4)}
+.kp-num{font-family:var(--f-mono);font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;color:var(--tone)}
+.kp-top h2{font-size:var(--t-xl);margin-top:var(--sp-1)}
+.kp-meta{font-family:var(--f-mono);font-size:var(--t-xs);color:var(--ink-soft);margin-top:var(--sp-2)}
+.kp-meta b{color:var(--sun)}
+.kp-meter{display:flex;flex-direction:column;gap:.3rem;min-width:11rem;font-family:var(--f-mono);font-size:var(--t-xs);font-weight:700}
+.kp-count{font-size:var(--t-md)}
+.kp-bar{height:12px;border:2px solid var(--line);border-radius:var(--r-pill);background:var(--paper-2);overflow:hidden}
+.kp-bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .25s ease}
+.kp-lbl{color:var(--ink-soft);letter-spacing:.08em;text-transform:uppercase}
+.kp-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--sp-4);margin-top:var(--sp-6)}
+.kp-group{background:var(--paper-2);border:2px solid var(--line);border-radius:var(--r);padding:var(--sp-4)}
+.kp-group h3{font-size:var(--t-md);margin-bottom:var(--sp-2)}
+.kp-group ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.kp label{display:flex;gap:var(--sp-3);align-items:flex-start;cursor:pointer;font-size:var(--t-sm);line-height:1.55;
+  padding:var(--sp-2);border-radius:10px;transition:background .14s}
+.kp label:hover{background:var(--paper)}
+.kp input{flex:none;width:1.15rem;height:1.15rem;margin-top:.2rem;accent-color:var(--mint);cursor:pointer}
+.kp b{color:var(--ink)}
+.kp .star{color:var(--sun);font-weight:700}
+.kp input:checked + .kp-t{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:var(--mint);text-decoration-thickness:2px}
+.kp input:checked + .kp-t b{color:var(--ink-faint)}
+body.only-key .kp:not(.is-key){display:none}
+body.hide-done .kp:has(input:checked){display:none}
+.kp-soon{text-align:center;border-style:dashed;box-shadow:none;background:transparent;border-top-width:var(--bw)}
+@media (max-width:620px){.kp-ch{padding:var(--sp-4)}.kp-meter{min-width:0;width:100%}}
+</style>
+
+<main class="wrap" style="padding-top:0">
+<header class="kp-hero head">
+  <span class="lv">exam checklist</span>
+  <h1>Knowledge points <span class="kao">🎯</span></h1>
+  <p class="lede">Everything each chapter expects you to know for the CTS exam, as a checklist.
+    Tick a point only when you could <b>explain it out loud without looking</b>. ★ marks the must-know
+    facts that show up in the review questions.</p>
+  <div class="kp-tools">
+    <button type="button" id="only-key" aria-pressed="false">★ must-know only</button>
+    <button type="button" id="hide-done" aria-pressed="false">hide ticked</button>
+    <button type="button" id="reset">reset ticks</button>
+  </div>
+  <nav class="chips"><a class="chip" href="#ch3">Ch.3 · Analog &amp; digital signals</a></nav>
+</header>
+
+<section class="kp-ch" id="ch3" style="--tone:var(--lav)" data-ch="3">
+  <header class="kp-top">
+    <div>
+      <span class="kp-num">CHAPTER 3</span>
+      <h2>☕ Analog &amp; digital signals</h2>
+      <p class="kp-meta">34 points · <b>★ 21</b> must-know · study it at <a href="/cafe-nyquist">Café Nyquist</a></p>
+    </div>
+    <div class="kp-meter" aria-live="polite"><span class="kp-count">0 / 34</span><span class="kp-bar"><i></i></span><span class="kp-lbl">I can explain</span></div>
+  </header>
+  <div class="kp-groups">
+<div class="kp-group"><h3>🐾 Analog vs digital</h3><ul>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-01"><span class="kp-t"><span class=star title="must know">★</span> <b>Analog</b> = <b>continuous</b>: infinitely many varying states, one unbroken waveform whose amplitude changes over time.</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-02"><span class="kp-t">Analog is <i>analogous</i> to a physical phenomenon — e.g. sound pressure or image brightness.</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-03"><span class="kp-t"><span class=star title="must know">★</span> <b>Digital</b> = <b>discrete</b>: a fixed set of states, in binary just two — <b>1 = ON (high), 0 = OFF (low)</b>.</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-04"><span class="kp-t">Picture it: analog draws a smooth sine-like line; digital draws a square wave snapping between high and low.</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-05"><span class="kp-t">A digital signal is not a copy of the world — it is a list of numbers that <i>describes</i> it.</span></label></li>
+</ul></div>
+<div class="kp-group"><h3>📸 Sampling &amp; Nyquist</h3><ul>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-06"><span class="kp-t"><span class=star title="must know">★</span> A <b>sample</b> is a snapshot of the analog signal's level at one instant. The <b>sampling rate</b> is how many samples per second, in <b>hertz</b>.</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-07"><span class="kp-t"><span class=star title="must know">★</span> <b>Nyquist–Shannon theorem</b>: to rebuild a signal you must sample at <b>more than twice its highest frequency</b>.</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-08"><span class="kp-t"><span class=star title="must know">★</span> Human hearing tops out at <b>20 kHz</b> → need &gt; 40 kHz → audio CD uses <b>44.1 kHz</b>.</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-09"><span class="kp-t">Other common audio sample rates: <b>48, 96, 192 kHz</b> (e.g. Blu-ray).</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-10"><span class="kp-t">Sampling too slowly creates <b>aliasing</b> — false, lower frequencies that weren't in the original (the backwards wagon-wheel effect).</span></label></li>
+</ul></div>
+<div class="kp-group"><h3>🖍 Bit depth</h3><ul>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-11"><span class="kp-t"><span class=star title="must know">★</span> <b>Bit depth</b> = the number of bits per sample, which sets the <b>number of possible states (values)</b>: <b>2ⁿ</b>.</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-12"><span class="kp-t"><span class=star title="must know">★</span> 1-bit = 2 · 2-bit = 4 · 3-bit = 8 · 4-bit = 16 · 8-bit = 256 · <b>16-bit = 65,536 (audio CD)</b>.</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-13"><span class="kp-t"><span class=star title="must know">★</span> <b>Sampling rate → accuracy</b> (how often; catches the right frequency). <b>Bit depth → precision</b> (how finely; catches the right level).</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-14"><span class="kp-t">Every extra bit <b>doubles</b> the number of states.</span></label></li>
+</ul></div>
+<div class="kp-group"><h3>⚡ Bit rate &amp; units</h3><ul>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-15"><span class="kp-t"><span class=star title="must know">★</span> <b>Bit rate</b> = amount of data per second, in bits per second: <b>sample rate × bit depth × channels</b>.</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-16"><span class="kp-t"><span class=star title="must know">★</span> Audio CD: <b>44,100 × 16 × 2 = 1,411,200 bps ≈ 1.411 Mbps</b>.</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-17"><span class="kp-t"><span class=star title="must know">★</span> <b>b</b> (lowercase) = bits, <b>B</b> (uppercase) = bytes. <b>1 byte = 8 bits</b>. Bps → bps ×8; bps → Bps ÷8.</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-18"><span class="kp-t">CD audio in bytes: 1.411 Mbps ÷ 8 ≈ 176.4 kBps ≈ 10.6 MB per minute.</span></label></li>
+</ul></div>
+<div class="kp-group"><h3>🎂 Compression</h3><ul>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-19"><span class="kp-t"><span class=star title="must know">★</span> Why compress: uncompressed video is huge — one 1920×1080 frame at 3 × 8-bit ≈ 6.2 MB; at 30 fps ≈ 11 GB per minute (≈ 1.5 Gbps).</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-20"><span class="kp-t"><span class=star title="must know">★</span> <b>Lossless</b>: finds repeated patterns and rebuilds the original <b>exactly</b>; smaller savings. Examples: <b>ZIP, FLAC, PNG, JPEG2000</b>.</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-21"><span class="kp-t"><span class=star title="must know">★</span> <b>Lossy</b>: discards detail human senses don't notice; big savings, permanent loss. Examples: <b>MP3, JPEG, H.264 (AVC), HEVC (H.265)</b>.</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-22"><span class="kp-t"><span class=star title="must know">★</span> Use <b>lossless for text and financial data</b>; <b>lossy is acceptable for audio, video and images</b>.</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-23"><span class="kp-t">H.264 can carry that 1.5 Gbps HD stream in ~5 Mbps — roughly a <b>300 : 1</b> compression ratio.</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-24"><span class="kp-t">Encoding takes processing time, which adds <b>latency</b> (delay) to streams.</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-25"><span class="kp-t">Watch the numbered names: JPEG is lossy but <b>JPEG2000</b> can be lossless. The café page also lists MPEG-2 as lossless — <i>check your book's exact list</i>; in real-world use MPEG-2 video is lossy.</span></label></li>
+</ul></div>
+<div class="kp-group"><h3>☕ Containers &amp; codecs</h3><ul>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-26"><span class="kp-t"><span class=star title="must know">★</span> A <b>container</b> (wrapper / file format) is the <b>structure</b> that holds the data, plus <b>metadata</b> describing how it is arranged and which codec was used. Example: <b>AVI</b> (Audio Video Interleaved).</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-27"><span class="kp-t"><span class=star title="must know">★</span> A <b>codec</b> = <b>co</b>der + <b>dec</b>oder: the method that <b>encodes (compresses) and decodes (decompresses)</b> the media.</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-28"><span class="kp-t">One container can hold many different codecs (an AVI file can carry MPEG-encoded video). Some names refer to both.</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-29"><span class="kp-t">A player must have the right codec installed to play a file — that's why players with many built-in codecs (e.g. VLC) are popular.</span></label></li>
+</ul></div>
+<div class="kp-group"><h3>📠 Noise &amp; transmission</h3><ul>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-30"><span class="kp-t"><span class=star title="must know">★</span> <b>Analog</b> signals pick up <b>noise</b> from every cable, connector and device, and <b>amplifying the signal also amplifies the noise</b>.</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-31"><span class="kp-t"><span class=star title="must know">★</span> Over long distances, repeated amplification can leave the signal <b>indistinguishable from the noise</b>.</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-32"><span class="kp-t"><span class=star title="must know">★</span> <b>Digital</b> signals can be <b>regenerated</b>: simple circuitry decides high or low and retransmits a clean signal with the noise removed.</span></label></li>
+<li class="kp is-key"><label><input type="checkbox" data-id="ch3-33"><span class="kp-t"><span class=star title="must know">★</span> <b>Generation loss</b>: each analog copy is worse than the last (tape wear, scratches). Digital copies are <b>identical</b> to the original.</span></label></li>
+<li class="kp"><label><input type="checkbox" data-id="ch3-34"><span class="kp-t">Digital's remaining enemy is <b>physical damage</b> to the medium — not accumulated noise.</span></label></li>
+</ul></div>
+</div>
+</section>
+
+<section class="kp-ch kp-soon">
+  <p class="kp-meta">📖 Chapters 4 and onward get their knowledge points here as you reach them in the study plan.</p>
+</section>
+
+<footer>
+  <span>☕ CTS Café · knowledge points</span>
+  <span>Ticks are saved in this browser only <span class="kmj">(=^･ω･^=)</span></span>
+</footer>
+</main>
+<script>
+(()=>{
+  const KEY="cts-kp-v1"; let done={};
+  try{ done=JSON.parse(localStorage.getItem(KEY)||"{}") }catch(e){}
+  const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(done)) }catch(e){} };
+  const meter=sec=>{
+    const boxes=sec.querySelectorAll("input[type=checkbox]"); const n=[...boxes].filter(b=>b.checked).length;
+    sec.querySelector(".kp-count").textContent=n+" / "+boxes.length;
+    sec.querySelector(".kp-bar i").style.width=(100*n/boxes.length)+"%";
+  };
+  document.querySelectorAll(".kp-ch[data-ch]").forEach(sec=>{
+    sec.querySelectorAll("input[type=checkbox]").forEach(b=>{
+      b.checked=!!done[b.dataset.id];
+      b.addEventListener("change",()=>{ if(b.checked) done[b.dataset.id]=1; else delete done[b.dataset.id]; save(); meter(sec); });
+    });
+    meter(sec);
+  });
+  const toggle=(btn,cls)=>btn.addEventListener("click",()=>{
+    const on=document.body.classList.toggle(cls); btn.setAttribute("aria-pressed",on);
+  });
+  toggle(document.getElementById("only-key"),"only-key");
+  toggle(document.getElementById("hide-done"),"hide-done");
+  document.getElementById("reset").addEventListener("click",()=>{
+    if(!confirm("Untick every knowledge point?")) return;
+    done={}; save(); document.querySelectorAll(".kp input").forEach(b=>b.checked=false);
+    document.querySelectorAll(".kp-ch[data-ch]").forEach(meter);
+  });
+})();
+</script>
