@@ -108,6 +108,14 @@ const EXTRAS = [
     desc: "Study notes for the AVIXA CTS exam — every chapter as a café, every concept as a mnemonic, every quiz as a boss fight.",
   },
   {
+    src: "knowledge-points.html",
+    url: "knowledge-points",
+    chrome: "plain",
+    here: "Knowledge points",
+    icon: "🎯",
+    desc: "The CTS exam knowledge points for every chapter, as a tick-off checklist.",
+  },
+  {
     src: "sunbeam-and-whiskers.html",
     url: "design-system",
     chrome: "plain",

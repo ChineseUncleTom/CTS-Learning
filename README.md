@@ -14,6 +14,7 @@ Live: **https://cts-cafe.web.app**
 | Café Patchbay | 7 — Signal-management systems | `/cafe-patchbay` |
 | Café Preset | 8 — Control systems | `/cafe-preset` |
 | Café Ohm | 9 — Electrical systems | `/cafe-ohm` |
+| Knowledge points | exam checklist, all chapters | `/knowledge-points` |
 | Neko Notes Kit | the design system | `/design-system` |
 
 ## How it's put together
