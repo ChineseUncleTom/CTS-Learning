@@ -44,3 +44,15 @@
 | 9 | ✅ | Generation loss; aliasing. |
 
 **Still shaky:** container vs codec, and what sample rate vs bit depth each measure.
+
+## Round 3
+
+**Score: 1 ✅ · 1 🟡 · 1 ❌ (out of 3)**
+
+| # | Mark | Fix |
+| :-: | :-: | --- |
+| 1 | ✅ | Containers: .mov .mkv .avi · Codecs: HEVC FLAC MP3. **Container vs codec: fixed.** |
+| 2 | 🟡 | Rate = how **often** → **accuracy** (right *frequency*). Depth = how **finely** → **precision** (right *level*). |
+| 3 | ❌ | **Raise the sampling rate.** 8 kHz can only capture up to 4 kHz (Nyquist), so high notes are lost. High notes = high frequency = a sampling-rate problem. |
+
+**Rule to remember:** pitch / high notes / frequency → **sampling rate**. Loudness / quiet detail / grainy steps → **bit depth**.
